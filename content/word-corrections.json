@@ -1,0 +1,8 @@
+[
+  { "from": "下る|さがる", "to": "下がる|さがる", "note": "n4.csv : 下る se lit くだる ; さがる s'écrit 下がる" },
+  { "from": "楽む|たのしむ", "to": "楽しむ|たのしむ", "note": "n4.csv : okurigana manquant" },
+  { "from": "お金持ち|かねもち", "to": "お金持ち|おかねもち", "note": "n4.csv : lecture « かねもち; おかねもち » ; la forme avec お se lit おかねもち" },
+  { "from": "答|こたえ", "to": "答え|こたえ", "note": "n4.csv : okurigana manquant (le mot n'est plus un mot d'un seul kanji)" },
+  { "from": "真中|まんなか", "to": "真ん中|まんなか", "note": "n4.csv : graphie usuelle 真ん中" },
+  { "from": "終る|おわる", "to": "終わる|おわる", "note": "n5.csv : graphie usuelle 終わる" }
+]

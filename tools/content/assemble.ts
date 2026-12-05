@@ -6,6 +6,7 @@ import type {
   SoloWord,
   WordEntry,
 } from '../../src/domain/types';
+import { correctRow, type WordCorrection } from './corrections';
 import { kanjiOf, parseDeck } from './csv';
 
 interface RawKanji {
@@ -25,6 +26,8 @@ export interface AssembleInput {
   hasStrokes?: (kanji: string) => boolean;
   /** Niveaux imposés par kanji, prioritaires sur la source. */
   levelOverrides?: Record<string, number>;
+  /** Corrections de la source, appliquées avant le filtrage par kanji et le dédoublonnage. */
+  corrections?: WordCorrection[];
 }
 
 export interface Report {
@@ -40,6 +43,8 @@ export interface Report {
   skippedRows: number;
   kanaOnly: number;
   solo: number;
+  /** Lignes de deck réécrites par une correction de source. */
+  corrected: number;
 }
 
 /** Sens anglais d'origine, par niveau, pour rédiger le français. */
@@ -64,7 +69,8 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
   // Du plus facile (5) au plus difficile (1) : un mot prend le niveau de la première liste où il apparaît.
   const levels = [...input.levels].sort((a, b) => b - a);
   const frOf = (l: number): FrFile => input.fr[l] ?? { kanji: {}, words: {} };
-  const report: Report = { missingFr: [], missingStrokes: [], blockedByLevel: [], blockedNoLevel: [], unknownFr: [], skippedRows: 0, kanaOnly: 0, solo: 0 };
+  const report: Report = { missingFr: [], missingStrokes: [], blockedByLevel: [], blockedNoLevel: [], unknownFr: [], skippedRows: 0, kanaOnly: 0, solo: 0, corrected: 0 };
+  const byFrom = new Map((input.corrections ?? []).map((c) => [c.from, c]));
   const todo: Todo = {};
   const content = new Map<number, LevelContent>();
   for (const l of levels) {
@@ -109,7 +115,9 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
     if (deck === undefined) continue;
     const parsed = parseDeck(deck);
     report.skippedRows += parsed.skipped;
-    for (const row of parsed.rows) {
+    for (const sourceRow of parsed.rows) {
+      const { row, corrected } = correctRow(sourceRow, byFrom);
+      if (corrected) report.corrected++;
       const id = `${row.written}|${row.kana}`;
       if (seen.has(id)) continue;
       seen.add(id);

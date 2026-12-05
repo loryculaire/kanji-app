@@ -2379,14 +2379,7 @@
     "こた.える",
     "こた.え"
    ],
-   "solo": [
-    {
-     "kana": "こたえ",
-     "fr": [
-      "réponse"
-     ]
-    }
-   ]
+   "solo": []
   },
   {
    "id": "紙",
@@ -3344,8 +3337,9 @@
    "kana": "きこえる",
    "level": 4,
    "fr": [
-    "s'entendre",
-    "être audible"
+    "être audible",
+    "être entendu",
+    "parvenir (son)"
    ],
    "kanji": [
     "聞"
@@ -3659,8 +3653,8 @@
    "kana": "だて",
    "level": 4,
    "fr": [
-    "à n étages",
-    "maison individuelle"
+    "de … étages (bâtiment)",
+    "maison individuelle (一戸建て)"
    ],
    "kanji": [
     "建"
@@ -3913,6 +3907,18 @@
    ]
   },
   {
+   "id": "答え|こたえ",
+   "written": "答え",
+   "kana": "こたえ",
+   "level": 4,
+   "fr": [
+    "réponse"
+   ],
+   "kanji": [
+    "答"
+   ]
+  },
+  {
    "id": "以下|いか",
    "written": "以下",
    "kana": "いか",
@@ -4040,8 +4046,8 @@
    ]
   },
   {
-   "id": "楽む|たのしむ",
-   "written": "楽む",
+   "id": "楽しむ|たのしむ",
+   "written": "楽しむ",
    "kana": "たのしむ",
    "level": 4,
    "fr": [
@@ -4414,9 +4420,9 @@
    ]
   },
   {
-   "id": "お金持ち|かねもち",
+   "id": "お金持ち|おかねもち",
    "written": "お金持ち",
-   "kana": "かねもち",
+   "kana": "おかねもち",
    "level": 4,
    "fr": [
     "riche",
@@ -4448,8 +4454,8 @@
    "kana": "とっきゅう",
    "level": 4,
    "fr": [
-    "express rapide (train)",
-    "train à arrêts limités"
+    "express limité (train)",
+    "train rapide à supplément"
    ],
    "kanji": [
     "特",
@@ -4602,8 +4608,8 @@
    ]
   },
   {
-   "id": "下る|さがる",
-   "written": "下る",
+   "id": "下がる|さがる",
+   "written": "下がる",
    "kana": "さがる",
    "level": 4,
    "fr": [
@@ -4706,7 +4712,7 @@
    "kana": "あす",
    "level": 4,
    "fr": [
-    "demain"
+    "demain (soutenu)"
    ],
    "kanji": [
     "明",
@@ -4867,8 +4873,8 @@
    ]
   },
   {
-   "id": "真中|まんなか",
-   "written": "真中",
+   "id": "真ん中|まんなか",
+   "written": "真ん中",
    "kana": "まんなか",
    "level": 4,
    "fr": [

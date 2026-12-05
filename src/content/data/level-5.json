@@ -413,8 +413,8 @@
      "kana": "さき",
      "fr": [
       "bout, pointe",
-      "devant",
-      "avenir"
+      "devant, plus loin",
+      "avant, d'abord"
      ]
     }
    ]
@@ -637,7 +637,8 @@
     {
      "kana": "とお",
      "fr": [
-      "dix"
+      "dix (choses)",
+      "dix ans (âge)"
      ]
     }
    ]
@@ -2483,8 +2484,8 @@
    ]
   },
   {
-   "id": "終る|おわる",
-   "written": "終る",
+   "id": "終わる|おわる",
+   "written": "終わる",
    "kana": "おわる",
    "level": 5,
    "fr": [
