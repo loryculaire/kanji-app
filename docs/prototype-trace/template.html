@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Prototype – tracé des kanji</title>
+<style>
+  :root { color-scheme: light; --ink:#1d2330; --mute:#6b7384; --line:#d9dde6; --bg:#f6f4ef; --card:#fff; --accent:#b3392f; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.4 -apple-system, system-ui, "Hiragino Sans", sans-serif; overscroll-behavior: none; }
+  body { padding: 12px 14px 40px; max-width: 460px; margin: 0 auto; -webkit-user-select:none; user-select:none; }
+  .tag { font-size:12px; color:var(--mute); text-align:center; margin-bottom:8px; }
+  .tabs { display:flex; gap:6px; background:#e7e3da; padding:4px; border-radius:12px; }
+  .tabs button { flex:1; border:0; background:transparent; padding:9px 4px; border-radius:9px; font:inherit; font-size:14px; color:var(--mute); }
+  .tabs button.on { background:var(--card); color:var(--ink); font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.12); }
+  .prompt { text-align:center; margin:14px 0 8px; min-height:62px; }
+  .prompt .main { font-size:26px; font-weight:600; }
+  .prompt .sub { color:var(--mute); font-size:14px; }
+  .steps { display:flex; justify-content:center; gap:6px; margin-bottom:6px; min-height:22px; }
+  .steps span { width:22px; height:22px; border-radius:6px; border:1.5px solid var(--line); font-size:13px; line-height:19px; text-align:center; color:var(--mute); background:var(--card); }
+  .steps span.cur { border-color:var(--accent); color:var(--accent); }
+  .steps span.ok { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .stage { position:relative; width:min(88vw,340px); height:min(88vw,340px); margin:0 auto; background:var(--card); border:1.5px solid var(--line); border-radius:14px; overflow:hidden; touch-action:none;
+    background-image: linear-gradient(to right, transparent calc(50% - .5px), #e8ebf1 calc(50% - .5px), #e8ebf1 calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom, transparent calc(50% - .5px), #e8ebf1 calc(50% - .5px), #e8ebf1 calc(50% + .5px), transparent calc(50% + .5px)); background-color:var(--card); }
+  .stage canvas, .stage > div { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
+  .info { text-align:center; font-size:14px; color:var(--mute); min-height:22px; margin:8px 0; }
+  .info b { color:var(--accent); }
+  .row { display:flex; gap:8px; margin:8px 0; }
+  .row button, .rate button { flex:1; border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:11px; padding:11px 4px; font:inherit; font-size:14px; }
+  .row button.primary { background:var(--ink); color:#fff; border-color:var(--ink); font-weight:600; }
+  .row button.on { border-color:var(--ink); font-weight:600; }
+  .rate { display:flex; gap:6px; margin-top:10px; }
+  .rate button { font-weight:600; padding:13px 2px; }
+  .rate .r1 { color:#b3392f; } .rate .r2 { color:#a8690a; } .rate .r3 { color:#2c7a4b; } .rate .r4 { color:#2a62b8; }
+  .opts { margin-top:16px; background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; font-size:14px; }
+  .opts label { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:5px 0; }
+  .opts input[type=range] { flex:1; max-width:55%; }
+  .pair { display:flex; gap:8px; justify-content:center; margin:8px 0; }
+  .box { position:relative; width:min(43vw,165px); height:min(43vw,165px); background:var(--card); border:1.5px solid var(--line); border-radius:12px; overflow:hidden; }
+  .box.big { width:min(88vw,340px); height:min(88vw,340px); }
+  .box img, .box > div { position:absolute; inset:0; width:100%; height:100%; }
+  .box small { position:absolute; left:6px; top:4px; font-size:11px; color:var(--mute); z-index:2; }
+  .hide { display:none !important; }
+  .log { margin-top:14px; font-size:12px; color:var(--mute); white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="tag">PROTOTYPE JETABLE · tracé des kanji</div>
+<div class="tabs">
+  <button id="tabA" class="on">A · Correction en direct</button>
+  <button id="tabB">B · Libre puis modèle</button>
+</div>
+
+<div class="prompt"><div class="main" id="pMain"></div><div class="sub" id="pSub"></div></div>
+<div class="steps" id="steps"></div>
+
+<div id="draw">
+  <div class="stage" id="stage"></div>
+  <div class="info" id="info"></div>
+  <div class="row" id="rowA">
+    <button id="aHint">Montrer le trait suivant</button>
+    <button id="aRestart">Recommencer</button>
+  </div>
+  <div class="row hide" id="rowB">
+    <button id="bUndo">Annuler le trait</button>
+    <button id="bClear">Effacer</button>
+    <button id="bOk" class="primary">Valider</button>
+  </div>
+</div>
+
+<div id="result" class="hide">
+  <div id="pairs"></div>
+  <div class="row" id="rowView">
+    <button id="vSide" class="on">Côte à côte</button>
+    <button id="vOver">Superposé</button>
+    <button id="vAnim">Ordre des traits</button>
+  </div>
+</div>
+
+<div id="rating" class="hide">
+  <div class="info" id="rateInfo"></div>
+  <div class="rate">
+    <button class="r1" data-r="À revoir">À revoir</button>
+    <button class="r2" data-r="Difficile">Difficile</button>
+    <button class="r3" data-r="Correct">Correct</button>
+    <button class="r4" data-r="Facile">Facile</button>
+  </div>
+</div>
+
+<div class="opts" id="optsA">
+  <label>Tolérance <input type="range" id="oLen" min="0.5" max="2" step="0.1" value="1"> <span id="oLenV">1.0</span></label>
+  <label>Contour gris du kanji visible <input type="checkbox" id="oOutline"></label>
+  <label>Indice automatique après 3 erreurs <input type="checkbox" id="oHint" checked></label>
+  <label>Accepter un trait tracé à l'envers <input type="checkbox" id="oBack"></label>
+</div>
+
+<div class="log" id="log"></div>
+
+<script>/*__LIB__*/</script>
+<script>
+const DATA = /*__DATA__*/;
+const loader = (c, onLoad) => onLoad(DATA[c]);
+const ITEMS = [
+  { chars:['日'], main:'jour, soleil', sub:'ニチ · ひ' },
+  { chars:['本'], main:'livre, origine', sub:'ホン · もと' },
+  { chars:['食'], main:'manger', sub:'ショク · た.べる' },
+  { chars:['映','画'], main:'えいが', sub:'mot de 2 kanji, l\'un après l\'autre' },
+  { chars:['語'], main:'langue, mot', sub:'ゴ · かた.る' },
+  { chars:['日','本','語'], main:'にほんご', sub:'mot de 3 kanji' },
+];
+const $ = id => document.getElementById(id);
+const S = { variant:'A', item:0, ch:0, mistakes:[], shots:[], view:'side', writer:null, strokes:[], cur:null };
+
+function size() { return $('stage').clientWidth; }
+function log(t) { $('log').textContent = t + '\n' + $('log').textContent; }
+
+function header() {
+  const it = ITEMS[S.item];
+  $('pMain').textContent = it.main; $('pSub').textContent = it.sub;
+  $('steps').innerHTML = it.chars.length < 2 ? '' :
+    it.chars.map((c,i) => `<span class="${i<S.ch?'ok':i===S.ch?'cur':''}">${i<S.ch?c:i+1}</span>`).join('');
+}
+
+function startItem() {
+  S.ch = 0; S.mistakes = []; S.shots = [];
+  $('draw').classList.remove('hide'); $('result').classList.add('hide'); $('rating').classList.add('hide');
+  startChar();
+}
+
+function startChar() {
+  header();
+  $('stage').innerHTML = ''; $('info').textContent = '';
+  S.variant === 'A' ? startA() : startB();
+}
+
+/* ---------- Variante A : correction en direct ---------- */
+function startA() {
+  const it = ITEMS[S.item], c = it.chars[S.ch], n = size();
+  const el = document.createElement('div'); $('stage').appendChild(el);
+  S.mistakes[S.ch] = 0;
+  const total = DATA[c].strokes.length;
+  $('info').textContent = `Trait 1 / ${total}`;
+  S.writer = HanziWriter.create(el, c, {
+    width:n, height:n, padding:14, charDataLoader:loader,
+    showCharacter:false, showOutline:$('oOutline').checked,
+    strokeColor:'#1d2330', outlineColor:'#dfe3ea', drawingColor:'#1d2330', drawingWidth:22,
+    highlightColor:'#b3392f', showHintAfterMisses: $('oHint').checked ? 3 : false,
+    highlightOnComplete:true
+  });
+  S.writer.quiz({
+    leniency: parseFloat($('oLen').value),
+    acceptBackwardsStrokes: $('oBack').checked,
+    onMistake: d => { S.mistakes[S.ch] = d.totalMistakes; $('info').innerHTML = `Trait ${d.strokeNum+1} / ${total} · <b>raté</b> (${d.totalMistakes} erreur${d.totalMistakes>1?'s':''})`; },
+    onCorrectStroke: d => { $('info').textContent = d.strokesRemaining ? `Trait ${d.strokeNum+2} / ${total}` + (d.totalMistakes?` · ${d.totalMistakes} erreur${d.totalMistakes>1?'s':''}`:'') : 'Terminé'; },
+    onComplete: d => { S.mistakes[S.ch] = d.totalMistakes; setTimeout(nextChar, 900); }
+  });
+}
+$('aHint').onclick = () => { if (S.writer && S.writer._quiz) { const q = S.writer._quiz; S.writer.highlightStroke(q._currentStrokeIndex); S.mistakes[S.ch] = (S.mistakes[S.ch]||0); S.hinted = true; } };
+$('aRestart').onclick = () => startChar();
+
+/* ---------- Variante B : tracé libre ---------- */
+let cv, ctx;
+function startB() {
+  const n = size(), dpr = window.devicePixelRatio || 1;
+  cv = document.createElement('canvas'); cv.width = n*dpr; cv.height = n*dpr;
+  $('stage').appendChild(cv); ctx = cv.getContext('2d'); ctx.scale(dpr,dpr);
+  S.strokes = []; S.cur = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+  cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); S.cur = [pos(e)]; S.strokes.push(S.cur); redraw(); };
+  cv.onpointermove = e => { if (!S.cur) return; e.preventDefault(); S.cur.push(pos(e)); redraw(); };
+  cv.onpointerup = cv.onpointercancel = () => { S.cur = null; $('info').textContent = `${S.strokes.length} trait${S.strokes.length>1?'s':''}`; };
+  $('info').textContent = 'Trace librement, puis valide';
+}
+function redraw() {
+  const n = size(); ctx.clearRect(0,0,n,n);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 9; ctx.strokeStyle = '#1d2330'; ctx.fillStyle = '#1d2330';
+  for (const s of S.strokes) {
+    if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0][0], s[0][1], 4.5, 0, 7); ctx.fill(); continue; }
+    ctx.beginPath(); ctx.moveTo(s[0][0], s[0][1]);
+    for (let i=1;i<s.length;i++) ctx.lineTo(s[i][0], s[i][1]);
+    ctx.stroke();
+  }
+}
+$('bUndo').onclick = () => { S.strokes.pop(); redraw(); $('info').textContent = `${S.strokes.length} trait${S.strokes.length>1?'s':''}`; };
+$('bClear').onclick = () => { S.strokes = []; redraw(); $('info').textContent = ''; };
+$('bOk').onclick = () => { S.shots[S.ch] = { img: cv.toDataURL('image/png'), n: S.strokes.length }; nextChar(); };
+
+/* ---------- Suite commune ---------- */
+function nextChar() {
+  const it = ITEMS[S.item];
+  if (S.ch < it.chars.length - 1) { S.ch++; startChar(); return; }
+  S.ch = it.chars.length; header();
+  if (S.variant === 'A') {
+    const m = S.mistakes.reduce((a,b)=>a+(b||0),0);
+    $('rateInfo').innerHTML = m ? `<b>${m} erreur${m>1?'s':''}</b> de tracé. L'app pourrait proposer « ${m>=3?'À revoir':'Difficile'} ».` : 'Aucune erreur de tracé.';
+  } else {
+    $('draw').classList.add('hide'); $('result').classList.remove('hide'); showResult();
+    $('rateInfo').textContent = 'Compare, puis note toi-même.';
+  }
+  $('rating').classList.remove('hide');
+}
+
+let models = [];
+function showResult() {
+  const it = ITEMS[S.item]; const P = $('pairs'); P.innerHTML = ''; models = [];
+  it.chars.forEach((c,i) => {
+    const pair = document.createElement('div'); pair.className = 'pair';
+    const total = DATA[c].strokes.length, mine = S.shots[i].n;
+    if (S.view === 'side') {
+      pair.innerHTML = `<div class="box"><small>toi · ${mine} traits</small><img src="${S.shots[i].img}"></div><div class="box"><small>modèle · ${total} traits</small><div></div></div>`;
+    } else {
+      pair.innerHTML = `<div class="box big"><small>toi ${mine} traits · modèle ${total} traits (rouge)</small><img src="${S.shots[i].img}"><div></div></div>`;
+    }
+    P.appendChild(pair);
+    const host = pair.querySelector('.box > div'); const n = host.clientWidth;
+    models.push(HanziWriter.create(host, c, { width:n, height:n, padding: Math.round(14*n/size0), charDataLoader:loader,
+      showCharacter:true, showOutline:false, strokeColor: S.view==='side' ? '#1d2330' : 'rgba(179,57,47,.45)',
+      strokeAnimationSpeed:1.3, delayBetweenStrokes:120 }));
+  });
+  $('vSide').classList.toggle('on', S.view==='side'); $('vOver').classList.toggle('on', S.view==='over');
+}
+let size0 = 340;
+$('vSide').onclick = () => { S.view='side'; showResult(); };
+$('vOver').onclick = () => { S.view='over'; showResult(); };
+$('vAnim').onclick = async () => { for (const w of models) { await w.animateCharacter(); } };
+
+document.querySelectorAll('.rate button').forEach(b => b.onclick = () => {
+  const it = ITEMS[S.item];
+  log(`${S.variant} · ${it.chars.join('')} → ${b.dataset.r}` + (S.variant==='A' ? ` (erreurs : ${S.mistakes.map(x=>x||0).join('+')})` : ''));
+  S.item = (S.item + 1) % ITEMS.length; startItem();
+});
+
+function setVariant(v) {
+  S.variant = v;
+  $('tabA').classList.toggle('on', v==='A'); $('tabB').classList.toggle('on', v==='B');
+  $('rowA').classList.toggle('hide', v!=='A'); $('rowB').classList.toggle('hide', v!=='B'); $('optsA').classList.toggle('hide', v!=='A');
+  startItem();
+}
+$('tabA').onclick = () => setVariant('A'); $('tabB').onclick = () => setVariant('B');
+$('oLen').oninput = () => { $('oLenV').textContent = parseFloat($('oLen').value).toFixed(1); };
+['oLen','oOutline','oHint','oBack'].forEach(id => $(id).onchange = () => { if (S.variant==='A' && S.ch < ITEMS[S.item].chars.length) startChar(); });
+document.addEventListener('touchmove', e => { if (e.target.closest('.stage')) e.preventDefault(); }, { passive:false });
+
+size0 = size(); setVariant('A');
+</script>
+</body>
+</html>
