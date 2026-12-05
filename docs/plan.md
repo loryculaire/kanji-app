@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, React 18, Vite, `vite-plugin-pwa`, Dexie (IndexedDB), `ts-fsrs`, `hanzi-writer`, Vitest (+ `fake-indexeddb`), Playwright, GitHub Actions + GitHub Pages.
 
-**Spec:** `docs/spec.md`. Le prototype de tracé de référence est dans `prototypes/trace-kanji/` du même dépôt. Les deux sont à copier dans `docs/` du nouveau dépôt à la Tâche 1.
+**Spec:** `docs/spec.md`. Le prototype de tracé de référence est dans `docs/prototype-trace/`.
 
 ## Global Constraints
 
