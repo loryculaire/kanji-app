@@ -70,8 +70,8 @@ e2e/                                      *.spec.ts
 **Interfaces:**
 - Produces: commandes `npm test`, `npm run e2e`, `npm run build`, `npm run dev` ; `vite.config.ts` avec `base: '/<dépôt>/'` ; projet Playwright `iphone` (`devices['iPhone 13']`) qui lance `vite preview` sur le build.
 
-- [ ] **Step 1 :** Créer le dépôt (`gh api user/repos -f name=<dépôt> -F private=true`), l'attacher à la session, y copier la spec et le prototype.
-- [ ] **Step 2 : Écrire le test e2e qui échoue**
+- [x] **Step 1 :** Créer le dépôt (`gh api user/repos -f name=<dépôt> -F private=true`), l'attacher à la session, y copier la spec et le prototype.
+- [x] **Step 2 : Écrire le test e2e qui échoue**
 
 ```ts
 // e2e/offline.spec.ts
@@ -91,10 +91,10 @@ test('aucune requête vers un autre hôte', async ({ page }) => {
 });
 ```
 
-- [ ] **Step 3 :** `npm run e2e -- --trace off` → ÉCHEC (pas d'app).
-- [ ] **Step 4 :** Mettre en place Vite + React + TS + `vite-plugin-pwa` (precache de tous les fichiers du build, manifeste avec nom, icônes 192/512 et `display: 'standalone'`, nouvelle version activée au lancement suivant), un écran d'accueil vide titré « Mes sélections », Vitest et Playwright.
-- [ ] **Step 5 :** `npm run build && npm run e2e -- --trace off` → 2 tests passent.
-- [ ] **Step 6 :** Écrire `deploy.yml` : sur push vers `main`, `npm ci`, `npm test`, `npm run build`, puis déploiement Pages (`actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`).
+- [x] **Step 3 :** `npm run e2e -- --trace off` → ÉCHEC (pas d'app).
+- [x] **Step 4 :** Mettre en place Vite + React + TS + `vite-plugin-pwa` (precache de tous les fichiers du build, manifeste avec nom, icônes 192/512 et `display: 'standalone'`, nouvelle version activée au lancement suivant), un écran d'accueil vide titré « Mes sélections », Vitest et Playwright.
+- [x] **Step 5 :** `npm run build && npm run e2e -- --trace off` → 2 tests passent.
+- [x] **Step 6 :** Écrire `deploy.yml` : sur push vers `main`, `npm ci`, `npm test`, `npm run build`, puis déploiement Pages (`actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`).
 - [ ] **Step 7 :** Commit. Pousser sur `main` une fois l'accord de le porteur du projet obtenu ; vérifier que l'adresse Pages répond.
 
 ### Task 2 : Composants de tracé, sur une page d'essai
@@ -120,7 +120,7 @@ export function suggestRating(mistakes: number, hintUsed: boolean): Rating; // 0
 - `hanziAdapter.ts` est le seul fichier qui importe `hanzi-writer` (version épinglée exactement).
 - `TracingLab` (route `#lab`) enchaîne 日, 本, 食, 映画, 語, 日本語 avec les deux variantes, comme le prototype. Elle disparaît à la Tâche 13. *(Note : laboratoire supprimé à la Tâche 13 ; ses tests de robustesse passent désormais par les vraies cartes de séance.)*
 
-- [ ] **Step 1 : Tests unitaires de `suggestRating`**
+- [x] **Step 1 : Tests unitaires de `suggestRating`**
 
 ```ts
 expect(suggestRating(0, false)).toBe('good');
@@ -129,7 +129,7 @@ expect(suggestRating(3, false)).toBe('again');
 expect(suggestRating(0, true)).toBe('again');
 ```
 
-- [ ] **Step 2 : Tests e2e qui échouent** (`e2e/helpers/strokes.ts` fournit `drawStroke(page, median)` qui rejoue une médiane du modèle en événements tactiles, et `cancelMidStroke(page)` qui émet `touchstart`, deux `touchmove`, puis `touchcancel`).
+- [x] **Step 2 : Tests e2e qui échouent** (`e2e/helpers/strokes.ts` fournit `drawStroke(page, median)` qui rejoue une médiane du modèle en événements tactiles, et `cancelMidStroke(page)` qui émet `touchstart`, deux `touchmove`, puis `touchcancel`).
 
 ```ts
 test('correction en direct : un tracé juste termine le kanji sans erreur', ...);   // 日 → onDone {mistakes:0}
@@ -148,10 +148,10 @@ test('tracé libre : annuler, effacer, valider, puis comparaison côte à côte 
 test('mot de deux kanji : 映 puis 画, indicateur de progression', ...);
 ```
 
-- [ ] **Step 3 :** Lancer → ÉCHEC.
-- [ ] **Step 4 :** Implémenter. Exigences non déterminées par les tests : `touch-action: none` sur la zone ; écoute de `pointercancel`, `touchcancel`, `blur` et `visibilitychange` qui abandonne le trait en cours ; le composant recrée son instance `hanzi-writer` quand `char` change et la détruit au démontage ; aucun `setTimeout` ne survit au démontage.
-- [ ] **Step 5 :** Chercher la cause du blocage vu par le porteur du projet sur le prototype (correction en direct inerte jusqu'à un changement d'onglet) avec la compétence `superpowers:systematic-debugging`, en partant de `docs/prototype-trace/template.html`. Consigner la cause, ou l'absence de reproduction, dans `docs/trace-blocage.md`.
-- [ ] **Step 6 :** `npm test && npm run e2e -- --trace off` → tout passe.
+- [x] **Step 3 :** Lancer → ÉCHEC.
+- [x] **Step 4 :** Implémenter. Exigences non déterminées par les tests : `touch-action: none` sur la zone ; écoute de `pointercancel`, `touchcancel`, `blur` et `visibilitychange` qui abandonne le trait en cours ; le composant recrée son instance `hanzi-writer` quand `char` change et la détruit au démontage ; aucun `setTimeout` ne survit au démontage.
+- [x] **Step 5 :** Chercher la cause du blocage vu par le porteur du projet sur le prototype (correction en direct inerte jusqu'à un changement d'onglet) avec la compétence `superpowers:systematic-debugging`, en partant de `docs/prototype-trace/template.html`. Consigner la cause, ou l'absence de reproduction, dans `docs/trace-blocage.md`.
+- [x] **Step 6 :** `npm test && npm run e2e -- --trace off` → tout passe.
 - [ ] **Step 7 :** Commit, déployer, et demander à le porteur du projet d'essayer `…/#lab` au doigt (cinq minutes, les deux variantes, 日本語 compris). La tâche n'est close qu'après son retour. *(Note : `#lab` n'existe plus depuis la Tâche 13 ; l'essai au doigt se fait dans une séance « Écriture » ou « Kana → kanji ».)*
 
 ### Task 3 : Fabrication du contenu
@@ -189,7 +189,7 @@ export function validateFr(fr: FrFile): string[];        // erreurs : entrée vi
 
 - CLI : `npm run content:fetch` ; `npm run content:build -- --levels 5,4` écrit `src/content/data/level-N.json` et `strokes-N.json`, et sort en code 1 si `missingFr`, `missingStrokes` ou `validateFr` ne sont pas vides ; `--draft <dossier>` écrit ailleurs, tolère le français manquant et produit `todo-level-N.json` (identifiant → sens anglais).
 
-- [ ] **Step 1 : Tests qui échouent**, sur des fixtures de quelques lignes :
+- [x] **Step 1 : Tests qui échouent**, sur des fixtures de quelques lignes :
 
 ```ts
 expect(kanjiOf('食べる')).toEqual(['食']);
@@ -207,12 +207,12 @@ expect(parseDeckCsv('expression,reading,meaning,tags,guid\n足; 脚,あし,"foot
 // stabilité : assemble deux fois de suite → mêmes identifiants, même ordre
 ```
 
-- [ ] **Step 2 :** `npm test -- tools/content` → ÉCHEC.
-- [ ] **Step 3 :** Implémenter `fetch.ts` (télécharge les deux fichiers sources aux commits du verrou dans `content/sources/`, ignoré par git), puis `csv.ts`, `assemble.ts`, `validateFr.ts`, `build.ts`.
-- [ ] **Step 4 :** `npm test -- tools/content` → passe.
-- [ ] **Step 5 :** `npm run content:fetch && npm run content:build -- --levels 5,4 --draft /tmp/draft` → rapport attendu : 245 kanji, environ 356 mots, 0 tracé manquant.
-- [ ] **Step 6 : Preuve d'extensibilité.** `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3` → se termine, le rapport contient des kanji et des mots de niveau 3, aucun fichier du dépôt n'est modifié. Consigner les chiffres dans le README.
-- [ ] **Step 7 :** Commit.
+- [x] **Step 2 :** `npm test -- tools/content` → ÉCHEC.
+- [x] **Step 3 :** Implémenter `fetch.ts` (télécharge les deux fichiers sources aux commits du verrou dans `content/sources/`, ignoré par git), puis `csv.ts`, `assemble.ts`, `validateFr.ts`, `build.ts`.
+- [x] **Step 4 :** `npm test -- tools/content` → passe.
+- [x] **Step 5 :** `npm run content:fetch && npm run content:build -- --levels 5,4 --draft /tmp/draft` → rapport attendu : 245 kanji, environ 356 mots, 0 tracé manquant.
+- [x] **Step 6 : Preuve d'extensibilité.** `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3` → se termine, le rapport contient des kanji et des mots de niveau 3, aucun fichier du dépôt n'est modifié. Consigner les chiffres dans le README.
+- [x] **Step 7 :** Commit.
 
 ### Task 4 : Français N5 et N4
 
@@ -221,10 +221,10 @@ Tâche de rédaction, sans cycle de test : la vérification est la construction 
 **Files:**
 - Create: `content/fr/level-5.json`, `content/fr/level-4.json`, `src/content/data/level-5.json`, `level-4.json`, `strokes-5.json`, `strokes-4.json`
 
-- [ ] **Step 1 :** Partir de `/tmp/draft/todo-level-N.json`. Rédiger par lots d'une centaine d'entrées : un à trois sens, le plus courant d'abord, quelques mots chacun, en minuscules, sans article superflu ; verbes à l'infinitif ; pour les mots d'un seul kanji, le sens du mot et non celui du kanji.
+- [x] **Step 1 :** Partir de `/tmp/draft/todo-level-N.json`. Rédiger par lots d'une centaine d'entrées : un à trois sens, le plus courant d'abord, quelques mots chacun, en minuscules, sans article superflu ; verbes à l'infinitif ; pour les mots d'un seul kanji, le sens du mot et non celui du kanji.
 - [ ] **Step 2 :** Relecture par un second agent : tous les kanji, un mot sur cinq, et tous les mots ayant plusieurs lectures ou des homophones. Corriger.
-- [ ] **Step 3 :** `npm run content:build -- --levels 5,4` → code 0, `missingFr` vide.
-- [ ] **Step 4 :** Commit du français et des fichiers générés.
+- [x] **Step 3 :** `npm run content:build -- --levels 5,4` → code 0, `missingFr` vide.
+- [x] **Step 4 :** Commit du français et des fichiers générés.
 
 ### Task 5 : Validation des lectures tapées
 
@@ -241,7 +241,7 @@ export function kanjiReadingAccepts(k: KanjiEntry, input: string): boolean;
 export function checkWordReading(w: WordEntry, input: string, allWords: WordEntry[]): 'correct' | 'autre-lecture' | 'faux';
 ```
 
-- [ ] **Step 1 : Tests qui échouent**
+- [x] **Step 1 : Tests qui échouent**
 
 ```ts
 const ei = { id:'映', on:['エイ'], kun:['うつ.る','は.える','-ば.え'], solo:[], ... };
@@ -255,8 +255,8 @@ expect(checkWordReading(ashita, 'あさ', words)).toBe('faux');
 expect(hasLatin('eiga')).toBe(true); expect(hasLatin('えいが')).toBe(false);
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer (`npm test -- kana` passe).
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer (`npm test -- kana` passe).
+- [x] **Step 5 :** Commit.
 
 ### Task 6 : Chargement du contenu, apparition des mots, homophones
 
@@ -277,7 +277,7 @@ export function needsMeaningHint(word: WordEntry, pool: WordEntry[]): boolean;
 export function exampleWords(kanjiId: string, pool: WordEntry[]): WordEntry[];   // au plus 3
 ```
 
-- [ ] **Step 1 : Tests qui échouent**
+- [x] **Step 1 : Tests qui échouent**
 
 ```ts
 expect(ids(eligibleWords(new Set(['映']), c))).not.toContain('映画|えいが');
@@ -293,8 +293,8 @@ expect(needsMeaningHint(kouenParc, [kouenParc, eiga])).toBe(false);
 // loadContent : un fichier level-3.json ajouté dans un dossier de fixtures apparaît dans levels sans changement de code
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 7 : Calendrier
 
@@ -313,7 +313,7 @@ export function formatDelay(ms: number): string;
 export function isLearning(card: FsrsCard): boolean;         // en apprentissage ou réapprentissage
 ```
 
-- [ ] **Step 1 : Tests qui échouent**
+- [x] **Step 1 : Tests qui échouent**
 
 ```ts
 expect(studyDay(new Date(2026, 11, 5, 3, 59))).toBe('2026-12-04');
@@ -333,8 +333,8 @@ expect(formatDelay(-5_000)).toBe('1 min');                    // horloge reculé
 expect(intervalLabels(c0, now).again).toBe('1 min');
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC) ; implémenter avec `ts-fsrs` configuré aux valeurs des Global Constraints (vérifier dans la documentation de la version installée les noms des paramètres de paliers) ; relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC) ; implémenter avec `ts-fsrs` configuré aux valeurs des Global Constraints (vérifier dans la documentation de la version installée les noms des paramètres de paliers) ; relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 8 : Files de séance et progression
 
@@ -360,7 +360,7 @@ export function exposureOf(elementId: ElementId, states: Map<CardId, CardState>)
 
 Règles que les tests ne suffisent pas à dire : une carte est « due » si elle est en (ré)apprentissage, ou si la journée d'étude de son échéance est aujourd'hui ou avant. `pickNext` sert dans l'ordre : apprentissage arrivé à échéance, révisions dues, nouvelles, puis apprentissage pas encore à échéance (la plus proche d'abord) ; `null` quand tout est vide. `fresh` est trié kanji avant mots, puis par niveau (N5 d'abord), puis dans l'ordre du contenu ; pour un élément, dans l'ordre de `KANJI_EXERCISES` / `WORD_EXERCISES`. `buildFreeQueue` trie par stabilité croissante, les cartes jamais introduites en tête.
 
-- [ ] **Step 1 : Tests qui échouent**
+- [x] **Step 1 : Tests qui échouent**
 
 ```ts
 // quota : 30 cartes de lecture jamais introduites, newPerDay 20, 5 introduites aujourd'hui → fresh.length === 15
@@ -380,8 +380,8 @@ Règles que les tests ne suffisent pas à dire : une carte est « due » si elle
 //   toutes les cartes introduites à 21 j ou plus → 'acquis' ; une seule à 5 j → 'en-apprentissage'
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 9 : Stockage, sauvegarde, restauration
 
@@ -409,7 +409,7 @@ export class BackupFormatError extends Error { reason: 'pas-une-sauvegarde' | 'v
 shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | null; lastReviewAt: number | null; now: number }): boolean;
 ```
 
-- [ ] **Step 1 : Tests qui échouent**
+- [x] **Step 1 : Tests qui échouent**
 
 ```ts
 // supprimer une sélection ne supprime aucun état de carte
@@ -422,8 +422,8 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 //   sauvegardé il y a 20 j avec révision depuis → true ; sans révision depuis → false ; aucune révision → false
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 10 : Accueil et éditeur de sélection
 
@@ -433,7 +433,7 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 - Consumes: Tâches 6, 8, 9.
 - Produces: routes par ancre `#` (accueil), `#selection-<id>`, `#lancer-<id>` (`tout` pour « Tout ») ; `useAppData()` qui expose contenu, sélections, états et réglages.
 
-- [ ] **Step 1 : Tests e2e qui échouent**
+- [x] **Step 1 : Tests e2e qui échouent**
 
 ```ts
 // première ouverture : « Mes sélections », ligne « Tout » présente, bouton « Nouvelle sélection »
@@ -445,8 +445,8 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // recharger la page : les sélections sont toujours là
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter (compteurs via `buildCalendarQueue` ; appeler `requestPersistence()` à la création de la première sélection), relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter (compteurs via `buildCalendarQueue` ; appeler `requestPersistence()` à la création de la première sélection), relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 11 : Déroulé de séance, exercices « lecture » et « rappel »
 
@@ -455,7 +455,7 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 **Interfaces:**
 - Produces: `<RatingBar labels={Record<Rating,string>} suggested?={Rating} allowed?={Rating[]} onRate={(r: Rating) => void} />` ; `<CardBack element pool />` (lectures, sens, décomposition d'un mot, jusqu'à trois mots d'exemple pour un kanji, mots « solo ») ; `Session` prend `{ selectionId, exercise, free }` et choisit le composant de carte par exercice (les trois autres arrivent aux Tâches 12 et 13).
 
-- [ ] **Step 1 : Tests e2e qui échouent** (horloge pilotée par `page.clock`)
+- [x] **Step 1 : Tests e2e qui échouent** (horloge pilotée par `page.clock`)
 
 ```ts
 // lanceur : choix « Lecture », « Rappel », « Écriture », « Kanji → kana », « Kana → kanji », « Tous mélangés »
@@ -470,14 +470,14 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // séance interrompue (rechargement en cours de route) : les réponses déjà données sont conservées
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 12 : Exercice « kanji → kana »
 
 **Files:** Create `src/ui/cards/CardKanjiKana.tsx`, `src/ui/KeyboardHelp.tsx`, `e2e/typed.spec.ts`
 
-- [ ] **Step 1 : Tests e2e qui échouent**
+- [x] **Step 1 : Tests e2e qui échouent**
 
 ```ts
 // 映画 + « えいが » : « Juste », boutons Difficile / Correct / Facile seulement
@@ -490,14 +490,14 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // le champ a lang="ja", autocapitalize="off", autocorrect="off"
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter avec `kanjiReadingAccepts`, `checkWordReading`, `hasLatin`, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter avec `kanjiReadingAccepts`, `checkWordReading`, `hasLatin`, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 13 : Exercices de tracé « écriture » et « kana → kanji »
 
 **Files:** Create `src/ui/cards/CardEcriture.tsx`, `CardKanaKanji.tsx`, `e2e/tracing-cards.spec.ts` ; Delete `src/ui/screens/TracingLab.tsx`
 
-- [ ] **Step 1 : Tests e2e qui échouent**
+- [x] **Step 1 : Tests e2e qui échouent**
 
 ```ts
 // écriture 日, correction en direct, sans erreur : « Correct » est présélectionné ; avec 2 erreurs : « Difficile » ; l'utilisateur peut choisir autre chose
@@ -510,14 +510,14 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // le réglage de variante, de tolérance et de contour est respecté
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter avec les composants de la Tâche 2, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter avec les composants de la Tâche 2, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 14 : Réglages, sauvegarde, à propos, aide à l'installation
 
 **Files:** Create `src/ui/screens/Settings.tsx`, `Backup.tsx`, `About.tsx`, `InstallHelp.tsx`, `e2e/settings-backup.spec.ts`
 
-- [ ] **Step 1 : Tests e2e qui échouent**
+- [x] **Step 1 : Tests e2e qui échouent**
 
 ```ts
 // réglages : les cinq réglages montrent les défauts (20, correction en direct, 1,3, contour masqué, côte à côte) et persistent après rechargement
@@ -529,14 +529,14 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // aide à l'installation : étapes Safari iPhone et Chrome Android ; masquée quand l'app tourne déjà installée
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC) ; implémenter. Le fichier est remis par la feuille de partage quand `navigator.canShare({ files })` est vrai, sinon par téléchargement. Relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC) ; implémenter. Le fichier est remis par la feuille de partage quand `navigator.canShare({ files })` est vrai, sinon par téléchargement. Relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 15 : Hors-ligne complet et mises à jour
 
 **Files:** Modify `vite.config.ts`, `src/main.tsx`, `src/storage/db.ts` ; Create `e2e/offline-journey.spec.ts`, `e2e/update.spec.ts`
 
-- [ ] **Step 1 : Tests e2e qui échouent**
+- [x] **Step 1 : Tests e2e qui échouent**
 
 ```ts
 // parcours complet hors ligne : installer le cache, couper le réseau, créer une sélection, faire une séance de chaque exercice, sauvegarder → aucune requête échouée
@@ -546,13 +546,13 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // stockage indisponible (IndexedDB refusé) : écran d'explication, pas de page blanche
 ```
 
-- [ ] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
-- [ ] **Step 5 :** Commit.
+- [x] **Step 2–4 :** Lancer (ÉCHEC), implémenter, relancer.
+- [x] **Step 5 :** Commit.
 
 ### Task 16 : Vérification finale et remise
 
-- [ ] **Step 1 :** `npm test && npm run build && npm run e2e -- --trace off` → tout passe. Relancer la preuve N3 de la Tâche 3.
-- [ ] **Step 2 :** Rejouer les e2e sur un profil Android (`devices['Pixel 7']`) ; noter les écarts.
+- [x] **Step 1 :** `npm test && npm run build && npm run e2e -- --trace off` → tout passe. Relancer la preuve N3 de la Tâche 3.
+- [x] **Step 2 :** Rejouer les e2e sur un profil Android (`devices['Pixel 7']`) ; noter les écarts.
 - [ ] **Step 3 :** Revue de la branche entière avec `superpowers:requesting-code-review`, spec en main.
 - [ ] **Step 4 :** Déployer. Écrire dans le README : comment ajouter un niveau, comment corriger une traduction, et la liste d'essais à faire sur téléphone.
 - [ ] **Step 5 :** Remettre à le porteur du projet la liste de ce qui n'a pas pu être vérifié sans appareil : installation sur l'écran d'accueil iPhone, tracé au doigt, clavier japonais, feuille de partage pour la sauvegarde vers iCloud Drive, persistance des données après plusieurs jours, et tout Android réel.

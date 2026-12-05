@@ -1,20 +1,40 @@
 # Kanji
 
-Application web installable (PWA) de révision de kanji, entièrement en français et utilisable hors ligne.
+Application web installable (PWA) de révision de kanji japonais, entièrement en français, qui fonctionne hors ligne sur iPhone (Safari) et Android (Chrome). Elle couvre les niveaux JLPT N5 et N4 (246 kanji, 339 mots) et s'étend à N3, N2 et N1 sans changer le code.
+
+On compose des **sélections** de kanji, puis on révise par séances. Un calendrier de répétition espacée (FSRS) décide quelles cartes reviennent : 20 nouvelles cartes par jour par défaut, paliers d'apprentissage de 1 puis 10 minutes, rétention visée 0,9, changement de journée à 4 h. Cinq exercices :
+
+- **Lecture** : on voit le kanji ou le mot, on se donne sens et lecture de tête, puis on se note (À revoir, Difficile, Correct, Facile).
+- **Rappel** : on voit le sens français d'un mot, on retrouve le mot de tête.
+- **Écriture** : on voit le sens et les lectures d'un kanji, on le trace au doigt.
+- **Kanji → kana** : on tape la lecture au clavier japonais.
+- **Kana → kanji** : on voit la lecture d'un mot, on trace ses kanji.
+
+Le tracé existe en deux variantes (réglage) : correction en direct, ou tracé libre puis comparaison avec le modèle (côte à côte ou superposé). Tout tient dans l'app : aucune requête réseau à l'exécution hors des fichiers de l'app, pas de CDN, pas de télémétrie. Spécification : `docs/spec.md`.
 
 ## Commandes
 
-- `npm run dev` : serveur de développement
-- `npm test` : tests unitaires (Vitest)
-- `npm run build` : construction dans `dist/`
-- `npm run e2e -- --trace off` : tests de bout en bout (Playwright, construit puis lance `vite preview`)
+- `npm install` : installe les dépendances (Node 22).
+- `npm run dev` : serveur de développement.
+- `npm test` : tests unitaires (Vitest).
+- `npm run build` : vérification des types puis construction dans `dist/`.
+- `npm run preview` : sert `dist/` sous `/kanji-app/`.
+- `npm run e2e -- --trace off` : tests de bout en bout (Playwright ; construit puis lance `vite preview`). Deux profils : `iphone` (iPhone 13) et `android` (Pixel 7), tous deux sur Chromium. Un seul profil : `npm run e2e -- --project=android --trace off`.
+- `npm run content:fetch` et `npm run content:build` : pipeline de contenu (voir plus bas).
 
-Si Playwright ne trouve pas son Chromium, définir `PW_CHROMIUM_PATH` avec le chemin d'un Chromium installé (facultatif).
+Si Playwright ne trouve pas son Chromium, définir `PW_CHROMIUM_PATH` avec le chemin d'un Chromium installé (facultatif). N'exécute pas `playwright install` dans un environnement sans accès à ses téléchargements.
 
-## Déploiement
+## Publier
 
-Un push sur `main` lance `.github/workflows/deploy.yml` (tests, build, GitHub Pages).
-L'app est servie sous `/kanji-app/`.
+Un push sur `main` lance `.github/workflows/deploy.yml` : `npm ci`, `npm test`, `npm run build`, puis publication de `dist/` sur GitHub Pages (aucun secret requis). L'app est servie sous `/kanji-app/`. Prérequis, une seule fois : dans les réglages du dépôt, Pages, source « GitHub Actions ». Le workflow peut aussi être lancé à la main (`workflow_dispatch`).
+
+Mises à jour côté utilisateur : l'app se met à jour toute seule en arrière-plan quand il y a du réseau, mais la nouvelle version n'est activée qu'au lancement suivant, après fermeture complète de l'app ; jamais au milieu d'une séance. L'identifiant de version est affiché dans « À propos ».
+
+## Où sont les données de l'utilisateur
+
+Tout reste dans le téléphone, dans la base IndexedDB `app-kanji` du navigateur, attachée à l'adresse de l'app : sélections, état de chaque carte, journal des réponses, réglages. Rien n'est envoyé nulle part. Conséquences : désinstaller l'app ou vider les données du site efface tout ; sur iPhone, l'app installée sur l'écran d'accueil peut avoir un stockage séparé de Safari (installer avant de créer ses sélections, ou passer par une sauvegarde puis une restauration) ; Safari peut purger les données d'un site resté longtemps inutilisé.
+
+Sauvegarde : écran « Sauvegarde », bouton « Sauvegarder », qui crée un fichier `app-kanji-AAAA-MM-JJ.json` remis par la feuille de partage du téléphone (à ranger par exemple dans iCloud Drive avec l'app Fichiers). Si le partage échoue : « Télécharger le fichier » ou « Copier le contenu » (à coller dans un fichier texte). « Restaurer » lit un tel fichier, demande confirmation, puis remplace toutes les données de l'app. Un fichier invalide ou trop récent est refusé sans rien modifier. L'accueil rappelle de sauvegarder quand la dernière sauvegarde a plus de 14 jours.
 
 ## Contenu (kanji, mots, tracés)
 
@@ -38,10 +58,34 @@ Un mot est écarté s'il est écrit en kana seuls, ou « bloqué » : par un kan
 
 Mots d'un seul kanji, rattachés à leur kanji : 124 (答|こたえ, corrigé en 答え, n'en est plus un). Mots en kana seuls, exclus : 277. Mots bloqués par un kanji d'un niveau non chargé : 605. Mots bloqués par un kanji sans niveau : 29 (kanji concernés : 飴椅鍵可丈醤鹸誰碗無箸貼噛嘘痩坊匂挨拶噌凄喉叱濡頃). Tracés manquants : 0. Lignes CSV écartées pour lecture vide : 2.
 
-### Ajouter un niveau
+### Ajouter un niveau JLPT (N3, puis N2, N1)
 
-Le niveau est un paramètre : `--levels 5,4,3` charge N3 (kanji, mots, tracés), puis il faut rédiger `content/fr/level-3.json`.
+Le niveau est un paramètre du pipeline ; l'app charge tout fichier `src/content/data/level-N.json` présent (et le `strokes-N.json` correspondant), sans modification du code. Pas à pas, par exemple pour N3 :
+
+1. `npm run content:fetch` : télécharge les sources aux commits figés (un accès à raw.githubusercontent.com suffit).
+2. `npm run content:build -- --levels 5,4,3 --draft /tmp/draft` : écrit un brouillon hors du dépôt et affiche le rapport (kanji, mots, tracés manquants, français manquant). Toujours lister **tous** les niveaux déjà chargés, plus le nouveau : charger N3 débloque des mots de N5 et N4 (voir les chiffres plus bas), et ces mots ont aussi besoin de français.
+3. Ouvrir `/tmp/draft/todo-level-3.json` (et `todo-level-5.json`, `todo-level-4.json`) : pour chaque identifiant, les sens anglais d'origine. Les identifiants sont le caractère pour un kanji (`映`) et `forme|lecture` pour un mot (`映画|えいが`).
+4. Rédiger `content/fr/level-3.json`, de la forme `{ "kanji": { "映": ["refléter", "projeter"] }, "words": { "映画|えいが": ["film"] } }`. Règles (vérifiées par la construction) : un à trois sens par entrée, le plus courant d'abord ; six mots au plus par sens ; aucune entrée vide ; sens courts, en minuscules, sans article superflu ; verbes à l'infinitif ; pour un mot d'un seul kanji, le sens du mot et non celui du kanji ; aucun identifiant absent du contenu. Pour les mots de N5 et N4 qui viennent d'être débloqués, ajouter leurs entrées dans `content/fr/level-5.json` et `content/fr/level-4.json`. Un fichier absent compte comme vide.
+5. `npm run content:build -- --levels 5,4,3` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Il sort en code 1, sans rien écrire, tant qu'il manque du français ou un tracé : la liste des identifiants manquants est affichée, reprendre à l'étape 4.
+6. Traiter les mots « sans niveau » (kanji sans niveau JLPT dans la source) si on veut les garder : voir « Corriger » plus bas.
+7. `npm test`, `npm run build`, `npm run e2e -- --trace off`, puis committer les fichiers de `content/fr/` et de `src/content/data/`, et pousser sur `main`. Les sélections et l'historique existants ne sont pas touchés ; le nouveau niveau apparaît dans l'éditeur de sélection.
+
+Pour N2 puis N1, même chose avec `--levels 5,4,3,2` puis `--levels 5,4,3,2,1` (`content:fetch` a déjà récupéré les listes N2 et N1). La taille du precache grandit avec chaque niveau.
+
+### Corriger une traduction ou une graphie
+
+- Traduction française : modifier l'entrée dans `content/fr/level-N.json`, relancer `npm run content:build -- --levels 5,4` (ajouter les niveaux chargés), committer `content/fr` et `src/content/data`.
+- Graphie ou lecture erronée de la source : ajouter `{ "from": "forme|lecture", "to": "forme|lecture", "note": "pourquoi" }` à `content/word-corrections.json`, puis reconstruire. Attention, l'identifiant d'un mot change avec sa graphie : les cartes déjà révisées sous l'ancien identifiant ne suivent pas.
+- Niveau d'un kanji sans niveau ou mal classé : `content/level-overrides.json`, par exemple `{ "kanji": { "碗": 3 } }`, puis reconstruire.
+
+### Preuve d'extensibilité (N3)
 
 Preuve N3 (mesure à part, `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3`, aucun fichier du dépôt modifié) : avec N3 chargé, N5 = 80 kanji et 320 mots, N4 = 166 kanji et 318 mots, N3 = 367 kanji et 848 mots ; 309 mots d'un seul kanji, 519 en kana seuls, 1070 bloqués par niveau, 126 sans niveau ; 0 tracé manquant. Ces chiffres diffèrent de ceux de N5+N4 seuls, car charger N3 débloque des mots.
 
-La spécification est dans `docs/spec.md`.
+## Sources et licences
+
+Kanji, lectures, sens (KANJIDIC2, EDRDG, CC BY-SA 4.0), niveaux JLPT (listes de Jonathan Waller, CC BY), vocabulaire (open-anki-jlpt-decks, MIT), kanji-data (MIT) et tracés (hanzi-writer-data-jp, dérivé d'animCJK ; Arphic Public License et LGPL) : détail, versions figées et textes dans `NOTICE.md`, repris par l'écran « À propos » de l'app. Le contenu dérivé, traductions françaises comprises, est partagé sous CC BY-SA 4.0.
+
+## Essais sur téléphone
+
+La liste des essais à faire à la main sur un vrai téléphone est dans `docs/essais-telephone.md`.
