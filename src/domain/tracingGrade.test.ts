@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { suggestRating } from './tracingGrade';
+import { suggestRating, suggestRatingForAll } from './tracingGrade';
 
 describe('suggestRating', () => {
   it('propose Correct sans erreur', () => {
@@ -16,5 +16,16 @@ describe('suggestRating', () => {
   it("propose À revoir dès que l'indice a été utilisé", () => {
     expect(suggestRating(0, true)).toBe('again');
     expect(suggestRating(1, true)).toBe('again');
+  });
+});
+
+describe('suggestRatingForAll', () => {
+  it('cumule les erreurs de tous les kanji d’un mot', () => {
+    expect(suggestRatingForAll([{ mistakes: 0, hintUsed: false }, { mistakes: 0, hintUsed: false }])).toBe('good');
+    expect(suggestRatingForAll([{ mistakes: 1, hintUsed: false }, { mistakes: 1, hintUsed: false }])).toBe('hard');
+    expect(suggestRatingForAll([{ mistakes: 2, hintUsed: false }, { mistakes: 1, hintUsed: false }])).toBe('again');
+  });
+  it('un indice sur un seul kanji suffit pour proposer À revoir', () => {
+    expect(suggestRatingForAll([{ mistakes: 0, hintUsed: false }, { mistakes: 0, hintUsed: true }])).toBe('again');
   });
 });

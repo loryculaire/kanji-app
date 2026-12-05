@@ -6,8 +6,9 @@ import './tracing.css';
 interface Item {
   char: string;
   data: StrokeData;
-  drawing: string;
-  strokeCount: number;
+  /** Dessin de l'utilisateur ; absent de tous les éléments, seuls les modèles sont montrés (« Je ne sais pas »). */
+  drawing?: string;
+  strokeCount?: number;
 }
 
 interface Props {
@@ -31,7 +32,7 @@ function Model({ char, data, color, register }: { char: string; data: StrokeData
   return <div ref={hostRef} className="compare-model" />;
 }
 
-/** Dessins de l'utilisateur face au modèle, côte à côte ou superposés, avec l'ordre des traits rejouable. */
+/** Dessins de l'utilisateur face au modèle, côte à côte ou superposés (ou modèle seul), avec l'ordre des traits rejouable. */
 export function TracingCompare({ items, mode }: Props) {
   const views = useRef(new Map<number, ModelView>());
   const registers = useRef(new Map<number, (v: ModelView | null) => void>());
@@ -44,6 +45,8 @@ export function TracingCompare({ items, mode }: Props) {
     return r;
   };
 
+  const modelOnly = items.every((it) => it.drawing === undefined);
+
   const animate = async () => {
     for (let i = 0; i < items.length; i++) {
       const v = views.current.get(i);
@@ -52,14 +55,25 @@ export function TracingCompare({ items, mode }: Props) {
   };
 
   return (
-    <div className="compare" data-testid="comparaison" data-mode={mode}>
-      {items.map((it, i) => {
+    <div className="compare" data-testid="comparaison" data-mode={modelOnly ? 'model' : mode}>
+      {modelOnly && (
+        <div className="compare-pair compare-models">
+          {items.map((it, i) => (
+            <div className="compare-box" key={`model-${i}`}>
+              <small>modèle · {strokesLabel(it.data.strokes.length)}</small>
+              <Model char={it.char} data={it.data} color="#1d2330" register={registerFor(i)} />
+            </div>
+          ))}
+        </div>
+      )}
+      {!modelOnly && items.map((it, i) => {
         const total = it.data.strokes.length;
+        const drawn = it.strokeCount ?? 0;
         const img = <img src={it.drawing} alt={`Ton tracé de ${it.char}`} />;
         return mode === 'side' ? (
           <div className="compare-pair" key={`side-${i}`}>
             <div className="compare-box">
-              <small>toi · {strokesLabel(it.strokeCount)}</small>
+              <small>toi · {strokesLabel(drawn)}</small>
               {img}
             </div>
             <div className="compare-box">
@@ -71,7 +85,7 @@ export function TracingCompare({ items, mode }: Props) {
           <div className="compare-pair" key={`over-${i}`}>
             <div className="compare-box big">
               <small>
-                toi · {strokesLabel(it.strokeCount)} · modèle · {strokesLabel(total)}
+                toi · {strokesLabel(drawn)} · modèle · {strokesLabel(total)}
               </small>
               {img}
               <Model char={it.char} data={it.data} color="rgba(179,57,47,.45)" register={registerFor(i)} />

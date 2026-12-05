@@ -9,13 +9,11 @@ export type Route =
   | { name: 'editor'; id: string | null }
   | { name: 'launch'; id: string }
   | { name: 'session'; id: string; exercise: SessionExercise; free: boolean }
-  | { name: 'lab' }
   | { name: 'soon'; page: string };
 
 export function parseRoute(hash: string): Route {
   const h = hash.replace(/^#/, '');
   if (h === '') return { name: 'home' };
-  if (h === 'lab') return { name: 'lab' };
   if (h === 'selection-nouvelle') return { name: 'editor', id: null };
   if (h.startsWith('selection-')) return { name: 'editor', id: h.slice('selection-'.length) };
   const m = /^(seance|libre)\/([^/]+)\/([^/]+)$/.exec(h);

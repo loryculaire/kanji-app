@@ -94,3 +94,36 @@
 /* Pas de zoom au double appui sur iPhone pour les boutons de réponse. */
 .rate,
 .card-show { touch-action: manipulation; }
+
+/* Cartes de tracé : énoncé compact, zone dimensionnée pour que ses commandes tiennent sur l'écran (390 × 664). */
+.trace-card { gap: 8px; }
+.trace-front { position: relative; min-height: 0; padding: 6px 10px; gap: 2px; }
+.trace-fr { font-size: 17px; font-weight: 600; }
+.trace-readings { font-size: 15px; color: #6b7384; }
+.trace-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; }
+.trace-kana-prompt { font-size: 26px; line-height: 1.25; }
+.trace-arrow { color: #6b7384; font-size: 18px; }
+.trace-word { display: inline-flex; align-items: center; gap: 4px; font-size: 26px; line-height: 1; }
+.trace-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border: 1.5px dashed #c5cad6;
+  border-radius: 8px;
+}
+.trace-slot-current { border-style: solid; border-color: #2f5fd0; background: #f1f4fb; }
+.trace-front-progress { padding-top: 16px; }
+.trace-progress { position: absolute; top: 3px; right: 10px; font-size: 12px; line-height: 1.2; color: #6b7384; }
+.trace-giveup { width: 100%; font-size: 15px; touch-action: manipulation; }
+.trace-result { margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
+.trace-missing { margin: 0; text-align: center; font-size: 15px; color: #3a4254; }
+.trace-card .tracing-zone {
+  width: var(--zone-size, min(88vw, 340px));
+  height: var(--zone-size, min(88vw, 340px));
+}
+.trace-card .tracing-status { margin-top: 4px; }
+.trace-card .tracing-row { margin: 4px 0; }
+.trace-card .tracing-row button { min-height: 44px; }

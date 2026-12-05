@@ -1,4 +1,6 @@
+// Robustesse du tracé, sur les vraies cartes d'une séance (voir docs/trace-blocage.md).
 import { test, expect, type Page } from '@playwright/test';
+import { ouvrirTrace } from './helpers/app';
 import { cancelMidStroke, drawStroke, strokeData, touch, touchPath, zonePoint } from './helpers/strokes';
 
 const NICHI = strokeData('日').medians;
@@ -13,9 +15,7 @@ test.beforeEach(async ({ page }) => {
   page.on('console', (m) => {
     if (m.type() === 'error') pageErrors.push(m.text());
   });
-  await page.goto('./#lab');
-  await expect(page.getByRole('heading', { name: 'Labo de tracé' })).toBeVisible();
-  await expect(etat(page)).toHaveText('Trait 1 / 4');
+  await page.clock.install({ time: new Date(2026, 2, 2, 10, 0, 0) });
 });
 
 test.afterEach(() => {
@@ -25,21 +25,24 @@ test.afterEach(() => {
 const etat = (page: Page) => page.getByTestId('etat-trace');
 const resultat = (page: Page) => page.getByTestId('resultat');
 
-test('correction en direct : un tracé juste termine le kanji sans erreur', async ({ page }) => {
-  for (const m of NICHI) await drawStroke(page, m);
-  await expect(resultat(page)).toHaveText('Terminé : 0 erreur, indice non utilisé, note proposée : Correct');
-});
+/** Carte « écriture » de 日 en correction en direct, prête à tracer. */
+async function ecritureNichi(page: Page) {
+  await ouvrirTrace(page, { kanji: ['日'], exercice: 'Écriture' });
+  await expect(etat(page)).toHaveText('Trait 1 / 4');
+}
 
 test('un trait faux compte une erreur et le trait juste passe ensuite', async ({ page }) => {
+  await ecritureNichi(page);
   await drawStroke(page, NICHI[2]);
   await expect(etat(page)).toHaveText('Trait 1 / 4 · 1 erreur');
   await drawStroke(page, NICHI[0]);
   await expect(etat(page)).toHaveText('Trait 2 / 4 · 1 erreur');
   for (const m of NICHI.slice(1)) await drawStroke(page, m);
-  await expect(resultat(page)).toHaveText('Terminé : 1 erreur, indice non utilisé, note proposée : Difficile');
+  await expect(resultat(page)).toHaveText('Terminé : 1 erreur · note proposée : Difficile');
 });
 
 test('indice automatique après 3 erreurs sur le même trait', async ({ page }) => {
+  await ecritureNichi(page);
   // Le surlignage de hanzi-writer est animé puis s'efface : on note s'il apparaît, ne serait-ce qu'un instant.
   await page.getByTestId('zone-trace').evaluate((zone) => {
     const w = window as unknown as { hintSeen: boolean };
@@ -64,14 +67,24 @@ test('indice automatique après 3 erreurs sur le même trait', async ({ page }) 
   await expect(etat(page)).toHaveText('Trait 2 / 4 · 3 erreurs');
 });
 
+test('« Montrer le trait suivant » : la note proposée devient « À revoir »', async ({ page }) => {
+  await ecritureNichi(page);
+  await page.getByRole('button', { name: 'Montrer le trait suivant' }).click();
+  await expect(page.getByText('Indice : trait 1 montré')).toBeVisible();
+  for (const m of NICHI) await drawStroke(page, m);
+  await expect(resultat(page)).toHaveText('Terminé : 0 erreur · indice utilisé · note proposée : À revoir');
+  await expect(page.getByTestId('notes').getByRole('button', { name: /^À revoir/ })).toHaveClass(/rate-suggested/);
+});
+
 test('geste annulé par le système : le trait suivant est accepté', async ({ page }) => {
+  await ecritureNichi(page);
   await cancelMidStroke(page);
   await drawStroke(page, NICHI[0]);
-  await expect(page.getByText('Trait 2 / 4')).toBeVisible();
   await expect(etat(page)).toHaveText('Trait 2 / 4');
 });
 
 test('doigt qui sort de la zone puis revient : le trait suivant est accepté', async ({ page }) => {
+  await ecritureNichi(page);
   const inside = await zonePoint(page, 0.9, 0.9);
   const below = await zonePoint(page, 0.9, 1.25);
   const back = await zonePoint(page, 0.8, 0.85);
@@ -82,6 +95,7 @@ test('doigt qui sort de la zone puis revient : le trait suivant est accepté', a
 });
 
 test('mise en arrière-plan en plein trait : le trait suivant est accepté', async ({ page }) => {
+  await ecritureNichi(page);
   await touchPath(page, [await zonePoint(page, 0.85, 0.15), await zonePoint(page, 0.6, 0.4)], 'none');
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await touch(page, 'touchEnd');
@@ -90,18 +104,25 @@ test('mise en arrière-plan en plein trait : le trait suivant est accepté', asy
   await expect(etat(page)).toHaveText('Trait 2 / 4');
 });
 
-test('tracer verticalement ne fait pas défiler la page', async ({ page }) => {
-  await page.evaluate(() => window.scrollTo(0, 60));
+test('tracer verticalement ne fait ni défiler ni zoomer la page', async ({ page }) => {
+  await ecritureNichi(page);
+  // La carte tient sur l'écran : on allonge la page pour qu'un défilement soit possible.
+  await page.evaluate(() => {
+    document.body.style.paddingBottom = '800px';
+    window.scrollTo(0, 60);
+  });
   const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(0);
   await drawStroke(page, NICHI[0]);
   await touchPath(page, [await zonePoint(page, 0.5, 0.9), await zonePoint(page, 0.5, 0.1)]);
   await touchPath(page, [await zonePoint(page, 0.5, 0.1), await zonePoint(page, 0.5, 0.9)]);
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  expect(await page.evaluate(() => window.visualViewport?.scale ?? 1)).toBe(1);
   await expect(etat(page)).toContainText('Trait 2 / 4');
 });
 
 test('Recommencer remet à zéro à tout moment, même en plein trait', async ({ page }) => {
+  await ecritureNichi(page);
   await drawStroke(page, NICHI[2]);
   await drawStroke(page, NICHI[0]);
   await expect(etat(page)).toHaveText('Trait 2 / 4 · 1 erreur');
@@ -114,8 +135,19 @@ test('Recommencer remet à zéro à tout moment, même en plein trait', async ({
   await expect(etat(page)).toHaveText('Trait 2 / 4');
 });
 
-test('tracé libre : annuler, effacer, valider, puis comparaison côte à côte et superposée', async ({ page }) => {
-  await page.getByRole('button', { name: 'Tracé libre' }).tap();
+test('« Je ne sais pas » en plein trait : modèle montré, aucune erreur de page', async ({ page }) => {
+  await ecritureNichi(page);
+  await touchPath(page, [await zonePoint(page, 0.3, 0.3), await zonePoint(page, 0.6, 0.3)], 'none');
+  await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+  await touch(page, 'touchEnd');
+  await expect(resultat(page)).toHaveText('Modèle montré · note proposée : À revoir');
+  await expect(page.getByTestId('zone-trace')).toHaveCount(0);
+});
+
+test('tracé libre : annuler, effacer, geste annulé, valider, puis comparaison côte à côte et superposée', async ({
+  page,
+}) => {
+  await ouvrirTrace(page, { kanji: ['日'], exercice: 'Écriture', reglages: { tracingMode: 'free' } });
   await expect(etat(page)).toHaveText('Trace librement, puis valide');
   const line = async (y: number) => touchPath(page, [await zonePoint(page, 0.2, y), await zonePoint(page, 0.8, y)]);
   await line(0.2);
@@ -125,6 +157,9 @@ test('tracé libre : annuler, effacer, valider, puis comparaison côte à côte 
   await page.getByRole('button', { name: 'Annuler le trait' }).tap();
   await expect(etat(page)).toHaveText('2 traits');
   await page.getByRole('button', { name: 'Effacer' }).tap();
+  await expect(etat(page)).toHaveText('0 trait');
+  // Geste interrompu par le système : rien n'est ajouté, et le trait suivant passe.
+  await cancelMidStroke(page);
   await expect(etat(page)).toHaveText('0 trait');
   await line(0.3);
   await line(0.7);
@@ -149,18 +184,9 @@ test('tracé libre : annuler, effacer, valider, puis comparaison côte à côte 
   await expect(comparaison).toHaveAttribute('data-mode', 'side');
 });
 
-test('mot de deux kanji : 映 puis 画, indicateur de progression', async ({ page }) => {
-  await page.getByRole('button', { name: '映画', exact: true }).tap();
-  await expect(page.getByText('Kanji 1 / 2')).toBeVisible();
-  await expect(etat(page)).toHaveText('Trait 1 / 9');
-  for (const m of EI) await drawStroke(page, m);
-  await expect(page.getByText('Kanji 2 / 2')).toBeVisible();
-  await expect(etat(page)).toHaveText('Trait 1 / 8');
-  for (const m of GA) await drawStroke(page, m);
-  await expect(resultat(page)).toHaveText('Terminé : 0 erreur, indice non utilisé, note proposée : Correct');
-});
-
-test('les instances détruites ne laissent pas d’écouteurs mouseup/touchend sur document', async ({ page }) => {
+test('changement de caractère (映 puis 画) et Recommencer : une seule zone, aucun écouteur mouseup/touchend laissé sur document', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     const live = new Set<unknown>();
     const add = Document.prototype.addEventListener;
@@ -175,40 +201,23 @@ test('les instances détruites ne laissent pas d’écouteurs mouseup/touchend s
     } as typeof remove;
     (window as unknown as { endListeners: () => number }).endListeners = () => live.size;
   });
-  await page.reload();
-  await expect(etat(page)).toHaveText('Trait 1 / 4');
+  await ouvrirTrace(page, { kanji: ['映', '画'], exercice: 'Kana → kanji', mot: '映画|えいが' });
+  await expect(etat(page)).toHaveText('Trait 1 / 9');
   const count = () => page.evaluate(() => (window as unknown as { endListeners: () => number }).endListeners());
   const initial = await count();
-  for (const name of ['本', '食', '映画', '語', '日本語', '日']) {
-    await page.getByRole('button', { name, exact: true }).tap();
-    await page.getByRole('button', { name: 'Recommencer' }).tap();
-  }
-  await expect(etat(page)).toHaveText('Trait 1 / 4');
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Recommencer' }).tap();
+  await expect(etat(page)).toHaveText('Trait 1 / 9');
   expect(await count()).toBe(initial);
-  // Les écouteurs de l'instance courante fonctionnent toujours.
-  await drawStroke(page, NICHI[0]);
-  await expect(etat(page)).toHaveText('Trait 2 / 4');
-});
 
-test('changer la tolérance ou le contour ne remet pas le tracé à zéro', async ({ page }) => {
-  await drawStroke(page, NICHI[0]);
-  await expect(etat(page)).toHaveText('Trait 2 / 4');
-  await page.getByTestId('zone-trace').locator('svg').evaluate((s) => s.setAttribute('data-marque', 'x'));
-  await page.getByRole('slider').fill('1.6');
-  await expect(page.getByText('1,6')).toBeVisible();
-  await page.getByRole('checkbox', { name: 'Contour gris du kanji visible' }).tap();
-  await expect(etat(page)).toHaveText('Trait 2 / 4');
-  await expect(page.getByTestId('zone-trace').locator('svg[data-marque="x"]')).toHaveCount(1);
-  await drawStroke(page, NICHI[1]);
-  await expect(etat(page)).toHaveText('Trait 3 / 4');
-});
-
-test('la tolérance modifiée en cours de kanji s’applique au trait suivant', async ({ page }) => {
-  const shifted = NICHI[0].map(([x, y]) => [x + 160, y]);
-  await page.getByRole('slider').fill('0.5');
-  await drawStroke(page, shifted);
-  await expect(etat(page)).toHaveText('Trait 1 / 4 · 1 erreur');
-  await page.getByRole('slider').fill('2');
-  await drawStroke(page, shifted);
-  await expect(etat(page)).toHaveText('Trait 2 / 4 · 1 erreur');
+  for (const m of EI) await drawStroke(page, m);
+  await expect(page.getByTestId('progression-mot')).toHaveText('Kanji 2/2');
+  await expect(etat(page)).toHaveText('Trait 1 / 8');
+  await expect(page.getByTestId('zone-trace').locator('svg')).toHaveCount(1);
+  expect(await count()).toBe(initial);
+  // Les écouteurs de la nouvelle instance fonctionnent, y compris après un geste interrompu.
+  await cancelMidStroke(page);
+  for (const m of GA) await drawStroke(page, m);
+  await expect(resultat(page)).toHaveText('Terminé : 0 erreur · note proposée : Correct');
+  // Plus aucune instance de tracé : ses écouteurs globaux sont retirés.
+  await expect.poll(count).toBeLessThan(initial);
 });

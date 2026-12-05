@@ -1,13 +1,24 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { CDPSession, Page } from '@playwright/test';
 
 export type Point = { x: number; y: number };
 
-/** Données de tracé d'un kanji, lues dans le paquet hanzi-writer-data-jp. */
-export function strokeData(char: string): { strokes: string[]; medians: number[][][] } {
-  const file = join(process.cwd(), 'node_modules', 'hanzi-writer-data-jp', `${char}.json`);
-  return JSON.parse(readFileSync(file, 'utf8'));
+type StrokeData = { strokes: string[]; medians: number[][][] };
+let allStrokes: Record<string, StrokeData> | null = null;
+
+/** Données de tracé d'un kanji, lues dans le contenu généré de l'app (celles que l'app utilise). */
+export function strokeData(char: string): StrokeData {
+  if (!allStrokes) {
+    const dir = join(process.cwd(), 'src', 'content', 'data');
+    allStrokes = {};
+    for (const f of readdirSync(dir).filter((n) => /^strokes-\d\.json$/.test(n))) {
+      Object.assign(allStrokes, JSON.parse(readFileSync(join(dir, f), 'utf8')));
+    }
+  }
+  const data = allStrokes[char];
+  if (!data) throw new Error(`pas de données de tracé pour ${char}`);
+  return data;
 }
 
 const sessions = new WeakMap<Page, Promise<CDPSession>>();

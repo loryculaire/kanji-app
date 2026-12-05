@@ -6,9 +6,10 @@ import { applyAnswer, applyFreeAnswer, buildCalendarQueue, pickNext, type CardSt
 import { emptyCard, intervalLabels } from '../../domain/scheduler';
 import type { CardId, Exercise, Rating } from '../../domain/types';
 import * as repo from '../../storage/repo';
-import { CardLecture } from '../cards/CardLecture';
+import { CardEcriture } from '../cards/CardEcriture';
+import { CardKanaKanji } from '../cards/CardKanaKanji';
 import { CardKanjiKana } from '../cards/CardKanjiKana';
-import { CardProvisoire } from '../cards/CardProvisoire';
+import { CardLecture } from '../cards/CardLecture';
 import { CardRappel } from '../cards/CardRappel';
 import type { CardProps } from '../cards/cardProps';
 import { go, sessionHash, type SessionExercise } from '../router';
@@ -17,13 +18,13 @@ import type { AppData } from '../useAppData';
 import { Placeholder } from './Placeholder';
 import './screens.css';
 
-/** Composant de carte par exercice ; les cartes provisoires seront remplacées aux tâches suivantes. */
+/** Composant de carte par exercice. */
 const CARDS: Record<Exercise, ComponentType<CardProps>> = {
   lecture: CardLecture,
   rappel: CardRappel,
-  ecriture: CardProvisoire,
+  ecriture: CardEcriture,
   'kanji-kana': CardKanjiKana,
-  'kana-kanji': CardProvisoire,
+  'kana-kanji': CardKanaKanji,
 };
 
 const NO_LABELS: Record<Rating, string> = { again: '', hard: '', good: '', easy: '' };

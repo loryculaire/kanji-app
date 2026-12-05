@@ -6,3 +6,9 @@ export function suggestRating(mistakes: number, hintUsed: boolean): Rating {
   if (mistakes >= 1) return 'hard';
   return 'good';
 }
+
+/** Note proposée pour un mot : erreurs cumulées sur tous ses kanji, indice utilisé sur l'un d'eux. */
+export function suggestRatingForAll(results: { mistakes: number; hintUsed: boolean }[]): Rating {
+  const mistakes = results.reduce((sum, r) => sum + r.mistakes, 0);
+  return suggestRating(mistakes, results.some((r) => r.hintUsed));
+}

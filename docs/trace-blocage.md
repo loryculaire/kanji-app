@@ -58,8 +58,10 @@ système annule des touchers à chaque geste de bord d'écran, notification ou a
 4. Aucun minuteur ne survit : le délai avant `onDone` est annulé au démontage et par « Recommencer ».
 5. Zone en `touch-action: none`, `-webkit-touch-callout: none`, `user-select: none` ; hanzi-writer
    appelle `preventDefault` sur `touchstart` et `touchmove`.
-6. Labo : une fois le kanji ou le mot fini, le résultat et les boutons de note s'affichent juste
-   sous la zone (avant les réglages), avec « Terminé » dans l'état (piste H4).
+6. Cartes de séance (le labo `#lab` a été retiré à la Tâche 13) : une fois le kanji ou le mot fini, la
+   zone laisse place au résultat et aux boutons de note, en haut de la carte (piste H4). La zone est
+   dimensionnée pour que ses commandes tiennent sur l'écran, et « Je ne sais pas » (modèle montré,
+   « À revoir » proposé) reste toujours disponible si le tracé ne répond plus.
 7. Tracé libre : mêmes abandons, et `preventDefault` sur `touchstart`. Ce dernier point corrige un
    défaut constaté sous Chromium : un bouton (« Annuler le trait ») touché tout de suite après un
    trait ne recevait pas de `click`.
@@ -69,7 +71,8 @@ quand on désactive l'abandon du trait, et passent avec.
 
 ## À vérifier sur iPhone
 
-Tracer longtemps dans `…/#lab` (les deux variantes, 日本語 compris), en provoquant des interruptions :
+Tracer longtemps dans une séance « Écriture » puis « Kana → kanji » (les deux variantes, choisies dans les réglages ;
+un mot de plusieurs kanji compris), en provoquant des interruptions :
 glisser depuis le haut (centre de notifications) ou depuis le bord gauche en plein trait, passer
 à une autre appli puis revenir, poser un deuxième doigt. Le trait suivant doit toujours être pris en
 compte. Si la zone se bloque encore, noter le moment (en plein mot ? après « Terminé » ? après une

@@ -185,21 +185,29 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
   await creerSelection(page, 'Cours', ['日']);
   await lancer(page, 'Cours', 'Tous mélangés', true);
   const saisie = page.getByRole('textbox', { name: 'Lecture en kana' });
+  const montrer = page.getByRole('button', { name: 'Montrer', exact: true });
+  const jeNeSaisPas = page.getByRole('button', { name: 'Je ne sais pas' });
   let saisies = 0;
+  let traces = 0;
   for (let i = 0; i < 3; i++) {
-    // Carte à auto-évaluation (« Montrer ») ou carte à saisie (« Kanji → kana »).
-    await expect(saisie.or(page.getByRole('button', { name: 'Montrer' }))).toBeVisible();
+    // Carte à auto-évaluation (« Montrer »), à saisie (« Kanji → kana ») ou de tracé (« Écriture »).
+    await expect(saisie.or(montrer).or(jeNeSaisPas)).toBeVisible();
     if (await saisie.isVisible()) {
       saisies++;
       await saisie.fill('にち');
       await page.getByRole('button', { name: 'Valider' }).click();
       await page.getByRole('button', { name: 'Correct' }).click();
+    } else if (await jeNeSaisPas.isVisible()) {
+      traces++;
+      await jeNeSaisPas.click();
+      await page.getByRole('button', { name: 'Correct' }).click();
     } else {
       await repondre(page, 'Correct');
     }
   }
-  // Exactement une carte « Kanji → kana » parmi les trois.
+  // Exactement une carte « Kanji → kana » et une carte « Écriture » parmi les trois.
   expect(saisies).toBe(1);
+  expect(traces).toBe(1);
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
   for (const e of ['lecture', 'ecriture', 'kanji-kana']) {
     const s = await lireEtat(page, `日#${e}`);

@@ -6,12 +6,10 @@ import { Launcher } from './ui/screens/Launcher';
 import { Placeholder } from './ui/screens/Placeholder';
 import { SelectionEditor } from './ui/screens/SelectionEditor';
 import { Session } from './ui/screens/Session';
-import { TracingLab } from './ui/screens/TracingLab';
 
 export function App() {
   const route = useRoute();
   const { data, error } = useAppData();
-  if (route.name === 'lab') return <TracingLab />;
   if (!data) {
     return (
       <main className="screen">

@@ -12,6 +12,10 @@ describe('routes de séance', () => {
     expect(parseRoute('#seance/tout/dessin')).toEqual({ name: 'home' });
   });
 
+  it('l’ancien labo de tracé (#lab) n’existe plus : retour à l’accueil', () => {
+    expect(parseRoute('#lab')).toEqual({ name: 'home' });
+  });
+
   it('sessionHash et parseRoute sont réciproques', () => {
     const h = sessionHash('5f3e-uuid', 'kana-kanji', true);
     expect(h).toBe('#libre/5f3e-uuid/kana-kanji');
