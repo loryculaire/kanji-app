@@ -34,16 +34,27 @@ async function fetchAll(): Promise<Loaded> {
 }
 
 /** Charge une fois le contenu, puis sélections, états et réglages ; null pendant le chargement. */
-export function useAppData(): AppData | null {
+export function useAppData(): { data: AppData | null; error: string | null } {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const reload = useCallback(async () => {
-    setLoaded(await fetchAll());
+    try {
+      setLoaded(await fetchAll());
+      setError(null);
+    } catch {
+      setError('Impossible de lire les données de l’app. Recharge la page ; si cela continue, vérifie que le stockage du navigateur est autorisé.');
+    }
   }, []);
 
   useEffect(() => {
     let alive = true;
-    fetchAll().then((l) => alive && setLoaded(l));
+    fetchAll().then(
+      (l) => alive && setLoaded(l),
+      () =>
+        alive &&
+        setError('Impossible de lire les données de l’app. Recharge la page ; si cela continue, vérifie que le stockage du navigateur est autorisé.'),
+    );
     return () => {
       alive = false;
     };
@@ -67,6 +78,6 @@ export function useAppData(): AppData | null {
     [reload],
   );
 
-  if (!loaded) return null;
-  return { content: (content ??= loadContent()), ...loaded, saveSelection, deleteSelection, reload };
+  if (!loaded) return { data: null, error };
+  return { data: { content: (content ??= loadContent()), ...loaded, saveSelection, deleteSelection, reload }, error };
 }

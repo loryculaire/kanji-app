@@ -1,13 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { exposureOf, kanjiStatus, type KanjiStatus } from '../../domain/progress';
 import type { Level } from '../../domain/types';
 import { go } from '../router';
 import type { AppData } from '../useAppData';
-import './screens.css';
 
 const STATUS_LABEL: Record<KanjiStatus, string> = {
   'jamais-vu': 'jamais vu',
-  'en-apprentissage': 'en apprentissage',
+  'en-apprentissage': 'apprentissage',
   acquis: 'acquis',
 };
 
@@ -17,6 +16,10 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
   const [checked, setChecked] = useState<Set<string>>(() => new Set(existing?.kanji ?? []));
   const [error, setError] = useState('');
   const [confirming, setConfirming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  // Un identifiant par ouverture de l'éditeur : un double appui réécrit la même sélection.
+  const [newId] = useState(() => crypto.randomUUID());
 
   const byLevel = useMemo(
     () =>
@@ -58,21 +61,38 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
       return next;
     });
 
+  const run = async (action: () => Promise<void>, failure: string) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      await action();
+      go('');
+    } catch {
+      setError(failure);
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+
   const save = async () => {
     const trimmed = name.trim();
     if (!trimmed) {
       setError('Donne un nom à la sélection.');
       return;
     }
+    if (checked.size === 0) return;
     // On garde l'ordre du contenu, pas celui des clics.
     const ordered = byLevel.flatMap((l) => l.kanji).filter((k) => checked.has(k));
-    await data.saveSelection({ id: existing?.id ?? crypto.randomUUID(), name: trimmed, kanji: ordered });
-    go('');
+    await run(
+      () => data.saveSelection({ id: existing?.id ?? newId, name: trimmed, kanji: ordered }),
+      'La sélection n’a pas pu être enregistrée. Réessaie.',
+    );
   };
 
   const remove = async () => {
-    if (existing) await data.deleteSelection(existing.id);
-    go('');
+    if (existing) await run(() => data.deleteSelection(existing.id), 'La sélection n’a pas pu être supprimée. Réessaie.');
   };
 
   return (
@@ -94,11 +114,11 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
           {error}
         </p>
       )}
-      <p className="legend" aria-hidden="true">
+      <p className="legend">
         <span className="st st-jamais-vu">jamais vu</span>
-        <span className="st st-en-apprentissage">en apprentissage</span>
+        <span className="st st-en-apprentissage">apprentissage</span>
         <span className="st st-acquis">acquis</span>
-        <span>Le chiffre est l'exposition.</span>
+        <span>×N : exposition (réponses données)</span>
       </p>
       {byLevel.map(({ level, kanji }) => (
         <LevelGroup
@@ -112,8 +132,9 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
         />
       ))}
       <p className="count">{checked.size} kanji cochés</p>
+      {checked.size === 0 && <p className="count">Coche au moins un kanji pour enregistrer.</p>}
       <div className="actions">
-        <button className="btn btn-primary" onClick={save}>
+        <button className="btn btn-primary" onClick={save} disabled={busy || checked.size === 0}>
           Enregistrer
         </button>
         <a className="btn" href="#">
@@ -124,7 +145,7 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
         (confirming ? (
           <div className="confirm" role="alertdialog" aria-label="Confirmation de suppression">
             <p>Supprimer « {existing.name} » ? L'historique des kanji est conservé.</p>
-            <button className="btn btn-danger" onClick={remove}>
+            <button className="btn btn-danger" onClick={remove} disabled={busy}>
               Confirmer la suppression
             </button>
             <button className="btn" onClick={() => setConfirming(false)}>
@@ -165,10 +186,20 @@ function LevelGroup(props: {
           const i = info.get(k)!;
           return (
             <label key={k} className={`kcell st-${i.status}${checked.has(k) ? ' on' : ''}`}>
-              <input type="checkbox" aria-label={k} checked={checked.has(k)} onChange={() => props.onToggle(k)} />
+              <input
+                type="checkbox"
+                aria-label={k}
+                aria-describedby={`d-${k}`}
+                checked={checked.has(k)}
+                onChange={() => props.onToggle(k)}
+              />
               <span className="kchar">{k}</span>
-              <span className="kstate">{STATUS_LABEL[i.status]}</span>
-              <span className="kexp">{i.exposure}</span>
+              <span id={`d-${k}`} className="kdesc">
+                <span className="kstate">{STATUS_LABEL[i.status]}</span>
+                <span className="kexp" aria-label={`exposition ${i.exposure}`}>
+                  {i.exposure}
+                </span>
+              </span>
             </label>
           );
         })}

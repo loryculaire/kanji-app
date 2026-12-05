@@ -1,8 +1,7 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { scopeCards, toutKanji } from '../../domain/eligibility';
 import { buildCalendarQueue } from '../../domain/queue';
 import type { AppData } from '../useAppData';
-import './screens.css';
 
 function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
   const { due, fresh } = buildCalendarQueue({
@@ -17,6 +16,17 @@ function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
 }
 
 export function Home({ data }: { data: AppData }) {
+  // Les compteurs dépendent de l'heure et du stockage : on relit à l'arrivée et au retour au premier plan.
+  const reload = data.reload;
+  useEffect(() => {
+    void reload();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void reload();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [reload]);
+
   const rows = useMemo(() => {
     const now = new Date();
     return [

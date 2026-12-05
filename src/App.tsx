@@ -10,12 +10,17 @@ import { TracingLab } from './ui/screens/TracingLab';
 
 export function App() {
   const route = useRoute();
-  const data = useAppData();
+  const { data, error } = useAppData();
   if (route.name === 'lab') return <TracingLab />;
   if (!data) {
     return (
       <main className="screen">
         <h1>Mes sélections</h1>
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
       </main>
     );
   }
