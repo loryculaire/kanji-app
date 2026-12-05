@@ -21,6 +21,12 @@
      "fr": [
       "un"
      ]
+    },
+    {
+     "kana": "ひと",
+     "fr": [
+      "un (préfixe)"
+     ]
     }
    ]
   },
@@ -208,6 +214,13 @@
       "inférieur",
       "dessous"
      ]
+    },
+    {
+     "kana": "か",
+     "fr": [
+      "sous",
+      "dans le cadre de (suffixe)"
+     ]
     }
    ]
   },
@@ -386,6 +399,13 @@
      "fr": [
       "maintenant"
      ]
+    },
+    {
+     "kana": "こん",
+     "fr": [
+      "présent, actuel (préfixe)",
+      "ce, cette (préfixe)"
+     ]
     }
    ]
   },
@@ -455,6 +475,13 @@
       "bout, pointe",
       "devant, plus loin",
       "avant, d'abord"
+     ]
+    },
+    {
+     "kana": "せん",
+     "fr": [
+      "antériorité, priorité",
+      "précédent"
      ]
     }
    ]
@@ -660,6 +687,13 @@
       "devant",
       "avant"
      ]
+    },
+    {
+     "kana": "ぜん",
+     "fr": [
+      "ancien",
+      "avant (préfixe)"
+     ]
     }
    ]
   },
@@ -863,6 +897,12 @@
       "nom",
       "réputation"
      ]
+    },
+    {
+     "kana": "めい",
+     "fr": [
+      "compteur pour les personnes"
+     ]
     }
    ]
   },
@@ -914,6 +954,13 @@
      "fr": [
       "pays",
       "pays natal"
+     ]
+    },
+    {
+     "kana": "こく",
+     "fr": [
+      "pays",
+      "nation (suffixe)"
      ]
     }
    ]
@@ -976,6 +1023,13 @@
       "reste",
       "ailleurs"
      ]
+    },
+    {
+     "kana": "がい",
+     "fr": [
+      "extérieur",
+      "hors de (suffixe)"
+     ]
     }
    ]
   },
@@ -1019,7 +1073,15 @@
     "あめ",
     "あま-"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "てん",
+     "fr": [
+      "ciel",
+      "paradis"
+     ]
+    }
+   ]
   },
   {
    "id": "女",
@@ -1042,6 +1104,12 @@
      "kana": "おんな",
      "fr": [
       "femme"
+     ]
+    },
+    {
+     "kana": "じょ",
+     "fr": [
+      "…e fille (suffixe)"
      ]
     }
    ]
@@ -1118,6 +1186,12 @@
       "petit",
       "petite taille"
      ]
+    },
+    {
+     "kana": "こ",
+     "fr": [
+      "petit (préfixe)"
+     ]
     }
    ]
   },
@@ -1139,6 +1213,12 @@
      "kana": "やま",
      "fr": [
       "montagne"
+     ]
+    },
+    {
+     "kana": "さん",
+     "fr": [
+      "mont (suffixe)"
      ]
     }
    ]
@@ -1292,6 +1372,18 @@
      "fr": [
       "jour",
       "soleil"
+     ]
+    },
+    {
+     "kana": "か",
+     "fr": [
+      "compteur pour les jours"
+     ]
+    },
+    {
+     "kana": "じつ",
+     "fr": [
+      "jour (suffixe)"
      ]
     }
    ]
@@ -1485,7 +1577,14 @@
     "キョウ"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "こう",
+     "fr": [
+      "compteur pour les écoles"
+     ]
+    }
+   ]
   },
   {
    "id": "椅",
@@ -1536,7 +1635,22 @@
     "ごと",
     "-ごと.に"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ごと",
+     "fr": [
+      "chaque",
+      "tous les (suffixe)"
+     ]
+    },
+    {
+     "kana": "まい",
+     "fr": [
+      "chaque",
+      "tous les (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "気",
@@ -1837,7 +1951,15 @@
     "おこな.う",
     "おこ.なう"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ぎょう",
+     "fr": [
+      "ligne",
+      "rangée"
+     ]
+    }
+   ]
   },
   {
    "id": "西",
@@ -2010,6 +2132,13 @@
       "voiture",
       "véhicule"
      ]
+    },
+    {
+     "kana": "しゃ",
+     "fr": [
+      "voiture",
+      "véhicule (suffixe)"
+     ]
     }
    ]
   },
@@ -2087,7 +2216,21 @@
     "なが.い",
     "おさ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ちょう",
+     "fr": [
+      "chef",
+      "directeur (suffixe)"
+     ]
+    },
+    {
+     "kana": "なが",
+     "fr": [
+      "long (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "間",
@@ -2121,6 +2264,14 @@
       "intervalle",
       "pièce",
       "pause"
+     ]
+    },
+    {
+     "kana": "かん",
+     "fr": [
+      "entre (suffixe)",
+      "pendant (suffixe)",
+      "durée"
      ]
     }
    ]
@@ -2198,7 +2349,15 @@
     "たか.まる",
     "たか.める"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "こう",
+     "fr": [
+      "haut (préfixe)",
+      "de haut niveau (préfixe)"
+     ]
+    }
+   ]
   }
  ],
  "words": [
@@ -2349,6 +2508,19 @@
    ]
   },
   {
+   "id": "暖かい|あたたかい",
+   "written": "暖かい",
+   "kana": "あたたかい",
+   "level": 5,
+   "fr": [
+    "chaud",
+    "tiède"
+   ],
+   "kanji": [
+    "暖"
+   ]
+  },
+  {
    "id": "新しい|あたらしい",
    "written": "新しい",
    "kana": "あたらしい",
@@ -2360,6 +2532,19 @@
    ],
    "kanji": [
     "新"
+   ]
+  },
+  {
+   "id": "暑い|あつい",
+   "written": "暑い",
+   "kana": "あつい",
+   "level": 5,
+   "fr": [
+    "chaud (temps)",
+    "torride"
+   ],
+   "kanji": [
+    "暑"
    ]
   },
   {
@@ -2376,6 +2561,32 @@
    ]
   },
   {
+   "id": "厚い|あつい",
+   "written": "厚い",
+   "kana": "あつい",
+   "level": 5,
+   "fr": [
+    "épais",
+    "chaleureux"
+   ],
+   "kanji": [
+    "厚"
+   ]
+  },
+  {
+   "id": "浴びる|あびる",
+   "written": "浴びる",
+   "kana": "あびる",
+   "level": 5,
+   "fr": [
+    "prendre (une douche)",
+    "s'exposer à"
+   ],
+   "kanji": [
+    "浴"
+   ]
+  },
+  {
    "id": "危ない|あぶない",
    "written": "危ない",
    "kana": "あぶない",
@@ -2386,6 +2597,19 @@
    ],
    "kanji": [
     "危"
+   ]
+  },
+  {
+   "id": "甘い|あまい",
+   "written": "甘い",
+   "kana": "あまい",
+   "level": 5,
+   "fr": [
+    "sucré",
+    "indulgent"
+   ],
+   "kanji": [
+    "甘"
    ]
   },
   {
@@ -2691,6 +2915,20 @@
    ]
   },
   {
+   "id": "薄い|うすい",
+   "written": "薄い",
+   "kana": "うすい",
+   "level": 5,
+   "fr": [
+    "mince",
+    "léger",
+    "dilué"
+   ],
+   "kanji": [
+    "薄"
+   ]
+  },
+  {
    "id": "歌う|うたう",
    "written": "歌う",
    "kana": "うたう",
@@ -2782,6 +3020,19 @@
    ]
   },
   {
+   "id": "鉛筆|えんぴつ",
+   "written": "鉛筆",
+   "kana": "えんぴつ",
+   "level": 5,
+   "fr": [
+    "crayon à papier"
+   ],
+   "kanji": [
+    "鉛",
+    "筆"
+   ]
+  },
+  {
    "id": "美味しい|おいしい",
    "written": "美味しい",
    "kana": "おいしい",
@@ -2835,6 +3086,20 @@
    ]
   },
   {
+   "id": "大勢|おおぜい",
+   "written": "大勢",
+   "kana": "おおぜい",
+   "level": 5,
+   "fr": [
+    "beaucoup de monde",
+    "foule"
+   ],
+   "kanji": [
+    "大",
+    "勢"
+   ]
+  },
+  {
    "id": "お母さん|おかあさん",
    "written": "お母さん",
    "kana": "おかあさん",
@@ -2845,6 +3110,20 @@
    ],
    "kanji": [
     "母"
+   ]
+  },
+  {
+   "id": "お菓子|おかし",
+   "written": "お菓子",
+   "kana": "おかし",
+   "level": 5,
+   "fr": [
+    "gâteaux",
+    "sucreries"
+   ],
+   "kanji": [
+    "菓",
+    "子"
    ]
   },
   {
@@ -2888,6 +3167,19 @@
    ]
   },
   {
+   "id": "奥さん|おくさん",
+   "written": "奥さん",
+   "kana": "おくさん",
+   "level": 5,
+   "fr": [
+    "épouse (d'autrui)",
+    "madame"
+   ],
+   "kanji": [
+    "奥"
+   ]
+  },
+  {
    "id": "お酒|おさけ",
    "written": "お酒",
    "kana": "おさけ",
@@ -2898,6 +3190,33 @@
    ],
    "kanji": [
     "酒"
+   ]
+  },
+  {
+   "id": "お皿|おさら",
+   "written": "お皿",
+   "kana": "おさら",
+   "level": 5,
+   "fr": [
+    "assiette",
+    "plat"
+   ],
+   "kanji": [
+    "皿"
+   ]
+  },
+  {
+   "id": "伯父|おじさん",
+   "written": "伯父",
+   "kana": "おじさん",
+   "level": 5,
+   "fr": [
+    "oncle",
+    "monsieur d'âge mûr"
+   ],
+   "kanji": [
+    "伯",
+    "父"
    ]
   },
   {
@@ -3075,6 +3394,49 @@
    ]
   },
   {
+   "id": "伯母さん|おばさん",
+   "written": "伯母さん",
+   "kana": "おばさん",
+   "level": 5,
+   "fr": [
+    "tante",
+    "dame d'âge mûr"
+   ],
+   "kanji": [
+    "伯",
+    "母"
+   ]
+  },
+  {
+   "id": "お風呂|おふろ",
+   "written": "お風呂",
+   "kana": "おふろ",
+   "level": 5,
+   "fr": [
+    "bain",
+    "bain japonais"
+   ],
+   "kanji": [
+    "風",
+    "呂"
+   ]
+  },
+  {
+   "id": "お弁当|おべんとう",
+   "written": "お弁当",
+   "kana": "おべんとう",
+   "level": 5,
+   "fr": [
+    "bento",
+    "panier-repas",
+    "boîte-repas"
+   ],
+   "kanji": [
+    "弁",
+    "当"
+   ]
+  },
+  {
    "id": "覚える|おぼえる",
    "written": "覚える",
    "kana": "おぼえる",
@@ -3223,6 +3585,19 @@
    ]
   },
   {
+   "id": "階段|かいだん",
+   "written": "階段",
+   "kana": "かいだん",
+   "level": 5,
+   "fr": [
+    "escalier"
+   ],
+   "kanji": [
+    "階",
+    "段"
+   ]
+  },
+  {
    "id": "買い物|かいもの",
    "written": "買い物",
    "kana": "かいもの",
@@ -3340,6 +3715,20 @@
    ]
   },
   {
+   "id": "風邪|かぜ",
+   "written": "風邪",
+   "kana": "かぜ",
+   "level": 5,
+   "fr": [
+    "rhume",
+    "grippe"
+   ],
+   "kanji": [
+    "風",
+    "邪"
+   ]
+  },
+  {
    "id": "家族|かぞく",
    "written": "家族",
    "kana": "かぞく",
@@ -3350,6 +3739,20 @@
    "kanji": [
     "家",
     "族"
+   ]
+  },
+  {
+   "id": "片仮名|かたかな",
+   "written": "片仮名",
+   "kana": "かたかな",
+   "level": 5,
+   "fr": [
+    "katakana"
+   ],
+   "kanji": [
+    "片",
+    "仮",
+    "名"
    ]
   },
   {
@@ -3380,6 +3783,19 @@
    ]
   },
   {
+   "id": "花瓶|かびん",
+   "written": "花瓶",
+   "kana": "かびん",
+   "level": 5,
+   "fr": [
+    "vase"
+   ],
+   "kanji": [
+    "花",
+    "瓶"
+   ]
+  },
+  {
    "id": "火曜日|かようび",
    "written": "火曜日",
    "kana": "かようび",
@@ -3394,6 +3810,19 @@
    ]
   },
   {
+   "id": "辛い|からい",
+   "written": "辛い",
+   "kana": "からい",
+   "level": 5,
+   "fr": [
+    "piquant",
+    "salé"
+   ],
+   "kanji": [
+    "辛"
+   ]
+  },
+  {
    "id": "借りる|かりる",
    "written": "借りる",
    "kana": "かりる",
@@ -3404,6 +3833,20 @@
    ],
    "kanji": [
     "借"
+   ]
+  },
+  {
+   "id": "軽い|かるい",
+   "written": "軽い",
+   "kana": "かるい",
+   "level": 5,
+   "fr": [
+    "léger",
+    "peu grave",
+    "mineur"
+   ],
+   "kanji": [
+    "軽"
    ]
   },
   {
@@ -3435,6 +3878,32 @@
    ]
   },
   {
+   "id": "黄色|きいろ",
+   "written": "黄色",
+   "kana": "きいろ",
+   "level": 5,
+   "fr": [
+    "jaune (couleur)"
+   ],
+   "kanji": [
+    "黄",
+    "色"
+   ]
+  },
+  {
+   "id": "黄色い|きいろい",
+   "written": "黄色い",
+   "kana": "きいろい",
+   "level": 5,
+   "fr": [
+    "jaune (adjectif)"
+   ],
+   "kanji": [
+    "黄",
+    "色"
+   ]
+  },
+  {
    "id": "消える|きえる",
    "written": "消える",
    "kana": "きえる",
@@ -3462,6 +3931,34 @@
    ]
   },
   {
+   "id": "汚い|きたない",
+   "written": "汚い",
+   "kana": "きたない",
+   "level": 5,
+   "fr": [
+    "sale",
+    "crasseux"
+   ],
+   "kanji": [
+    "汚"
+   ]
+  },
+  {
+   "id": "喫茶店|きっさてん",
+   "written": "喫茶店",
+   "kana": "きっさてん",
+   "level": 5,
+   "fr": [
+    "café",
+    "salon de thé"
+   ],
+   "kanji": [
+    "喫",
+    "茶",
+    "店"
+   ]
+  },
+  {
    "id": "切手|きって",
    "written": "切手",
    "kana": "きって",
@@ -3472,6 +3969,20 @@
    "kanji": [
     "切",
     "手"
+   ]
+  },
+  {
+   "id": "切符|きっぷ",
+   "written": "切符",
+   "kana": "きっぷ",
+   "level": 5,
+   "fr": [
+    "billet",
+    "ticket"
+   ],
+   "kanji": [
+    "切",
+    "符"
    ]
   },
   {
@@ -3498,6 +4009,19 @@
    "kanji": [
     "牛",
     "肉"
+   ]
+  },
+  {
+   "id": "牛乳|ぎゅうにゅう",
+   "written": "牛乳",
+   "kana": "ぎゅうにゅう",
+   "level": 5,
+   "fr": [
+    "lait"
+   ],
+   "kanji": [
+    "牛",
+    "乳"
    ]
   },
   {
@@ -3554,6 +4078,19 @@
    ]
   },
   {
+   "id": "嫌い|きらい",
+   "written": "嫌い",
+   "kana": "きらい",
+   "level": 5,
+   "fr": [
+    "ne pas aimer",
+    "détesté"
+   ],
+   "kanji": [
+    "嫌"
+   ]
+  },
+  {
    "id": "切る|きる",
    "written": "切る",
    "kana": "きる",
@@ -3577,6 +4114,21 @@
    ],
    "kanji": [
     "着"
+   ]
+  },
+  {
+   "id": "綺麗|きれい",
+   "written": "綺麗",
+   "kana": "きれい",
+   "level": 5,
+   "fr": [
+    "joli",
+    "propre",
+    "net"
+   ],
+   "kanji": [
+    "綺",
+    "麗"
    ]
   },
   {
@@ -3643,6 +4195,32 @@
    "kanji": [
     "靴",
     "下"
+   ]
+  },
+  {
+   "id": "曇り|くもり",
+   "written": "曇り",
+   "kana": "くもり",
+   "level": 5,
+   "fr": [
+    "temps nuageux",
+    "ciel couvert"
+   ],
+   "kanji": [
+    "曇"
+   ]
+  },
+  {
+   "id": "曇る|くもる",
+   "written": "曇る",
+   "kana": "くもる",
+   "level": 5,
+   "fr": [
+    "se couvrir (ciel)",
+    "s'embuer"
+   ],
+   "kanji": [
+    "曇"
    ]
   },
   {
@@ -3725,6 +4303,35 @@
    ]
   },
   {
+   "id": "結構|けっこう",
+   "written": "結構",
+   "kana": "けっこう",
+   "level": 5,
+   "fr": [
+    "très bien",
+    "suffisant",
+    "assez"
+   ],
+   "kanji": [
+    "結",
+    "構"
+   ]
+  },
+  {
+   "id": "結婚|けっこん",
+   "written": "結婚",
+   "kana": "けっこん",
+   "level": 5,
+   "fr": [
+    "mariage",
+    "se marier"
+   ],
+   "kanji": [
+    "結",
+    "婚"
+   ]
+  },
+  {
    "id": "月曜日|げつようび",
    "written": "月曜日",
    "kana": "げつようび",
@@ -3736,6 +4343,19 @@
     "月",
     "曜",
     "日"
+   ]
+  },
+  {
+   "id": "玄関|げんかん",
+   "written": "玄関",
+   "kana": "げんかん",
+   "level": 5,
+   "fr": [
+    "entrée (de maison ou de bâtiment)"
+   ],
+   "kanji": [
+    "玄",
+    "関"
    ]
   },
   {
@@ -3780,6 +4400,19 @@
     "交",
     "差",
     "点"
+   ]
+  },
+  {
+   "id": "紅茶|こうちゃ",
+   "written": "紅茶",
+   "kana": "こうちゃ",
+   "level": 5,
+   "fr": [
+    "thé noir"
+   ],
+   "kanji": [
+    "紅",
+    "茶"
    ]
   },
   {
@@ -3968,6 +4601,33 @@
    ]
   },
   {
+   "id": "財布|さいふ",
+   "written": "財布",
+   "kana": "さいふ",
+   "level": 5,
+   "fr": [
+    "portefeuille",
+    "porte-monnaie"
+   ],
+   "kanji": [
+    "財",
+    "布"
+   ]
+  },
+  {
+   "id": "咲く|さく",
+   "written": "咲く",
+   "kana": "さく",
+   "level": 5,
+   "fr": [
+    "fleurir",
+    "éclore"
+   ],
+   "kanji": [
+    "咲"
+   ]
+  },
+  {
    "id": "作文|さくぶん",
    "written": "作文",
    "kana": "さくぶん",
@@ -3993,6 +4653,33 @@
    ],
    "kanji": [
     "差"
+   ]
+  },
+  {
+   "id": "雑誌|ざっし",
+   "written": "雑誌",
+   "kana": "ざっし",
+   "level": 5,
+   "fr": [
+    "magazine",
+    "revue"
+   ],
+   "kanji": [
+    "雑",
+    "誌"
+   ]
+  },
+  {
+   "id": "砂糖|さとう",
+   "written": "砂糖",
+   "kana": "さとう",
+   "level": 5,
+   "fr": [
+    "sucre"
+   ],
+   "kanji": [
+    "砂",
+    "糖"
    ]
   },
   {
@@ -4197,6 +4884,20 @@
    ]
   },
   {
+   "id": "締める|しめる",
+   "written": "締める",
+   "kana": "しめる",
+   "level": 5,
+   "fr": [
+    "nouer",
+    "serrer",
+    "fermer"
+   ],
+   "kanji": [
+    "締"
+   ]
+  },
+  {
    "id": "写真|しゃしん",
    "written": "写真",
    "kana": "しゃしん",
@@ -4221,6 +4922,20 @@
    "kanji": [
     "週",
     "間"
+   ]
+  },
+  {
+   "id": "授業|じゅぎょう",
+   "written": "授業",
+   "kana": "じゅぎょう",
+   "level": 5,
+   "fr": [
+    "cours",
+    "leçon"
+   ],
+   "kanji": [
+    "授",
+    "業"
    ]
   },
   {
@@ -4386,6 +5101,19 @@
    ]
   },
   {
+   "id": "涼しい|すずしい",
+   "written": "涼しい",
+   "kana": "すずしい",
+   "level": 5,
+   "fr": [
+    "frais (temps)",
+    "agréablement frais"
+   ],
+   "kanji": [
+    "涼"
+   ]
+  },
+  {
    "id": "住む|すむ",
    "written": "住む",
    "kana": "すむ",
@@ -4437,6 +5165,19 @@
    ]
   },
   {
+   "id": "狭い|せまい",
+   "written": "狭い",
+   "kana": "せまい",
+   "level": 5,
+   "fr": [
+    "étroit",
+    "exigu"
+   ],
+   "kanji": [
+    "狭"
+   ]
+  },
+  {
    "id": "先月|せんげつ",
    "written": "先月",
    "kana": "せんげつ",
@@ -4478,6 +5219,20 @@
    ]
   },
   {
+   "id": "洗濯|せんたく",
+   "written": "洗濯",
+   "kana": "せんたく",
+   "level": 5,
+   "fr": [
+    "lessive",
+    "lavage du linge"
+   ],
+   "kanji": [
+    "洗",
+    "濯"
+   ]
+  },
+  {
    "id": "全部|ぜんぶ",
    "written": "全部",
    "kana": "ぜんぶ",
@@ -4489,6 +5244,20 @@
    "kanji": [
     "全",
     "部"
+   ]
+  },
+  {
+   "id": "掃除|そうじ",
+   "written": "掃除",
+   "kana": "そうじ",
+   "level": 5,
+   "fr": [
+    "ménage",
+    "nettoyage"
+   ],
+   "kanji": [
+    "掃",
+    "除"
    ]
   },
   {
@@ -4602,6 +5371,20 @@
    ],
    "kanji": [
     "高"
+   ]
+  },
+  {
+   "id": "沢山|たくさん",
+   "written": "沢山",
+   "kana": "たくさん",
+   "level": 5,
+   "fr": [
+    "beaucoup",
+    "en grande quantité"
+   ],
+   "kanji": [
+    "沢",
+    "山"
    ]
   },
   {
@@ -4724,6 +5507,20 @@
    ]
   },
   {
+   "id": "誕生日|たんじょうび",
+   "written": "誕生日",
+   "kana": "たんじょうび",
+   "level": 5,
+   "fr": [
+    "anniversaire"
+   ],
+   "kanji": [
+    "誕",
+    "生",
+    "日"
+   ]
+  },
+  {
    "id": "段々|だんだん",
    "written": "段々",
    "kana": "だんだん",
@@ -4801,6 +5598,20 @@
    ]
   },
   {
+   "id": "地下鉄|ちかてつ",
+   "written": "地下鉄",
+   "kana": "ちかてつ",
+   "level": 5,
+   "fr": [
+    "métro"
+   ],
+   "kanji": [
+    "地",
+    "下",
+    "鉄"
+   ]
+  },
+  {
    "id": "地図|ちず",
    "written": "地図",
    "kana": "ちず",
@@ -4840,6 +5651,21 @@
    "kanji": [
     "茶",
     "碗"
+   ]
+  },
+  {
+   "id": "丁度|ちょうど",
+   "written": "丁度",
+   "kana": "ちょうど",
+   "level": 5,
+   "fr": [
+    "justement",
+    "exactement",
+    "juste"
+   ],
+   "kanji": [
+    "丁",
+    "度"
    ]
   },
   {
@@ -5190,6 +6016,19 @@
    ]
   },
   {
+   "id": "鶏肉|とりにく",
+   "written": "鶏肉",
+   "kana": "とりにく",
+   "level": 5,
+   "fr": [
+    "poulet (viande)"
+   ],
+   "kanji": [
+    "鶏",
+    "肉"
+   ]
+  },
+  {
    "id": "取る|とる",
    "written": "取る",
    "kana": "とる",
@@ -5201,6 +6040,19 @@
    ],
    "kanji": [
     "取"
+   ]
+  },
+  {
+   "id": "撮る|とる",
+   "written": "撮る",
+   "kana": "とる",
+   "level": 5,
+   "fr": [
+    "prendre (une photo)",
+    "tourner (un film)"
+   ],
+   "kanji": [
+    "撮"
    ]
   },
   {
@@ -5307,6 +6159,32 @@
    ]
   },
   {
+   "id": "並ぶ|ならぶ",
+   "written": "並ぶ",
+   "kana": "ならぶ",
+   "level": 5,
+   "fr": [
+    "faire la queue",
+    "s'aligner"
+   ],
+   "kanji": [
+    "並"
+   ]
+  },
+  {
+   "id": "並べる|ならべる",
+   "written": "並べる",
+   "kana": "ならべる",
+   "level": 5,
+   "fr": [
+    "aligner",
+    "disposer côte à côte"
+   ],
+   "kanji": [
+    "並"
+   ]
+  },
+  {
    "id": "日曜日|にちようび",
    "written": "日曜日",
    "kana": "にちようび",
@@ -5317,6 +6195,45 @@
    "kanji": [
     "日",
     "曜"
+   ]
+  },
+  {
+   "id": "荷物|にもつ",
+   "written": "荷物",
+   "kana": "にもつ",
+   "level": 5,
+   "fr": [
+    "bagages",
+    "colis"
+   ],
+   "kanji": [
+    "荷",
+    "物"
+   ]
+  },
+  {
+   "id": "脱ぐ|ぬぐ",
+   "written": "脱ぐ",
+   "kana": "ぬぐ",
+   "level": 5,
+   "fr": [
+    "enlever (un vêtement)",
+    "se déshabiller"
+   ],
+   "kanji": [
+    "脱"
+   ]
+  },
+  {
+   "id": "温い|ぬるい",
+   "written": "温い",
+   "kana": "ぬるい",
+   "level": 5,
+   "fr": [
+    "tiède"
+   ],
+   "kanji": [
+    "温"
    ]
   },
   {
@@ -5383,6 +6300,19 @@
    ],
    "kanji": [
     "乗"
+   ]
+  },
+  {
+   "id": "灰皿|はいざら",
+   "written": "灰皿",
+   "kana": "はいざら",
+   "level": 5,
+   "fr": [
+    "cendrier"
+   ],
+   "kanji": [
+    "灰",
+    "皿"
    ]
   },
   {
@@ -5635,6 +6565,18 @@
    ]
   },
   {
+   "id": "弾く|ひく",
+   "written": "弾く",
+   "kana": "ひく",
+   "level": 5,
+   "fr": [
+    "jouer (instrument à cordes, piano)"
+   ],
+   "kanji": [
+    "弾"
+   ]
+  },
+  {
    "id": "低い|ひくい",
    "written": "低い",
    "kana": "ひくい",
@@ -5729,6 +6671,20 @@
    ]
   },
   {
+   "id": "平仮名|ひらがな",
+   "written": "平仮名",
+   "kana": "ひらがな",
+   "level": 5,
+   "fr": [
+    "hiragana"
+   ],
+   "kanji": [
+    "平",
+    "仮",
+    "名"
+   ]
+  },
+  {
    "id": "昼御飯|ひるごはん",
    "written": "昼御飯",
    "kana": "ひるごはん",
@@ -5757,6 +6713,19 @@
    ]
   },
   {
+   "id": "封筒|ふうとう",
+   "written": "封筒",
+   "kana": "ふうとう",
+   "level": 5,
+   "fr": [
+    "enveloppe"
+   ],
+   "kanji": [
+    "封",
+    "筒"
+   ]
+  },
+  {
    "id": "吹く|ふく",
    "written": "吹く",
    "kana": "ふく",
@@ -5778,6 +6747,19 @@
    ],
    "kanji": [
     "二"
+   ]
+  },
+  {
+   "id": "豚肉|ぶたにく",
+   "written": "豚肉",
+   "kana": "ぶたにく",
+   "level": 5,
+   "fr": [
+    "porc (viande)"
+   ],
+   "kanji": [
+    "豚",
+    "肉"
    ]
   },
   {
@@ -5847,6 +6829,20 @@
    ]
   },
   {
+   "id": "文章|ぶんしょう",
+   "written": "文章",
+   "kana": "ぶんしょう",
+   "level": 5,
+   "fr": [
+    "texte",
+    "phrase"
+   ],
+   "kanji": [
+    "文",
+    "章"
+   ]
+  },
+  {
    "id": "下手|へた",
    "written": "下手",
    "kana": "へた",
@@ -5903,6 +6899,20 @@
    ]
   },
   {
+   "id": "帽子|ぼうし",
+   "written": "帽子",
+   "kana": "ぼうし",
+   "level": 5,
+   "fr": [
+    "chapeau",
+    "casquette"
+   ],
+   "kanji": [
+    "帽",
+    "子"
+   ]
+  },
+  {
    "id": "欲しい|ほしい",
    "written": "欲しい",
    "kana": "ほしい",
@@ -5913,6 +6923,34 @@
    ],
    "kanji": [
     "欲"
+   ]
+  },
+  {
+   "id": "細い|ほそい",
+   "written": "細い",
+   "kana": "ほそい",
+   "level": 5,
+   "fr": [
+    "mince",
+    "fin",
+    "étroit"
+   ],
+   "kanji": [
+    "細"
+   ]
+  },
+  {
+   "id": "本棚|ほんだな",
+   "written": "本棚",
+   "kana": "ほんだな",
+   "level": 5,
+   "fr": [
+    "bibliothèque (meuble)",
+    "étagère à livres"
+   ],
+   "kanji": [
+    "本",
+    "棚"
    ]
   },
   {
@@ -6032,6 +7070,46 @@
    ],
    "kanji": [
     "待"
+   ]
+  },
+  {
+   "id": "丸い|まるい",
+   "written": "丸い",
+   "kana": "まるい",
+   "level": 5,
+   "fr": [
+    "rond",
+    "circulaire"
+   ],
+   "kanji": [
+    "丸"
+   ]
+  },
+  {
+   "id": "万年筆|まんねんひつ",
+   "written": "万年筆",
+   "kana": "まんねんひつ",
+   "level": 5,
+   "fr": [
+    "stylo-plume"
+   ],
+   "kanji": [
+    "万",
+    "年",
+    "筆"
+   ]
+  },
+  {
+   "id": "磨く|みがく",
+   "written": "磨く",
+   "kana": "みがく",
+   "level": 5,
+   "fr": [
+    "se brosser (les dents)",
+    "polir"
+   ],
+   "kanji": [
+    "磨"
    ]
   },
   {
@@ -6162,6 +7240,19 @@
    ]
   },
   {
+   "id": "眼鏡|めがね",
+   "written": "眼鏡",
+   "kana": "めがね",
+   "level": 5,
+   "fr": [
+    "lunettes"
+   ],
+   "kanji": [
+    "眼",
+    "鏡"
+   ]
+  },
+  {
    "id": "木曜日|もくようび",
    "written": "木曜日",
    "kana": "もくようび",
@@ -6216,6 +7307,19 @@
     "八",
     "百",
     "屋"
+   ]
+  },
+  {
+   "id": "野菜|やさい",
+   "written": "野菜",
+   "kana": "やさい",
+   "level": 5,
+   "fr": [
+    "légume"
+   ],
+   "kanji": [
+    "野",
+    "菜"
    ]
   },
   {
@@ -6310,6 +7414,20 @@
    "kanji": [
     "夕",
     "飯"
+   ]
+  },
+  {
+   "id": "郵便局|ゆうびんきょく",
+   "written": "郵便局",
+   "kana": "ゆうびんきょく",
+   "level": 5,
+   "fr": [
+    "bureau de poste"
+   ],
+   "kanji": [
+    "郵",
+    "便",
+    "局"
    ]
   },
   {
@@ -6420,6 +7538,19 @@
    ]
   },
   {
+   "id": "弱い|よわい",
+   "written": "弱い",
+   "kana": "よわい",
+   "level": 5,
+   "fr": [
+    "faible",
+    "fragile"
+   ],
+   "kanji": [
+    "弱"
+   ]
+  },
+  {
    "id": "来月|らいげつ",
    "written": "来月",
    "kana": "らいげつ",
@@ -6511,6 +7642,47 @@
    "kanji": [
     "旅",
     "行"
+   ]
+  },
+  {
+   "id": "冷蔵庫|れいぞうこ",
+   "written": "冷蔵庫",
+   "kana": "れいぞうこ",
+   "level": 5,
+   "fr": [
+    "réfrigérateur"
+   ],
+   "kanji": [
+    "冷",
+    "蔵",
+    "庫"
+   ]
+  },
+  {
+   "id": "練習|れんしゅう",
+   "written": "練習",
+   "kana": "れんしゅう",
+   "level": 5,
+   "fr": [
+    "s'entraîner",
+    "entraînement"
+   ],
+   "kanji": [
+    "練",
+    "習"
+   ]
+  },
+  {
+   "id": "廊下|ろうか",
+   "written": "廊下",
+   "kana": "ろうか",
+   "level": 5,
+   "fr": [
+    "couloir"
+   ],
+   "kanji": [
+    "廊",
+    "下"
    ]
   },
   {

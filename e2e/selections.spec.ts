@@ -132,7 +132,7 @@ test('sélection vide : Enregistrer inactif avec explication', async ({ page }) 
 
 test('les compteurs de l’accueil changent après une séance, sans rechargement', async ({ page }) => {
   await ouvrirAccueil(page);
-  await creerSelection(page, 'Cours', ['日']);
+  await creerSelection(page, 'Cours', ['北']);
   await expect(ligne(page, 'Cours')).toContainText('0 dues · 1 nouv.');
   await ligne(page, 'Cours').getByRole('link').first().click();
   await page.getByRole('radio', { name: 'Lecture', exact: true }).check();
@@ -147,9 +147,9 @@ test('les compteurs de l’accueil changent après une séance, sans rechargemen
 
 test('les compteurs se recalculent quand la page redevient visible', async ({ page }) => {
   await ouvrirAccueil(page);
-  await creerSelection(page, 'Cours', ['日']);
+  await creerSelection(page, 'Cours', ['北']);
   await expect(ligne(page, 'Cours')).toContainText('0 dues · 1 nouv.');
-  await semerCartesIntroduites(page, ['日']);
+  await semerCartesIntroduites(page, ['北']);
   await expect(ligne(page, 'Cours')).toContainText('0 dues · 1 nouv.');
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(ligne(page, 'Cours')).toContainText('0 dues · 0 nouv.');

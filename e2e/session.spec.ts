@@ -97,14 +97,14 @@ test('« À revoir » fait revenir la carte, deux « Correct » l’acquièrent 
   page,
 }) => {
   await ouvrirAccueil(page);
-  await creerSelection(page, 'Cours', ['日']);
+  await creerSelection(page, 'Cours', ['北']);
   await lancer(page, 'Cours', 'Lecture');
 
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
   await repondre(page, 'À revoir');
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
   await repondre(page, 'Correct');
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
   await repondre(page, 'Correct');
 
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
@@ -116,10 +116,10 @@ test('« À revoir » fait revenir la carte, deux « Correct » l’acquièrent 
 
   await page.clock.setSystemTime(new Date(2026, 2, 3, 10, 30, 0));
   await page.reload();
-  // La lecture est due ; l'écriture de 日 devient introductible ce nouveau jour.
+  // La lecture est due ; l'écriture de 北 devient introductible ce nouveau jour.
   await expect(ligne(page, 'Cours')).toContainText('1 dues · 1 nouv.');
   await lancer(page, 'Cours', 'Lecture');
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
 });
 
 test('quota : 20 nouvelles par jour, partagé entre « Tout » et une sélection', async ({ page }) => {
@@ -154,9 +154,9 @@ test('quota : 20 nouvelles par jour, partagé entre « Tout » et une sélection
 
 test('révision libre : la date de révision ne change pas, l’exposition augmente', async ({ page }) => {
   await ouvrirAccueil(page);
-  await semerCartesIntroduites(page, ['日']);
-  await creerSelection(page, 'Cours', ['日']);
-  const avant = await lireEtat(page, '日#lecture');
+  await semerCartesIntroduites(page, ['北']);
+  await creerSelection(page, 'Cours', ['北']);
+  const avant = await lireEtat(page, '北#lecture');
 
   await ligne(page, 'Cours').getByRole('link').first().click();
   await page.getByRole('radio', { name: 'Lecture', exact: true }).check();
@@ -164,17 +164,17 @@ test('révision libre : la date de révision ne change pas, l’exposition augme
   await expect(page.getByRole('button', { name: 'Commencer' })).toBeDisabled();
   await page.getByRole('button', { name: 'Réviser quand même' }).click();
 
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
   await page.getByRole('button', { name: 'Montrer' }).click();
   // Hors calendrier : les boutons ne portent pas de délai.
   await expect(page.getByRole('button', { name: 'Correct', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'À revoir', exact: true }).click();
   // « À revoir » : la carte revient dans la même séance libre.
-  await expect(recto(page)).toHaveText('日');
+  await expect(recto(page)).toHaveText('北');
   await repondre(page, 'Correct');
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
 
-  const apres = await lireEtat(page, '日#lecture');
+  const apres = await lireEtat(page, '北#lecture');
   expect(apres!.due).toBe(avant!.due);
   expect(apres!.introducedOn).toBe(avant!.introducedOn);
   expect(apres!.exposures).toBe(avant!.exposures + 2);
@@ -182,7 +182,7 @@ test('révision libre : la date de révision ne change pas, l’exposition augme
 
 test('révision libre « Tous mélangés » : chaque carte du kanji est servie une fois', async ({ page }) => {
   await ouvrirAccueil(page);
-  await creerSelection(page, 'Cours', ['日']);
+  await creerSelection(page, 'Cours', ['北']);
   await lancer(page, 'Cours', 'Tous mélangés', true);
   const saisie = page.getByRole('textbox', { name: 'Lecture en kana' });
   const montrer = page.getByRole('button', { name: 'Montrer', exact: true });
@@ -194,7 +194,7 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
     await expect(saisie.or(montrer).or(jeNeSaisPas)).toBeVisible();
     if (await saisie.isVisible()) {
       saisies++;
-      await saisie.fill('にち');
+      await saisie.fill('ほく');
       await page.getByRole('button', { name: 'Valider' }).click();
       await page.getByRole('button', { name: 'Correct' }).click();
     } else if (await jeNeSaisPas.isVisible()) {
@@ -210,7 +210,7 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
   expect(traces).toBe(1);
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
   for (const e of ['lecture', 'ecriture', 'kanji-kana']) {
-    const s = await lireEtat(page, `日#${e}`);
+    const s = await lireEtat(page, `北#${e}`);
     expect(s!.exposures).toBe(1);
     expect(s!.introducedOn).toBeNull();
   }
@@ -316,7 +316,7 @@ test('double clic sur « Correct » : une seule ligne de journal', async ({ page
 
 test('périmètre vide : exercice signalé inactif, pas de relance d’une séance vide', async ({ page }) => {
   await ouvrirAccueil(page);
-  await creerSelection(page, 'Cours', ['日']);
+  await creerSelection(page, 'Cours', ['北']);
   await ligne(page, 'Cours').getByRole('link').first().click();
   const rappel = page.getByRole('radio', { name: 'Rappel', exact: true });
   await expect(rappel).toBeDisabled();

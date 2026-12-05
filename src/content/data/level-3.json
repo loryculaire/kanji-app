@@ -16,7 +16,16 @@
     "たけ",
     "だけ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "たけ",
+     "fr": [
+      "longueur",
+      "hauteur",
+      "taille"
+     ]
+    }
+   ]
   },
   {
    "id": "与",
@@ -52,7 +61,14 @@
     "てる",
     "ふたつ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "りょう",
+     "fr": [
+      "les deux (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "乗",
@@ -228,7 +244,15 @@
     "-づ.き",
     "-づき"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "つき",
+     "fr": [
+      "avec",
+      "muni de (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "件",
@@ -333,25 +357,15 @@
       "environ",
       "à peu près"
      ]
+    },
+    {
+     "kana": "い",
+     "fr": [
+      "rang",
+      "place (suffixe)"
+     ]
     }
    ]
-  },
-  {
-   "id": "低",
-   "level": 3,
-   "fr": [
-    "bas",
-    "abaisser"
-   ],
-   "on": [
-    "テイ"
-   ],
-   "kun": [
-    "ひく.い",
-    "ひく.める",
-    "ひく.まる"
-   ],
-   "solo": []
   },
   {
    "id": "余",
@@ -552,6 +566,13 @@
       "prix",
       "valeur"
      ]
+    },
+    {
+     "kana": "あたい",
+     "fr": [
+      "valeur",
+      "prix"
+     ]
     }
    ]
   },
@@ -716,6 +737,12 @@
       "lumière",
       "rayon"
      ]
+    },
+    {
+     "kana": "こう",
+     "fr": [
+      "lumière"
+     ]
     }
    ]
   },
@@ -826,6 +853,12 @@
       "parmi",
       "intérieur"
      ]
+    },
+    {
+     "kana": "ない",
+     "fr": [
+      "à l'intérieur de (suffixe)"
+     ]
     }
    ]
   },
@@ -913,7 +946,15 @@
     "-そ.める",
     "-ぞ.め"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "しょ",
+     "fr": [
+      "premier (préfixe)",
+      "début (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "判",
@@ -1044,7 +1085,16 @@
     "わ.れる",
     "さ.く"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "わり",
+     "fr": [
+      "dixième (10 %)",
+      "proportion",
+      "rapport"
+     ]
+    }
+   ]
   },
   {
    "id": "加",
@@ -1152,7 +1202,14 @@
     "すぐ.れる",
     "かつ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "しょう",
+     "fr": [
+      "compteur pour les victoires"
+     ]
+    }
+   ]
   },
   {
    "id": "勤",
@@ -1192,28 +1249,12 @@
     "ふ.ける",
     "け.する"
    ],
-   "solo": []
-  },
-  {
-   "id": "区",
-   "level": 3,
-   "fr": [
-    "arrondissement",
-    "section",
-    "diviser"
-   ],
-   "on": [
-    "ク",
-    "オウ",
-    "コウ"
-   ],
-   "kun": [],
    "solo": [
     {
-     "kana": "く",
+     "kana": "か",
      "fr": [
-      "arrondissement",
-      "quartier"
+      "-isation",
+      "transformation (suffixe)"
      ]
     }
    ]
@@ -1316,7 +1357,15 @@
     "かえ.る",
     "-かえ.る"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "はん",
+     "fr": [
+      "anti-",
+      "contre- (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "収",
@@ -1414,7 +1463,15 @@
     "さけ.ぶ",
     "よびな"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ごう",
+     "fr": [
+      "numéro de revue",
+      "nom de navire"
+     ]
+    }
+   ]
   },
   {
    "id": "合",
@@ -1632,7 +1689,15 @@
     "なご.やか",
     "あ.える"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "わ",
+     "fr": [
+      "japonais",
+      "de style japonais (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "商",
@@ -1648,7 +1713,15 @@
    "kun": [
     "あきな.う"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "しょう",
+     "fr": [
+      "commerçant",
+      "commerce (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "喋",
@@ -1802,7 +1875,15 @@
    "kun": [
     "その"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "えん",
+     "fr": [
+      "jardin",
+      "parc (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "在",
@@ -2223,7 +2304,15 @@
     "-づつ",
     "あたか.も"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "あて",
+     "fr": [
+      "à l'attention de",
+      "adressé à"
+     ]
+    }
+   ]
   },
   {
    "id": "実",
@@ -2251,6 +2340,14 @@
       "fruit",
       "graine",
       "résultat concret"
+     ]
+    },
+    {
+     "kana": "じつ",
+     "fr": [
+      "réalité",
+      "vérité",
+      "en fait"
      ]
     }
    ]
@@ -2378,7 +2475,15 @@
     "と.む",
     "とみ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "とみ",
+     "fr": [
+      "richesse",
+      "fortune"
+     ]
+    }
+   ]
   },
   {
    "id": "寒",
@@ -2427,27 +2532,6 @@
    ],
    "kun": [],
    "solo": []
-  },
-  {
-   "id": "寺",
-   "level": 3,
-   "fr": [
-    "temple bouddhiste"
-   ],
-   "on": [
-    "ジ"
-   ],
-   "kun": [
-    "てら"
-   ],
-   "solo": [
-    {
-     "kana": "てら",
-     "fr": [
-      "temple bouddhiste"
-     ]
-    }
-   ]
   },
   {
    "id": "対",
@@ -2740,7 +2824,15 @@
     "いく.つ",
     "いく.ら"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "いく",
+     "fr": [
+      "plusieurs",
+      "quelques (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "座",
@@ -2842,7 +2934,15 @@
     "まさ.に",
     "まさ.にべし"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "とう",
+     "fr": [
+      "notre",
+      "ce… (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "形",
@@ -2867,6 +2967,13 @@
      "kana": "かたち",
      "fr": [
       "forme"
+     ]
+    },
+    {
+     "kana": "けい",
+     "fr": [
+      "forme",
+      "type (suffixe)"
      ]
     }
    ]
@@ -2977,6 +3084,12 @@
      "fr": [
       "préfixe honorifique"
      ]
+    },
+    {
+     "kana": "おん",
+     "fr": [
+      "préfixe honorifique"
+     ]
     }
    ]
   },
@@ -3041,7 +3154,16 @@
     "ネン"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ねん",
+     "fr": [
+      "pensée",
+      "sentiment",
+      "souci"
+     ]
+    }
+   ]
   },
   {
    "id": "怒",
@@ -3141,7 +3263,15 @@
     "は.じらう",
     "は.ずかしい"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "はじ",
+     "fr": [
+      "honte",
+      "déshonneur"
+     ]
+    }
+   ]
   },
   {
    "id": "息",
@@ -3266,7 +3396,16 @@
     "カン"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "かん",
+     "fr": [
+      "sentiment",
+      "sensation",
+      "impression"
+     ]
+    }
+   ]
   },
   {
    "id": "慌",
@@ -3385,7 +3524,15 @@
     "そよ.ぐ",
     "わなな.く"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "せん",
+     "fr": [
+      "match",
+      "bataille (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "戻",
@@ -3426,6 +3573,20 @@
      "fr": [
       "endroit",
       "lieu"
+     ]
+    },
+    {
+     "kana": "しょ",
+     "fr": [
+      "lieu",
+      "endroit (suffixe)"
+     ]
+    },
+    {
+     "kana": "じょ",
+     "fr": [
+      "établissement",
+      "bureau (suffixe)"
      ]
     }
    ]
@@ -3519,7 +3680,16 @@
     "-お.り",
     "お.れる"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "おり",
+     "fr": [
+      "occasion",
+      "moment",
+      "circonstance"
+     ]
+    }
+   ]
   },
   {
    "id": "抜",
@@ -3707,7 +3877,15 @@
     "かかり",
     "-がかり"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "かけ",
+     "fr": [
+      "crédit",
+      "achat à crédit"
+     ]
+    }
+   ]
   },
   {
    "id": "探",
@@ -4124,7 +4302,14 @@
     "もっと.も",
     "つま"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "さい",
+     "fr": [
+      "le plus (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "望",
@@ -4157,7 +4342,15 @@
     "ゴ"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "き",
+     "fr": [
+      "période",
+      "époque (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "未",
@@ -4176,7 +4369,15 @@
     "ま.だ",
     "ひつじ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "み",
+     "fr": [
+      "pas encore",
+      "non- (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "末",
@@ -4258,6 +4459,13 @@
      "fr": [
       "compteur pour les verres",
       "tasse"
+     ]
+    },
+    {
+     "kana": "さかずき",
+     "fr": [
+      "coupe à saké",
+      "coupe"
      ]
     }
    ]
@@ -4467,7 +4675,15 @@
    "kun": [
     "はた"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "き",
+     "fr": [
+      "machine",
+      "appareil (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "欠",
@@ -4528,7 +4744,16 @@
     "ほっ.する",
     "ほ.しい"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "よく",
+     "fr": [
+      "désir",
+      "convoitise",
+      "avidité"
+     ]
+    }
+   ]
   },
   {
    "id": "歯",
@@ -4711,7 +4936,15 @@
     "き.まる",
     "さ.く"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "けつ",
+     "fr": [
+      "décision",
+      "vote"
+     ]
+    }
+   ]
   },
   {
    "id": "治",
@@ -4826,7 +5059,16 @@
     "なが.す",
     "-なが.す"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "りゅう",
+     "fr": [
+      "école",
+      "style",
+      "manière (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "浮",
@@ -4909,7 +5151,15 @@
     "わたし",
     "わた.る"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ずみ",
+     "fr": [
+      "déjà fait",
+      "terminé (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "渡",
@@ -4946,6 +5196,12 @@
      "kana": "みなと",
      "fr": [
       "port"
+     ]
+    },
+    {
+     "kana": "こう",
+     "fr": [
+      "port (suffixe)"
      ]
     }
    ]
@@ -5263,7 +5519,15 @@
     "うつつ",
     "うつ.つ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "げん",
+     "fr": [
+      "actuel",
+      "en exercice (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "球",
@@ -5315,7 +5579,15 @@
     "うぶ-",
     "む.す"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "さん",
+     "fr": [
+      "produit à",
+      "originaire de (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "由",
@@ -5630,21 +5902,6 @@
    "solo": []
   },
   {
-   "id": "短",
-   "level": 3,
-   "fr": [
-    "court",
-    "défaut"
-   ],
-   "on": [
-    "タン"
-   ],
-   "kun": [
-    "みじか.い"
-   ],
-   "solo": []
-  },
-  {
    "id": "石",
    "level": 3,
    "fr": [
@@ -5821,7 +6078,16 @@
     "カ"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "か",
+     "fr": [
+      "département",
+      "famille",
+      "discipline (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "程",
@@ -5871,6 +6137,13 @@
       "graine",
       "matière",
       "cause"
+     ]
+    },
+    {
+     "kana": "しゅ",
+     "fr": [
+      "espèce",
+      "sorte"
      ]
     }
    ]
@@ -5967,7 +6240,23 @@
     "など",
     "-ら"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "とう",
+     "fr": [
+      "classe",
+      "rang",
+      "qualité"
+     ]
+    },
+    {
+     "kana": "ら",
+     "fr": [
+      "pluriel",
+      "et autres (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "箱",
@@ -6354,7 +6643,14 @@
    "kun": [
     "うつく.しい"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "び",
+     "fr": [
+      "beauté"
+     ]
+    }
+   ]
   },
   {
    "id": "羨",
@@ -6456,6 +6752,13 @@
      "fr": [
       "cuisse",
       "entrejambe"
+     ]
+    },
+    {
+     "kana": "もも",
+     "fr": [
+      "cuisse",
+      "fémur"
      ]
     }
    ]
@@ -6663,7 +6966,15 @@
     "ふね",
     "ふな-"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "せん",
+     "fr": [
+      "navire",
+      "bateau (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "良",
@@ -6855,6 +7166,13 @@
    "solo": [
     {
      "kana": "くすり",
+     "fr": [
+      "médicament",
+      "remède"
+     ]
+    },
+    {
+     "kana": "やく",
      "fr": [
       "médicament",
       "remède"
@@ -7190,7 +7508,15 @@
     "ロン"
    ],
    "kun": [],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ろん",
+     "fr": [
+      "théorie",
+      "thèse (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "諦",
@@ -7305,27 +7631,6 @@
    "solo": []
   },
   {
-   "id": "貝",
-   "level": 3,
-   "fr": [
-    "coquillage"
-   ],
-   "on": [
-    "バイ"
-   ],
-   "kun": [
-    "かい"
-   ],
-   "solo": [
-    {
-     "kana": "かい",
-     "fr": [
-      "coquillage"
-     ]
-    }
-   ]
-  },
-  {
    "id": "負",
    "level": 3,
    "fr": [
@@ -7359,7 +7664,16 @@
    "kun": [
     "たから"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ざい",
+     "fr": [
+      "richesse",
+      "fortune",
+      "biens"
+     ]
+    }
+   ]
   },
   {
    "id": "貧",
@@ -7408,7 +7722,15 @@
     "つい.やす",
     "つい.える"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ひ",
+     "fr": [
+      "coût",
+      "frais (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "資",
@@ -7456,7 +7778,16 @@
     "か.ける",
     "かけ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "かけ",
+     "fr": [
+      "pari",
+      "jeu d'argent",
+      "coup de dés"
+     ]
+    }
+   ]
   },
   {
    "id": "越",
@@ -7907,7 +8238,16 @@
    "kun": [
     "-べ"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ぶ",
+     "fr": [
+      "partie",
+      "section",
+      "club (suffixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "都",
@@ -7979,6 +8319,12 @@
       "alcool",
       "saké"
      ]
+    },
+    {
+     "kana": "しゅ",
+     "fr": [
+      "type d'alcool (suffixe)"
+     ]
     }
    ]
   },
@@ -8003,30 +8349,6 @@
       "casserole",
       "marmite",
       "fondue japonaise"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "門",
-   "level": 3,
-   "fr": [
-    "portail",
-    "porte"
-   ],
-   "on": [
-    "モン"
-   ],
-   "kun": [
-    "かど",
-    "と"
-   ],
-   "solo": [
-    {
-     "kana": "もん",
-     "fr": [
-      "portail",
-      "porte"
      ]
     }
    ]
@@ -8201,7 +8523,16 @@
     "まじ.える",
     "まじ.る"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ざつ",
+     "fr": [
+      "bâclé",
+      "grossier",
+      "négligé"
+     ]
+    }
+   ]
   },
   {
    "id": "難",
@@ -8287,7 +8618,15 @@
    "kun": [
     "あら.ず"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "ひ",
+     "fr": [
+      "non-",
+      "in- (préfixe)"
+     ]
+    }
+   ]
   },
   {
    "id": "面",
@@ -8409,6 +8748,19 @@
       "tête",
       "cerveau"
      ]
+    },
+    {
+     "kana": "とう",
+     "fr": [
+      "compteur pour les gros animaux"
+     ]
+    },
+    {
+     "kana": "かしら",
+     "fr": [
+      "chef",
+      "tête"
+     ]
     }
    ]
   },
@@ -8485,7 +8837,16 @@
    "kun": [
     "たぐ.い"
    ],
-   "solo": []
+   "solo": [
+    {
+     "kana": "るい",
+     "fr": [
+      "sorte",
+      "catégorie",
+      "espèce"
+     ]
+    }
+   ]
   },
   {
    "id": "飛",
@@ -8769,6 +9130,20 @@
    ]
   },
   {
+   "id": "騒ぎ|さわぎ",
+   "written": "騒ぎ",
+   "kana": "さわぎ",
+   "level": 3,
+   "fr": [
+    "tumulte",
+    "agitation",
+    "remue-ménage"
+   ],
+   "kanji": [
+    "騒"
+   ]
+  },
+  {
    "id": "参加|さんか",
    "written": "参加",
    "kana": "さんか",
@@ -8813,6 +9188,33 @@
    ]
   },
   {
+   "id": "酸性|さんせい",
+   "written": "酸性",
+   "kana": "さんせい",
+   "level": 3,
+   "fr": [
+    "acidité",
+    "caractère acide"
+   ],
+   "kanji": [
+    "酸",
+    "性"
+   ]
+  },
+  {
+   "id": "酸素|さんそ",
+   "written": "酸素",
+   "kana": "さんそ",
+   "level": 3,
+   "fr": [
+    "oxygène"
+   ],
+   "kanji": [
+    "酸",
+    "素"
+   ]
+  },
+  {
    "id": "幸せ|しあわせ",
    "written": "幸せ",
    "kana": "しあわせ",
@@ -8840,6 +9242,20 @@
    ]
   },
   {
+   "id": "四角|しかく",
+   "written": "四角",
+   "kana": "しかく",
+   "level": 3,
+   "fr": [
+    "carré",
+    "forme carrée"
+   ],
+   "kanji": [
+    "四",
+    "角"
+   ]
+  },
+  {
    "id": "直に|じかに",
    "written": "直に",
    "kana": "じかに",
@@ -8851,6 +9267,19 @@
    ],
    "kanji": [
     "直"
+   ]
+  },
+  {
+   "id": "四季|しき",
+   "written": "四季",
+   "kana": "しき",
+   "level": 3,
+   "fr": [
+    "quatre saisons"
+   ],
+   "kanji": [
+    "四",
+    "季"
    ]
   },
   {
@@ -8881,6 +9310,48 @@
    "kanji": [
     "支",
     "給"
+   ]
+  },
+  {
+   "id": "至急|しきゅう",
+   "written": "至急",
+   "kana": "しきゅう",
+   "level": 3,
+   "fr": [
+    "urgent",
+    "de toute urgence"
+   ],
+   "kanji": [
+    "至",
+    "急"
+   ]
+  },
+  {
+   "id": "刺激|しげき",
+   "written": "刺激",
+   "kana": "しげき",
+   "level": 3,
+   "fr": [
+    "stimulation",
+    "excitation",
+    "stimulus"
+   ],
+   "kanji": [
+    "刺",
+    "激"
+   ]
+  },
+  {
+   "id": "資源|しげん",
+   "written": "資源",
+   "kana": "しげん",
+   "level": 3,
+   "fr": [
+    "ressources"
+   ],
+   "kanji": [
+    "資",
+    "源"
    ]
   },
   {
@@ -8973,6 +9444,19 @@
    ]
   },
   {
+   "id": "詩人|しじん",
+   "written": "詩人",
+   "kana": "しじん",
+   "level": 3,
+   "fr": [
+    "poète"
+   ],
+   "kanji": [
+    "詩",
+    "人"
+   ]
+  },
+  {
    "id": "自身|じしん",
    "written": "自身",
    "kana": "じしん",
@@ -8985,6 +9469,20 @@
    "kanji": [
     "自",
     "身"
+   ]
+  },
+  {
+   "id": "沈む|しずむ",
+   "written": "沈む",
+   "kana": "しずむ",
+   "level": 3,
+   "fr": [
+    "couler",
+    "sombrer",
+    "être abattu"
+   ],
+   "kanji": [
+    "沈"
    ]
   },
   {
@@ -9018,6 +9516,35 @@
    ]
   },
   {
+   "id": "次第|しだい",
+   "written": "次第",
+   "kana": "しだい",
+   "level": 3,
+   "fr": [
+    "dès que (suffixe)",
+    "selon",
+    "ordre des choses"
+   ],
+   "kanji": [
+    "次",
+    "第"
+   ]
+  },
+  {
+   "id": "従う|したがう",
+   "written": "従う",
+   "kana": "したがう",
+   "level": 3,
+   "fr": [
+    "obéir",
+    "se conformer",
+    "suivre"
+   ],
+   "kanji": [
+    "従"
+   ]
+  },
+  {
    "id": "親しい|したしい",
    "written": "親しい",
    "kana": "したしい",
@@ -9043,6 +9570,20 @@
    "kanji": [
     "失",
     "業"
+   ]
+  },
+  {
+   "id": "湿気|しっけ",
+   "written": "湿気",
+   "kana": "しっけ",
+   "level": 3,
+   "fr": [
+    "humidité",
+    "moiteur"
+   ],
+   "kanji": [
+    "湿",
+    "気"
    ]
   },
   {
@@ -9103,6 +9644,34 @@
    "kanji": [
     "実",
     "際"
+   ]
+  },
+  {
+   "id": "実施|じっし",
+   "written": "実施",
+   "kana": "じっし",
+   "level": 3,
+   "fr": [
+    "mise en application",
+    "exécution"
+   ],
+   "kanji": [
+    "実",
+    "施"
+   ]
+  },
+  {
+   "id": "湿度|しつど",
+   "written": "湿度",
+   "kana": "しつど",
+   "level": 3,
+   "fr": [
+    "taux d'humidité",
+    "hygrométrie"
+   ],
+   "kanji": [
+    "湿",
+    "度"
    ]
   },
   {
@@ -9178,6 +9747,21 @@
    ]
   },
   {
+   "id": "指導|しどう",
+   "written": "指導",
+   "kana": "しどう",
+   "level": 3,
+   "fr": [
+    "direction",
+    "encadrement",
+    "conseils"
+   ],
+   "kanji": [
+    "指",
+    "導"
+   ]
+  },
+  {
    "id": "自動|じどう",
    "written": "自動",
    "kana": "じどう",
@@ -9189,6 +9773,20 @@
    "kanji": [
     "自",
     "動"
+   ]
+  },
+  {
+   "id": "児童|じどう",
+   "written": "児童",
+   "kana": "じどう",
+   "level": 3,
+   "fr": [
+    "enfant",
+    "écolier"
+   ],
+   "kanji": [
+    "児",
+    "童"
    ]
   },
   {
@@ -9204,6 +9802,34 @@
    "kanji": [
     "支",
     "配"
+   ]
+  },
+  {
+   "id": "芝居|しばい",
+   "written": "芝居",
+   "kana": "しばい",
+   "level": 3,
+   "fr": [
+    "pièce de théâtre",
+    "théâtre"
+   ],
+   "kanji": [
+    "芝",
+    "居"
+   ]
+  },
+  {
+   "id": "芝生|しばふ",
+   "written": "芝生",
+   "kana": "しばふ",
+   "level": 3,
+   "fr": [
+    "pelouse",
+    "gazon"
+   ],
+   "kanji": [
+    "芝",
+    "生"
    ]
   },
   {
@@ -9278,6 +9904,20 @@
    ]
   },
   {
+   "id": "自慢|じまん",
+   "written": "自慢",
+   "kana": "じまん",
+   "level": 3,
+   "fr": [
+    "fierté",
+    "vantardise"
+   ],
+   "kanji": [
+    "自",
+    "慢"
+   ]
+  },
+  {
    "id": "地味|じみ",
    "written": "地味",
    "kana": "じみ",
@@ -9307,6 +9947,32 @@
    ]
   },
   {
+   "id": "占める|しめる",
+   "written": "占める",
+   "kana": "しめる",
+   "level": 3,
+   "fr": [
+    "occuper",
+    "représenter (une part)"
+   ],
+   "kanji": [
+    "占"
+   ]
+  },
+  {
+   "id": "湿る|しめる",
+   "written": "湿る",
+   "kana": "しめる",
+   "level": 3,
+   "fr": [
+    "être humide",
+    "s'humidifier"
+   ],
+   "kanji": [
+    "湿"
+   ]
+  },
+  {
    "id": "借金|しゃっきん",
    "written": "借金",
    "kana": "しゃっきん",
@@ -9322,6 +9988,90 @@
    ]
   },
   {
+   "id": "周囲|しゅうい",
+   "written": "周囲",
+   "kana": "しゅうい",
+   "level": 3,
+   "fr": [
+    "alentours",
+    "périmètre",
+    "environnement"
+   ],
+   "kanji": [
+    "周",
+    "囲"
+   ]
+  },
+  {
+   "id": "収穫|しゅうかく",
+   "written": "収穫",
+   "kana": "しゅうかく",
+   "level": 3,
+   "fr": [
+    "récolte",
+    "moisson"
+   ],
+   "kanji": [
+    "収",
+    "穫"
+   ]
+  },
+  {
+   "id": "宗教|しゅうきょう",
+   "written": "宗教",
+   "kana": "しゅうきょう",
+   "level": 3,
+   "fr": [
+    "religion"
+   ],
+   "kanji": [
+    "宗",
+    "教"
+   ]
+  },
+  {
+   "id": "重視|じゅうし",
+   "written": "重視",
+   "kana": "じゅうし",
+   "level": 3,
+   "fr": [
+    "accorder de l'importance",
+    "importance"
+   ],
+   "kanji": [
+    "重",
+    "視"
+   ]
+  },
+  {
+   "id": "就職|しゅうしょく",
+   "written": "就職",
+   "kana": "しゅうしょく",
+   "level": 3,
+   "fr": [
+    "obtention d'un emploi",
+    "entrée dans la vie active"
+   ],
+   "kanji": [
+    "就",
+    "職"
+   ]
+  },
+  {
+   "id": "修正|しゅうせい",
+   "written": "修正",
+   "kana": "しゅうせい",
+   "level": 3,
+   "fr": [
+    "correction",
+    "modification"
+   ],
+   "kanji": [
+    "修",
+    "正"
+   ]
+  },
+  {
    "id": "重体|じゅうたい",
    "written": "重体",
    "kana": "じゅうたい",
@@ -9333,6 +10083,20 @@
    "kanji": [
     "重",
     "体"
+   ]
+  },
+  {
+   "id": "渋滞|じゅうたい",
+   "written": "渋滞",
+   "kana": "じゅうたい",
+   "level": 3,
+   "fr": [
+    "embouteillage",
+    "retard"
+   ],
+   "kanji": [
+    "渋",
+    "滞"
    ]
   },
   {
@@ -9363,6 +10127,20 @@
    "kanji": [
     "住",
     "宅"
+   ]
+  },
+  {
+   "id": "集団|しゅうだん",
+   "written": "集団",
+   "kana": "しゅうだん",
+   "level": 3,
+   "fr": [
+    "groupe",
+    "collectivité"
+   ],
+   "kanji": [
+    "集",
+    "団"
    ]
   },
   {
@@ -9426,6 +10204,48 @@
    ]
   },
   {
+   "id": "修理|しゅうり",
+   "written": "修理",
+   "kana": "しゅうり",
+   "level": 3,
+   "fr": [
+    "réparation"
+   ],
+   "kanji": [
+    "修",
+    "理"
+   ]
+  },
+  {
+   "id": "主義|しゅぎ",
+   "written": "主義",
+   "kana": "しゅぎ",
+   "level": 3,
+   "fr": [
+    "doctrine",
+    "principe",
+    "-isme"
+   ],
+   "kanji": [
+    "主",
+    "義"
+   ]
+  },
+  {
+   "id": "宿泊|しゅくはく",
+   "written": "宿泊",
+   "kana": "しゅくはく",
+   "level": 3,
+   "fr": [
+    "hébergement",
+    "séjour"
+   ],
+   "kanji": [
+    "宿",
+    "泊"
+   ]
+  },
+  {
    "id": "手術|しゅじゅつ",
    "written": "手術",
    "kana": "しゅじゅつ",
@@ -9469,6 +10289,21 @@
    ]
   },
   {
+   "id": "主張|しゅちょう",
+   "written": "主張",
+   "kana": "しゅちょう",
+   "level": 3,
+   "fr": [
+    "affirmation",
+    "revendication",
+    "insistance"
+   ],
+   "kanji": [
+    "主",
+    "張"
+   ]
+  },
+  {
    "id": "出場|しゅつじょう",
    "written": "出場",
    "kana": "しゅつじょう",
@@ -9496,6 +10331,20 @@
    "kanji": [
     "出",
     "身"
+   ]
+  },
+  {
+   "id": "出版|しゅっぱん",
+   "written": "出版",
+   "kana": "しゅっぱん",
+   "level": 3,
+   "fr": [
+    "publication",
+    "édition"
+   ],
+   "kanji": [
+    "出",
+    "版"
    ]
   },
   {
@@ -9541,6 +10390,19 @@
    ]
   },
   {
+   "id": "需要|じゅよう",
+   "written": "需要",
+   "kana": "じゅよう",
+   "level": 3,
+   "fr": [
+    "demande"
+   ],
+   "kanji": [
+    "需",
+    "要"
+   ]
+  },
+  {
    "id": "種類|しゅるい",
    "written": "種類",
    "kana": "しゅるい",
@@ -9556,6 +10418,48 @@
    ]
   },
   {
+   "id": "瞬間|しゅんかん",
+   "written": "瞬間",
+   "kana": "しゅんかん",
+   "level": 3,
+   "fr": [
+    "instant",
+    "moment"
+   ],
+   "kanji": [
+    "瞬",
+    "間"
+   ]
+  },
+  {
+   "id": "順調|じゅんちょう",
+   "written": "順調",
+   "kana": "じゅんちょう",
+   "level": 3,
+   "fr": [
+    "bon déroulement",
+    "sans accroc"
+   ],
+   "kanji": [
+    "順",
+    "調"
+   ]
+  },
+  {
+   "id": "順番|じゅんばん",
+   "written": "順番",
+   "kana": "じゅんばん",
+   "level": 3,
+   "fr": [
+    "tour (dans une file)",
+    "ordre"
+   ],
+   "kanji": [
+    "順",
+    "番"
+   ]
+  },
+  {
    "id": "使用|しよう",
    "written": "使用",
    "kana": "しよう",
@@ -9568,6 +10472,34 @@
    "kanji": [
     "使",
     "用"
+   ]
+  },
+  {
+   "id": "障害|しょうがい",
+   "written": "障害",
+   "kana": "しょうがい",
+   "level": 3,
+   "fr": [
+    "obstacle",
+    "handicap"
+   ],
+   "kanji": [
+    "障",
+    "害"
+   ]
+  },
+  {
+   "id": "奨学金|しょうがくきん",
+   "written": "奨学金",
+   "kana": "しょうがくきん",
+   "level": 3,
+   "fr": [
+    "bourse d'études"
+   ],
+   "kanji": [
+    "奨",
+    "学",
+    "金"
    ]
   },
   {
@@ -9596,6 +10528,34 @@
    "kanji": [
     "上",
     "京"
+   ]
+  },
+  {
+   "id": "状況|じょうきょう",
+   "written": "状況",
+   "kana": "じょうきょう",
+   "level": 3,
+   "fr": [
+    "situation",
+    "circonstances"
+   ],
+   "kanji": [
+    "状",
+    "況"
+   ]
+  },
+  {
+   "id": "条件|じょうけん",
+   "written": "条件",
+   "kana": "じょうけん",
+   "level": 3,
+   "fr": [
+    "condition",
+    "modalités"
+   ],
+   "kanji": [
+    "条",
+    "件"
    ]
   },
   {
@@ -9671,6 +10631,19 @@
    ]
   },
   {
+   "id": "症状|しょうじょう",
+   "written": "症状",
+   "kana": "しょうじょう",
+   "level": 3,
+   "fr": [
+    "symptômes"
+   ],
+   "kanji": [
+    "症",
+    "状"
+   ]
+  },
+  {
    "id": "生じる|しょうじる",
    "written": "生じる",
    "kana": "しょうじる",
@@ -9682,6 +10655,20 @@
    ],
    "kanji": [
     "生"
+   ]
+  },
+  {
+   "id": "状態|じょうたい",
+   "written": "状態",
+   "kana": "じょうたい",
+   "level": 3,
+   "fr": [
+    "état",
+    "situation"
+   ],
+   "kanji": [
+    "状",
+    "態"
    ]
   },
   {
@@ -9700,6 +10687,20 @@
    ]
   },
   {
+   "id": "冗談|じょうだん",
+   "written": "冗談",
+   "kana": "じょうだん",
+   "level": 3,
+   "fr": [
+    "plaisanterie",
+    "blague"
+   ],
+   "kanji": [
+    "冗",
+    "談"
+   ]
+  },
+  {
    "id": "上等|じょうとう",
    "written": "上等",
    "kana": "じょうとう",
@@ -9715,6 +10716,20 @@
    ]
   },
   {
+   "id": "衝突|しょうとつ",
+   "written": "衝突",
+   "kana": "しょうとつ",
+   "level": 3,
+   "fr": [
+    "collision",
+    "conflit"
+   ],
+   "kanji": [
+    "衝",
+    "突"
+   ]
+  },
+  {
    "id": "商人|しょうにん",
    "written": "商人",
    "kana": "しょうにん",
@@ -9727,6 +10742,20 @@
    "kanji": [
     "商",
     "人"
+   ]
+  },
+  {
+   "id": "承認|しょうにん",
+   "written": "承認",
+   "kana": "しょうにん",
+   "level": 3,
+   "fr": [
+    "approbation",
+    "reconnaissance"
+   ],
+   "kanji": [
+    "承",
+    "認"
    ]
   },
   {
@@ -9790,6 +10819,34 @@
    ]
   },
   {
+   "id": "賞品|しょうひん",
+   "written": "賞品",
+   "kana": "しょうひん",
+   "level": 3,
+   "fr": [
+    "prix",
+    "lot"
+   ],
+   "kanji": [
+    "賞",
+    "品"
+   ]
+  },
+  {
+   "id": "消防|しょうぼう",
+   "written": "消防",
+   "kana": "しょうぼう",
+   "level": 3,
+   "fr": [
+    "lutte contre l'incendie",
+    "pompiers"
+   ],
+   "kanji": [
+    "消",
+    "防"
+   ]
+  },
+  {
    "id": "情報|じょうほう",
    "written": "情報",
    "kana": "じょうほう",
@@ -9802,6 +10859,35 @@
    "kanji": [
     "情",
     "報"
+   ]
+  },
+  {
+   "id": "証明|しょうめい",
+   "written": "証明",
+   "kana": "しょうめい",
+   "level": 3,
+   "fr": [
+    "preuve",
+    "attestation",
+    "démonstration"
+   ],
+   "kanji": [
+    "証",
+    "明"
+   ]
+  },
+  {
+   "id": "省略|しょうりゃく",
+   "written": "省略",
+   "kana": "しょうりゃく",
+   "level": 3,
+   "fr": [
+    "omission",
+    "abréviation"
+   ],
+   "kanji": [
+    "省",
+    "略"
    ]
   },
   {
@@ -9833,6 +10919,19 @@
    ]
   },
   {
+   "id": "食卓|しょくたく",
+   "written": "食卓",
+   "kana": "しょくたく",
+   "level": 3,
+   "fr": [
+    "table à manger"
+   ],
+   "kanji": [
+    "食",
+    "卓"
+   ]
+  },
+  {
    "id": "食品|しょくひん",
    "written": "食品",
    "kana": "しょくひん",
@@ -9845,6 +10944,20 @@
    "kanji": [
     "食",
     "品"
+   ]
+  },
+  {
+   "id": "植物|しょくぶつ",
+   "written": "植物",
+   "kana": "しょくぶつ",
+   "level": 3,
+   "fr": [
+    "plante",
+    "végétation"
+   ],
+   "kanji": [
+    "植",
+    "物"
    ]
   },
   {
@@ -9890,6 +11003,34 @@
    ]
   },
   {
+   "id": "食糧|しょくりょう",
+   "written": "食糧",
+   "kana": "しょくりょう",
+   "level": 3,
+   "fr": [
+    "vivres",
+    "nourriture"
+   ],
+   "kanji": [
+    "食",
+    "糧"
+   ]
+  },
+  {
+   "id": "書斎|しょさい",
+   "written": "書斎",
+   "kana": "しょさい",
+   "level": 3,
+   "fr": [
+    "bureau (pièce)",
+    "cabinet de travail"
+   ],
+   "kanji": [
+    "書",
+    "斎"
+   ]
+  },
+  {
    "id": "女子|じょし",
    "written": "女子",
    "kana": "じょし",
@@ -9917,6 +11058,32 @@
    "kanji": [
     "助",
     "手"
+   ]
+  },
+  {
+   "id": "徐々に|じょじょに",
+   "written": "徐々に",
+   "kana": "じょじょに",
+   "level": 3,
+   "fr": [
+    "peu à peu",
+    "lentement"
+   ],
+   "kanji": [
+    "徐"
+   ]
+  },
+  {
+   "id": "署名|しょめい",
+   "written": "署名",
+   "kana": "しょめい",
+   "level": 3,
+   "fr": [
+    "signature"
+   ],
+   "kanji": [
+    "署",
+    "名"
    ]
   },
   {
@@ -10036,6 +11203,35 @@
    ]
   },
   {
+   "id": "真剣|しんけん",
+   "written": "真剣",
+   "kana": "しんけん",
+   "level": 3,
+   "fr": [
+    "sérieux",
+    "gravité",
+    "vrai sabre"
+   ],
+   "kanji": [
+    "真",
+    "剣"
+   ]
+  },
+  {
+   "id": "信仰|しんこう",
+   "written": "信仰",
+   "kana": "しんこう",
+   "level": 3,
+   "fr": [
+    "foi",
+    "croyance religieuse"
+   ],
+   "kanji": [
+    "信",
+    "仰"
+   ]
+  },
+  {
    "id": "信号|しんごう",
    "written": "信号",
    "kana": "しんごう",
@@ -10076,6 +11272,20 @@
    "kanji": [
     "深",
     "刻"
+   ]
+  },
+  {
+   "id": "診察|しんさつ",
+   "written": "診察",
+   "kana": "しんさつ",
+   "level": 3,
+   "fr": [
+    "consultation médicale",
+    "examen d'un patient"
+   ],
+   "kanji": [
+    "診",
+    "察"
    ]
   },
   {
@@ -10137,6 +11347,33 @@
    ]
   },
   {
+   "id": "新鮮|しんせん",
+   "written": "新鮮",
+   "kana": "しんせん",
+   "level": 3,
+   "fr": [
+    "frais",
+    "nouveau"
+   ],
+   "kanji": [
+    "新",
+    "鮮"
+   ]
+  },
+  {
+   "id": "心臓|しんぞう",
+   "written": "心臓",
+   "kana": "しんぞう",
+   "level": 3,
+   "fr": [
+    "cœur"
+   ],
+   "kanji": [
+    "心",
+    "臓"
+   ]
+  },
+  {
    "id": "身体|しんたい",
    "written": "身体",
    "kana": "しんたい",
@@ -10162,6 +11399,36 @@
    "kanji": [
     "身",
     "長"
+   ]
+  },
+  {
+   "id": "慎重|しんちょう",
+   "written": "慎重",
+   "kana": "しんちょう",
+   "level": 3,
+   "fr": [
+    "prudent",
+    "circonspect",
+    "réfléchi"
+   ],
+   "kanji": [
+    "慎",
+    "重"
+   ]
+  },
+  {
+   "id": "審判|しんぱん",
+   "written": "審判",
+   "kana": "しんぱん",
+   "level": 3,
+   "fr": [
+    "arbitre",
+    "jugement",
+    "arbitrage"
+   ],
+   "kanji": [
+    "審",
+    "判"
    ]
   },
   {
@@ -10266,6 +11533,47 @@
    ]
   },
   {
+   "id": "水準|すいじゅん",
+   "written": "水準",
+   "kana": "すいじゅん",
+   "level": 3,
+   "fr": [
+    "niveau",
+    "norme"
+   ],
+   "kanji": [
+    "水",
+    "準"
+   ]
+  },
+  {
+   "id": "推薦|すいせん",
+   "written": "推薦",
+   "kana": "すいせん",
+   "level": 3,
+   "fr": [
+    "recommandation",
+    "présentation d'un candidat"
+   ],
+   "kanji": [
+    "推",
+    "薦"
+   ]
+  },
+  {
+   "id": "睡眠|すいみん",
+   "written": "睡眠",
+   "kana": "すいみん",
+   "level": 3,
+   "fr": [
+    "sommeil"
+   ],
+   "kanji": [
+    "睡",
+    "眠"
+   ]
+  },
+  {
    "id": "数字|すうじ",
    "written": "数字",
    "kana": "すうじ",
@@ -10277,6 +11585,19 @@
    "kanji": [
     "数",
     "字"
+   ]
+  },
+  {
+   "id": "救う|すくう",
+   "written": "救う",
+   "kana": "すくう",
+   "level": 3,
+   "fr": [
+    "sauver",
+    "secourir"
+   ],
+   "kanji": [
+    "救"
    ]
   },
   {
@@ -10334,6 +11655,20 @@
    ]
   },
   {
+   "id": "勧める|すすめる",
+   "written": "勧める",
+   "kana": "すすめる",
+   "level": 3,
+   "fr": [
+    "conseiller",
+    "recommander",
+    "encourager à faire"
+   ],
+   "kanji": [
+    "勧"
+   ]
+  },
+  {
    "id": "頭痛|ずつう",
    "written": "頭痛",
    "kana": "ずつう",
@@ -10344,6 +11679,18 @@
    "kanji": [
     "頭",
     "痛"
+   ]
+  },
+  {
+   "id": "既に|すでに",
+   "written": "既に",
+   "kana": "すでに",
+   "level": 3,
+   "fr": [
+    "déjà"
+   ],
+   "kanji": [
+    "既"
    ]
   },
   {
@@ -10375,6 +11722,71 @@
    ]
   },
   {
+   "id": "澄む|すむ",
+   "written": "澄む",
+   "kana": "すむ",
+   "level": 3,
+   "fr": [
+    "devenir limpide",
+    "s'éclaircir"
+   ],
+   "kanji": [
+    "澄"
+   ]
+  },
+  {
+   "id": "清む|すむ",
+   "written": "清む",
+   "kana": "すむ",
+   "level": 3,
+   "fr": [
+    "devenir limpide",
+    "s'éclaircir"
+   ],
+   "kanji": [
+    "清"
+   ]
+  },
+  {
+   "id": "刷る|する",
+   "written": "刷る",
+   "kana": "する",
+   "level": 3,
+   "fr": [
+    "imprimer"
+   ],
+   "kanji": [
+    "刷"
+   ]
+  },
+  {
+   "id": "為る|する",
+   "written": "為る",
+   "kana": "する",
+   "level": 3,
+   "fr": [
+    "faire",
+    "essayer de faire"
+   ],
+   "kanji": [
+    "為"
+   ]
+  },
+  {
+   "id": "鋭い|するどい",
+   "written": "鋭い",
+   "kana": "するどい",
+   "level": 3,
+   "fr": [
+    "tranchant",
+    "pointu",
+    "perçant"
+   ],
+   "kanji": [
+    "鋭"
+   ]
+  },
+  {
    "id": "すれ違う|すれちがう",
    "written": "すれ違う",
    "kana": "すれちがう",
@@ -10385,6 +11797,20 @@
    ],
    "kanji": [
     "違"
+   ]
+  },
+  {
+   "id": "所為|せい",
+   "written": "所為",
+   "kana": "せい",
+   "level": 3,
+   "fr": [
+    "cause",
+    "faute"
+   ],
+   "kanji": [
+    "所",
+    "為"
    ]
   },
   {
@@ -10417,6 +11843,62 @@
    ]
   },
   {
+   "id": "世紀|せいき",
+   "written": "世紀",
+   "kana": "せいき",
+   "level": 3,
+   "fr": [
+    "siècle"
+   ],
+   "kanji": [
+    "世",
+    "紀"
+   ]
+  },
+  {
+   "id": "請求|せいきゅう",
+   "written": "請求",
+   "kana": "せいきゅう",
+   "level": 3,
+   "fr": [
+    "demande",
+    "réclamation",
+    "facturation"
+   ],
+   "kanji": [
+    "請",
+    "求"
+   ]
+  },
+  {
+   "id": "税金|ぜいきん",
+   "written": "税金",
+   "kana": "ぜいきん",
+   "level": 3,
+   "fr": [
+    "impôts",
+    "taxes"
+   ],
+   "kanji": [
+    "税",
+    "金"
+   ]
+  },
+  {
+   "id": "清潔|せいけつ",
+   "written": "清潔",
+   "kana": "せいけつ",
+   "level": 3,
+   "fr": [
+    "propre",
+    "hygiénique"
+   ],
+   "kanji": [
+    "清",
+    "潔"
+   ]
+  },
+  {
    "id": "制限|せいげん",
    "written": "制限",
    "kana": "せいげん",
@@ -10428,6 +11910,20 @@
    "kanji": [
     "制",
     "限"
+   ]
+  },
+  {
+   "id": "成功|せいこう",
+   "written": "成功",
+   "kana": "せいこう",
+   "level": 3,
+   "fr": [
+    "réussite",
+    "succès"
+   ],
+   "kanji": [
+    "成",
+    "功"
    ]
   },
   {
@@ -10503,6 +11999,34 @@
    ]
   },
   {
+   "id": "成績|せいせき",
+   "written": "成績",
+   "kana": "せいせき",
+   "level": 3,
+   "fr": [
+    "notes",
+    "résultats scolaires"
+   ],
+   "kanji": [
+    "成",
+    "績"
+   ]
+  },
+  {
+   "id": "製造|せいぞう",
+   "written": "製造",
+   "kana": "せいぞう",
+   "level": 3,
+   "fr": [
+    "fabrication",
+    "production"
+   ],
+   "kanji": [
+    "製",
+    "造"
+   ]
+  },
+  {
    "id": "成長|せいちょう",
    "written": "成長",
    "kana": "せいちょう",
@@ -10574,6 +12098,33 @@
    ]
   },
   {
+   "id": "製品|せいひん",
+   "written": "製品",
+   "kana": "せいひん",
+   "level": 3,
+   "fr": [
+    "produit fabriqué",
+    "produit"
+   ],
+   "kanji": [
+    "製",
+    "品"
+   ]
+  },
+  {
+   "id": "政府|せいふ",
+   "written": "政府",
+   "kana": "せいふ",
+   "level": 3,
+   "fr": [
+    "gouvernement"
+   ],
+   "kanji": [
+    "政",
+    "府"
+   ]
+  },
+  {
    "id": "生物|せいぶつ",
    "written": "生物",
    "kana": "せいぶつ",
@@ -10602,6 +12153,35 @@
    ]
   },
   {
+   "id": "整理|せいり",
+   "written": "整理",
+   "kana": "せいり",
+   "level": 3,
+   "fr": [
+    "rangement",
+    "mise en ordre",
+    "réorganisation"
+   ],
+   "kanji": [
+    "整",
+    "理"
+   ]
+  },
+  {
+   "id": "石炭|せきたん",
+   "written": "石炭",
+   "kana": "せきたん",
+   "level": 3,
+   "fr": [
+    "charbon",
+    "houille"
+   ],
+   "kanji": [
+    "石",
+    "炭"
+   ]
+  },
+  {
    "id": "責任|せきにん",
    "written": "責任",
    "kana": "せきにん",
@@ -10613,6 +12193,20 @@
    "kanji": [
     "責",
     "任"
+   ]
+  },
+  {
+   "id": "石油|せきゆ",
+   "written": "石油",
+   "kana": "せきゆ",
+   "level": 3,
+   "fr": [
+    "pétrole",
+    "kérosène"
+   ],
+   "kanji": [
+    "石",
+    "油"
    ]
   },
   {
@@ -10628,6 +12222,37 @@
    "kanji": [
     "世",
     "間"
+   ]
+  },
+  {
+   "id": "積極的|せっきょくてき",
+   "written": "積極的",
+   "kana": "せっきょくてき",
+   "level": 3,
+   "fr": [
+    "actif",
+    "positif",
+    "proactif"
+   ],
+   "kanji": [
+    "積",
+    "極",
+    "的"
+   ]
+  },
+  {
+   "id": "設計|せっけい",
+   "written": "設計",
+   "kana": "せっけい",
+   "level": 3,
+   "fr": [
+    "conception",
+    "plan",
+    "dessin"
+   ],
+   "kanji": [
+    "設",
+    "計"
    ]
   },
   {
@@ -10716,6 +12341,19 @@
    ]
   },
   {
+   "id": "遭う|あう",
+   "written": "遭う",
+   "kana": "あう",
+   "level": 3,
+   "fr": [
+    "subir (un malheur)",
+    "rencontrer par malchance"
+   ],
+   "kanji": [
+    "遭"
+   ]
+  },
+  {
    "id": "明かり|あかり",
    "written": "明かり",
    "kana": "あかり",
@@ -10769,6 +12407,46 @@
    ]
   },
   {
+   "id": "飽きる|あきる",
+   "written": "飽きる",
+   "kana": "あきる",
+   "level": 3,
+   "fr": [
+    "se lasser",
+    "en avoir assez"
+   ],
+   "kanji": [
+    "飽"
+   ]
+  },
+  {
+   "id": "握手|あくしゅ",
+   "written": "握手",
+   "kana": "あくしゅ",
+   "level": 3,
+   "fr": [
+    "poignée de main"
+   ],
+   "kanji": [
+    "握",
+    "手"
+   ]
+  },
+  {
+   "id": "悪魔|あくま",
+   "written": "悪魔",
+   "kana": "あくま",
+   "level": 3,
+   "fr": [
+    "diable",
+    "démon"
+   ],
+   "kanji": [
+    "悪",
+    "魔"
+   ]
+  },
+  {
    "id": "明ける|あける",
    "written": "明ける",
    "kana": "あける",
@@ -10783,6 +12461,60 @@
    ]
   },
   {
+   "id": "揚げる|あげる",
+   "written": "揚げる",
+   "kana": "あげる",
+   "level": 3,
+   "fr": [
+    "frire",
+    "soulever",
+    "hisser"
+   ],
+   "kanji": [
+    "揚"
+   ]
+  },
+  {
+   "id": "挙げる|あげる",
+   "written": "挙げる",
+   "kana": "あげる",
+   "level": 3,
+   "fr": [
+    "citer",
+    "donner en exemple",
+    "lever"
+   ],
+   "kanji": [
+    "挙"
+   ]
+  },
+  {
+   "id": "預かる|あずかる",
+   "written": "預かる",
+   "kana": "あずかる",
+   "level": 3,
+   "fr": [
+    "garder en dépôt",
+    "se charger de"
+   ],
+   "kanji": [
+    "預"
+   ]
+  },
+  {
+   "id": "預ける|あずける",
+   "written": "預ける",
+   "kana": "あずける",
+   "level": 3,
+   "fr": [
+    "confier",
+    "déposer"
+   ],
+   "kanji": [
+    "預"
+   ]
+  },
+  {
    "id": "与える|あたえる",
    "written": "与える",
    "kana": "あたえる",
@@ -10794,6 +12526,85 @@
    ],
    "kanji": [
     "与"
+   ]
+  },
+  {
+   "id": "温かい|あたたかい",
+   "written": "温かい",
+   "kana": "あたたかい",
+   "level": 3,
+   "fr": [
+    "chaud",
+    "doux",
+    "tiède"
+   ],
+   "kanji": [
+    "温"
+   ]
+  },
+  {
+   "id": "暖まる|あたたまる",
+   "written": "暖まる",
+   "kana": "あたたまる",
+   "level": 3,
+   "fr": [
+    "se réchauffer (air, pièce, corps)"
+   ],
+   "kanji": [
+    "暖"
+   ]
+  },
+  {
+   "id": "温まる|あたたまる",
+   "written": "温まる",
+   "kana": "あたたまる",
+   "level": 3,
+   "fr": [
+    "se réchauffer (liquide, plat)",
+    "être réconforté"
+   ],
+   "kanji": [
+    "温"
+   ]
+  },
+  {
+   "id": "暖める|あたためる",
+   "written": "暖める",
+   "kana": "あたためる",
+   "level": 3,
+   "fr": [
+    "réchauffer (une pièce)",
+    "chauffer"
+   ],
+   "kanji": [
+    "暖"
+   ]
+  },
+  {
+   "id": "温める|あたためる",
+   "written": "温める",
+   "kana": "あたためる",
+   "level": 3,
+   "fr": [
+    "réchauffer (plat, liquide)",
+    "faire chauffer",
+    "couver (une idée)"
+   ],
+   "kanji": [
+    "温"
+   ]
+  },
+  {
+   "id": "辺り|あたり",
+   "written": "辺り",
+   "kana": "あたり",
+   "level": 3,
+   "fr": [
+    "alentours",
+    "environs"
+   ],
+   "kanji": [
+    "辺"
    ]
   },
   {
@@ -10823,6 +12634,20 @@
    ],
    "kanji": [
     "当"
+   ]
+  },
+  {
+   "id": "扱う|あつかう",
+   "written": "扱う",
+   "kana": "あつかう",
+   "level": 3,
+   "fr": [
+    "traiter",
+    "manier",
+    "s'occuper de"
+   ],
+   "kanji": [
+    "扱"
    ]
   },
   {
@@ -10922,6 +12747,19 @@
    ]
   },
   {
+   "id": "著す|あらわす",
+   "written": "著す",
+   "kana": "あらわす",
+   "level": 3,
+   "fr": [
+    "écrire (un livre)",
+    "publier"
+   ],
+   "kanji": [
+    "著"
+   ]
+  },
+  {
    "id": "現れ|あらわれ",
    "written": "現れ",
    "kana": "あらわれ",
@@ -10977,6 +12815,34 @@
    ]
   },
   {
+   "id": "哀れ|あわれ",
+   "written": "哀れ",
+   "kana": "あわれ",
+   "level": 3,
+   "fr": [
+    "pitoyable",
+    "pauvre",
+    "pitié"
+   ],
+   "kanji": [
+    "哀"
+   ]
+  },
+  {
+   "id": "案外|あんがい",
+   "written": "案外",
+   "kana": "あんがい",
+   "level": 3,
+   "fr": [
+    "inattendu",
+    "contre toute attente"
+   ],
+   "kanji": [
+    "案",
+    "外"
+   ]
+  },
+  {
    "id": "暗記|あんき",
    "written": "暗記",
    "kana": "あんき",
@@ -11002,6 +12868,20 @@
    "kanji": [
     "安",
     "定"
+   ]
+  },
+  {
+   "id": "委員|いいん",
+   "written": "委員",
+   "kana": "いいん",
+   "level": 3,
+   "fr": [
+    "membre d'un comité",
+    "délégué"
+   ],
+   "kanji": [
+    "委",
+    "員"
    ]
   },
   {
@@ -11042,6 +12922,20 @@
    ],
    "kanji": [
     "行"
+   ]
+  },
+  {
+   "id": "勢い|いきおい",
+   "written": "勢い",
+   "kana": "いきおい",
+   "level": 3,
+   "fr": [
+    "élan",
+    "vigueur",
+    "énergie"
+   ],
+   "kanji": [
+    "勢"
    ]
   },
   {
@@ -11086,6 +12980,34 @@
    ]
   },
   {
+   "id": "意志|いし",
+   "written": "意志",
+   "kana": "いし",
+   "level": 3,
+   "fr": [
+    "volonté"
+   ],
+   "kanji": [
+    "意",
+    "志"
+   ]
+  },
+  {
+   "id": "維持|いじ",
+   "written": "維持",
+   "kana": "いじ",
+   "level": 3,
+   "fr": [
+    "maintien",
+    "entretien",
+    "conservation"
+   ],
+   "kanji": [
+    "維",
+    "持"
+   ]
+  },
+  {
    "id": "意識|いしき",
    "written": "意識",
    "kana": "いしき",
@@ -11098,6 +13020,21 @@
    "kanji": [
     "意",
     "識"
+   ]
+  },
+  {
+   "id": "異常|いじょう",
+   "written": "異常",
+   "kana": "いじょう",
+   "level": 3,
+   "fr": [
+    "anomalie",
+    "étrangeté",
+    "dérèglement"
+   ],
+   "kanji": [
+    "異",
+    "常"
    ]
   },
   {
@@ -11171,6 +13108,20 @@
    ],
    "kanji": [
     "痛"
+   ]
+  },
+  {
+   "id": "至る|いたる",
+   "written": "至る",
+   "kana": "いたる",
+   "level": 3,
+   "fr": [
+    "parvenir à",
+    "arriver",
+    "aboutir à"
+   ],
+   "kanji": [
+    "至"
    ]
   },
   {
@@ -11260,6 +13211,20 @@
    ]
   },
   {
+   "id": "一瞬|いっしゅん",
+   "written": "一瞬",
+   "kana": "いっしゅん",
+   "level": 3,
+   "fr": [
+    "un instant",
+    "un moment"
+   ],
+   "kanji": [
+    "一",
+    "瞬"
+   ]
+  },
+  {
    "id": "一生|いっしょう",
    "written": "一生",
    "kana": "いっしょう",
@@ -11271,6 +13236,20 @@
    "kanji": [
     "一",
     "生"
+   ]
+  },
+  {
+   "id": "一層|いっそう",
+   "written": "一層",
+   "kana": "いっそう",
+   "level": 3,
+   "fr": [
+    "bien plus",
+    "encore plus"
+   ],
+   "kanji": [
+    "一",
+    "層"
    ]
   },
   {
@@ -11289,6 +13268,36 @@
    ]
   },
   {
+   "id": "一致|いっち",
+   "written": "一致",
+   "kana": "いっち",
+   "level": 3,
+   "fr": [
+    "accord",
+    "coïncidence",
+    "conformité"
+   ],
+   "kanji": [
+    "一",
+    "致"
+   ]
+  },
+  {
+   "id": "一般|いっぱん",
+   "written": "一般",
+   "kana": "いっぱん",
+   "level": 3,
+   "fr": [
+    "général",
+    "ordinaire",
+    "commun"
+   ],
+   "kanji": [
+    "一",
+    "般"
+   ]
+  },
+  {
    "id": "一方|いっぽう",
    "written": "一方",
    "kana": "いっぽう",
@@ -11301,6 +13310,49 @@
    "kanji": [
     "一",
     "方"
+   ]
+  },
+  {
+   "id": "移動|いどう",
+   "written": "移動",
+   "kana": "いどう",
+   "level": 3,
+   "fr": [
+    "déplacement",
+    "mouvement",
+    "migration"
+   ],
+   "kanji": [
+    "移",
+    "動"
+   ]
+  },
+  {
+   "id": "従兄弟|いとこ",
+   "written": "従兄弟",
+   "kana": "いとこ",
+   "level": 3,
+   "fr": [
+    "cousin"
+   ],
+   "kanji": [
+    "従",
+    "兄",
+    "弟"
+   ]
+  },
+  {
+   "id": "従姉妹|いとこ",
+   "written": "従姉妹",
+   "kana": "いとこ",
+   "level": 3,
+   "fr": [
+    "cousine"
+   ],
+   "kanji": [
+    "従",
+    "姉",
+    "妹"
    ]
   },
   {
@@ -11329,6 +13381,19 @@
    "kanji": [
     "違",
     "反"
+   ]
+  },
+  {
+   "id": "衣服|いふく",
+   "written": "衣服",
+   "kana": "いふく",
+   "level": 3,
+   "fr": [
+    "vêtements"
+   ],
+   "kanji": [
+    "衣",
+    "服"
    ]
   },
   {
@@ -11386,6 +13451,63 @@
    ]
   },
   {
+   "id": "依頼|いらい",
+   "written": "依頼",
+   "kana": "いらい",
+   "level": 3,
+   "fr": [
+    "demande",
+    "requête",
+    "dépendance"
+   ],
+   "kanji": [
+    "依",
+    "頼"
+   ]
+  },
+  {
+   "id": "医療|いりょう",
+   "written": "医療",
+   "kana": "いりょう",
+   "level": 3,
+   "fr": [
+    "soins médicaux",
+    "traitement médical"
+   ],
+   "kanji": [
+    "医",
+    "療"
+   ]
+  },
+  {
+   "id": "祝い|いわい",
+   "written": "祝い",
+   "kana": "いわい",
+   "level": 3,
+   "fr": [
+    "célébration",
+    "fête",
+    "félicitations"
+   ],
+   "kanji": [
+    "祝"
+   ]
+  },
+  {
+   "id": "祝う|いわう",
+   "written": "祝う",
+   "kana": "いわう",
+   "level": 3,
+   "fr": [
+    "féliciter",
+    "fêter",
+    "célébrer"
+   ],
+   "kanji": [
+    "祝"
+   ]
+  },
+  {
    "id": "言わば|いわば",
    "written": "言わば",
    "kana": "いわば",
@@ -11396,6 +13518,34 @@
    ],
    "kanji": [
     "言"
+   ]
+  },
+  {
+   "id": "印刷|いんさつ",
+   "written": "印刷",
+   "kana": "いんさつ",
+   "level": 3,
+   "fr": [
+    "impression",
+    "imprimerie"
+   ],
+   "kanji": [
+    "印",
+    "刷"
+   ]
+  },
+  {
+   "id": "印象|いんしょう",
+   "written": "印象",
+   "kana": "いんしょう",
+   "level": 3,
+   "fr": [
+    "impression",
+    "effet produit"
+   ],
+   "kanji": [
+    "印",
+    "象"
    ]
   },
   {
@@ -11482,6 +13632,49 @@
    ]
   },
   {
+   "id": "宇宙|うちゅう",
+   "written": "宇宙",
+   "kana": "うちゅう",
+   "level": 3,
+   "fr": [
+    "univers",
+    "cosmos",
+    "espace"
+   ],
+   "kanji": [
+    "宇",
+    "宙"
+   ]
+  },
+  {
+   "id": "討つ|うつ",
+   "written": "討つ",
+   "kana": "うつ",
+   "level": 3,
+   "fr": [
+    "attaquer",
+    "venger",
+    "punir"
+   ],
+   "kanji": [
+    "討"
+   ]
+  },
+  {
+   "id": "撃つ|うつ",
+   "written": "撃つ",
+   "kana": "うつ",
+   "level": 3,
+   "fr": [
+    "tirer",
+    "abattre",
+    "attaquer"
+   ],
+   "kanji": [
+    "撃"
+   ]
+  },
+  {
    "id": "映す|うつす",
    "written": "映す",
    "kana": "うつす",
@@ -11492,6 +13685,20 @@
    ],
    "kanji": [
     "映"
+   ]
+  },
+  {
+   "id": "訴える|うったえる",
+   "written": "訴える",
+   "kana": "うったえる",
+   "level": 3,
+   "fr": [
+    "se plaindre",
+    "en appeler à",
+    "poursuivre en justice"
+   ],
+   "kanji": [
+    "訴"
    ]
   },
   {
@@ -11518,6 +13725,20 @@
    ],
    "kanji": [
     "映"
+   ]
+  },
+  {
+   "id": "奪う|うばう",
+   "written": "奪う",
+   "kana": "うばう",
+   "level": 3,
+   "fr": [
+    "voler",
+    "arracher",
+    "priver de"
+   ],
+   "kanji": [
+    "奪"
    ]
   },
   {
@@ -11549,6 +13770,34 @@
    ]
   },
   {
+   "id": "埋める|うめる",
+   "written": "埋める",
+   "kana": "うめる",
+   "level": 3,
+   "fr": [
+    "enterrer",
+    "combler",
+    "remplir"
+   ],
+   "kanji": [
+    "埋"
+   ]
+  },
+  {
+   "id": "裏切る|うらぎる",
+   "written": "裏切る",
+   "kana": "うらぎる",
+   "level": 3,
+   "fr": [
+    "trahir",
+    "se retourner contre"
+   ],
+   "kanji": [
+    "裏",
+    "切"
+   ]
+  },
+  {
    "id": "羨ましい|うらやましい",
    "written": "羨ましい",
    "kana": "うらやましい",
@@ -11575,6 +13824,92 @@
    ]
   },
   {
+   "id": "永遠|えいえん",
+   "written": "永遠",
+   "kana": "えいえん",
+   "level": 3,
+   "fr": [
+    "éternité",
+    "pour toujours"
+   ],
+   "kanji": [
+    "永",
+    "遠"
+   ]
+  },
+  {
+   "id": "永久|えいきゅう",
+   "written": "永久",
+   "kana": "えいきゅう",
+   "level": 3,
+   "fr": [
+    "perpétuité",
+    "durée illimitée",
+    "éternité"
+   ],
+   "kanji": [
+    "永",
+    "久"
+   ]
+  },
+  {
+   "id": "影響|えいきょう",
+   "written": "影響",
+   "kana": "えいきょう",
+   "level": 3,
+   "fr": [
+    "influence",
+    "effet",
+    "impact"
+   ],
+   "kanji": [
+    "影",
+    "響"
+   ]
+  },
+  {
+   "id": "営業|えいぎょう",
+   "written": "営業",
+   "kana": "えいぎょう",
+   "level": 3,
+   "fr": [
+    "commerce",
+    "exploitation",
+    "vente"
+   ],
+   "kanji": [
+    "営",
+    "業"
+   ]
+  },
+  {
+   "id": "衛星|えいせい",
+   "written": "衛星",
+   "kana": "えいせい",
+   "level": 3,
+   "fr": [
+    "satellite"
+   ],
+   "kanji": [
+    "衛",
+    "星"
+   ]
+  },
+  {
+   "id": "栄養|えいよう",
+   "written": "栄養",
+   "kana": "えいよう",
+   "level": 3,
+   "fr": [
+    "nutrition",
+    "alimentation"
+   ],
+   "kanji": [
+    "栄",
+    "養"
+   ]
+  },
+  {
    "id": "笑顔|えがお",
    "written": "笑顔",
    "kana": "えがお",
@@ -11586,6 +13921,20 @@
    "kanji": [
     "笑",
     "顔"
+   ]
+  },
+  {
+   "id": "描く|えがく",
+   "written": "描く",
+   "kana": "えがく",
+   "level": 3,
+   "fr": [
+    "dessiner",
+    "représenter",
+    "décrire"
+   ],
+   "kanji": [
+    "描"
    ]
   },
   {
@@ -11616,6 +13965,49 @@
    ]
   },
   {
+   "id": "延期|えんき",
+   "written": "延期",
+   "kana": "えんき",
+   "level": 3,
+   "fr": [
+    "report",
+    "ajournement"
+   ],
+   "kanji": [
+    "延",
+    "期"
+   ]
+  },
+  {
+   "id": "演技|えんぎ",
+   "written": "演技",
+   "kana": "えんぎ",
+   "level": 3,
+   "fr": [
+    "jeu d'acteur",
+    "interprétation"
+   ],
+   "kanji": [
+    "演",
+    "技"
+   ]
+  },
+  {
+   "id": "援助|えんじょ",
+   "written": "援助",
+   "kana": "えんじょ",
+   "level": 3,
+   "fr": [
+    "aide",
+    "soutien",
+    "assistance"
+   ],
+   "kanji": [
+    "援",
+    "助"
+   ]
+  },
+  {
    "id": "演説|えんぜつ",
    "written": "演説",
    "kana": "えんぜつ",
@@ -11627,6 +14019,20 @@
    "kanji": [
     "演",
     "説"
+   ]
+  },
+  {
+   "id": "演奏|えんそう",
+   "written": "演奏",
+   "kana": "えんそう",
+   "level": 3,
+   "fr": [
+    "exécution musicale",
+    "concert"
+   ],
+   "kanji": [
+    "演",
+    "奏"
    ]
   },
   {
@@ -11671,6 +14077,21 @@
    ]
   },
   {
+   "id": "応援|おうえん",
+   "written": "応援",
+   "kana": "おうえん",
+   "level": 3,
+   "fr": [
+    "soutien",
+    "encouragement",
+    "renfort"
+   ],
+   "kanji": [
+    "応",
+    "援"
+   ]
+  },
+  {
    "id": "王様|おうさま",
    "written": "王様",
    "kana": "おうさま",
@@ -11694,6 +14115,20 @@
    "kanji": [
     "王",
     "子"
+   ]
+  },
+  {
+   "id": "応じる|おうじる",
+   "written": "応じる",
+   "kana": "おうじる",
+   "level": 3,
+   "fr": [
+    "s'adapter",
+    "répondre à",
+    "accepter"
+   ],
+   "kanji": [
+    "応"
    ]
   },
   {
@@ -11738,6 +14173,20 @@
    ]
   },
   {
+   "id": "覆う|おおう",
+   "written": "覆う",
+   "kana": "おおう",
+   "level": 3,
+   "fr": [
+    "couvrir",
+    "recouvrir",
+    "cacher"
+   ],
+   "kanji": [
+    "覆"
+   ]
+  },
+  {
    "id": "大家|おおや",
    "written": "大家",
    "kana": "おおや",
@@ -11749,6 +14198,20 @@
    "kanji": [
     "大",
     "家"
+   ]
+  },
+  {
+   "id": "贈る|おくる",
+   "written": "贈る",
+   "kana": "おくる",
+   "level": 3,
+   "fr": [
+    "offrir",
+    "décerner",
+    "envoyer"
+   ],
+   "kanji": [
+    "贈"
    ]
   },
   {
@@ -11780,6 +14243,20 @@
    ]
   },
   {
+   "id": "幼い|おさない",
+   "written": "幼い",
+   "kana": "おさない",
+   "level": 3,
+   "fr": [
+    "tout petit",
+    "puéril",
+    "enfantin"
+   ],
+   "kanji": [
+    "幼"
+   ]
+  },
+  {
    "id": "収める|おさめる",
    "written": "収める",
    "kana": "おさめる",
@@ -11791,6 +14268,20 @@
    ],
    "kanji": [
     "収"
+   ]
+  },
+  {
+   "id": "納める|おさめる",
+   "written": "納める",
+   "kana": "おさめる",
+   "level": 3,
+   "fr": [
+    "ranger",
+    "payer",
+    "livrer"
+   ],
+   "kanji": [
+    "納"
    ]
   },
   {
@@ -11808,6 +14299,20 @@
    ]
   },
   {
+   "id": "お辞儀|おじぎ",
+   "written": "お辞儀",
+   "kana": "おじぎ",
+   "level": 3,
+   "fr": [
+    "salutation",
+    "révérence"
+   ],
+   "kanji": [
+    "辞",
+    "儀"
+   ]
+  },
+  {
    "id": "お喋り|おしゃべり",
    "written": "お喋り",
    "kana": "おしゃべり",
@@ -11819,6 +14324,20 @@
    ],
    "kanji": [
     "喋"
+   ]
+  },
+  {
+   "id": "汚染|おせん",
+   "written": "汚染",
+   "kana": "おせん",
+   "level": 3,
+   "fr": [
+    "pollution",
+    "contamination"
+   ],
+   "kanji": [
+    "汚",
+    "染"
    ]
   },
   {
@@ -11888,6 +14407,20 @@
    ]
   },
   {
+   "id": "穏やか|おだやか",
+   "written": "穏やか",
+   "kana": "おだやか",
+   "level": 3,
+   "fr": [
+    "paisible",
+    "calme",
+    "doux"
+   ],
+   "kanji": [
+    "穏"
+   ]
+  },
+  {
    "id": "男の人|おとこのひと",
    "written": "男の人",
    "kana": "おとこのひと",
@@ -11914,6 +14447,19 @@
    "kanji": [
     "大",
     "人"
+   ]
+  },
+  {
+   "id": "劣る|おとる",
+   "written": "劣る",
+   "kana": "おとる",
+   "level": 3,
+   "fr": [
+    "être inférieur",
+    "être moins bon que"
+   ],
+   "kanji": [
+    "劣"
    ]
   },
   {
@@ -12039,6 +14585,20 @@
    ]
   },
   {
+   "id": "及ぼす|およぼす",
+   "written": "及ぼす",
+   "kana": "およぼす",
+   "level": 3,
+   "fr": [
+    "exercer",
+    "causer",
+    "avoir (un effet)"
+   ],
+   "kanji": [
+    "及"
+   ]
+  },
+  {
    "id": "下す|おろす",
    "written": "下す",
    "kana": "おろす",
@@ -12064,6 +14624,46 @@
    ],
    "kanji": [
     "降"
+   ]
+  },
+  {
+   "id": "卸す|おろす",
+   "written": "卸す",
+   "kana": "おろす",
+   "level": 3,
+   "fr": [
+    "vendre en gros",
+    "râper"
+   ],
+   "kanji": [
+    "卸"
+   ]
+  },
+  {
+   "id": "温暖|おんだん",
+   "written": "温暖",
+   "kana": "おんだん",
+   "level": 3,
+   "fr": [
+    "climat doux",
+    "douceur"
+   ],
+   "kanji": [
+    "温",
+    "暖"
+   ]
+  },
+  {
+   "id": "温度|おんど",
+   "written": "温度",
+   "kana": "おんど",
+   "level": 3,
+   "fr": [
+    "température"
+   ],
+   "kanji": [
+    "温",
+    "度"
    ]
   },
   {
@@ -12181,6 +14781,20 @@
    ]
   },
   {
+   "id": "解釈|かいしゃく",
+   "written": "解釈",
+   "kana": "かいしゃく",
+   "level": 3,
+   "fr": [
+    "interprétation",
+    "explication"
+   ],
+   "kanji": [
+    "解",
+    "釈"
+   ]
+  },
+  {
    "id": "外出|がいしゅつ",
    "written": "外出",
    "kana": "がいしゅつ",
@@ -12192,6 +14806,61 @@
    "kanji": [
     "外",
     "出"
+   ]
+  },
+  {
+   "id": "改善|かいぜん",
+   "written": "改善",
+   "kana": "かいぜん",
+   "level": 3,
+   "fr": [
+    "amélioration"
+   ],
+   "kanji": [
+    "改",
+    "善"
+   ]
+  },
+  {
+   "id": "快適|かいてき",
+   "written": "快適",
+   "kana": "かいてき",
+   "level": 3,
+   "fr": [
+    "agréable",
+    "confortable"
+   ],
+   "kanji": [
+    "快",
+    "適"
+   ]
+  },
+  {
+   "id": "回復|かいふく",
+   "written": "回復",
+   "kana": "かいふく",
+   "level": 3,
+   "fr": [
+    "rétablissement",
+    "guérison",
+    "restauration"
+   ],
+   "kanji": [
+    "回",
+    "復"
+   ]
+  },
+  {
+   "id": "飼う|かう",
+   "written": "飼う",
+   "kana": "かう",
+   "level": 3,
+   "fr": [
+    "élever (un animal)",
+    "avoir un animal"
+   ],
+   "kanji": [
+    "飼"
    ]
   },
   {
@@ -12222,6 +14891,34 @@
    ]
   },
   {
+   "id": "替える|かえる",
+   "written": "替える",
+   "kana": "かえる",
+   "level": 3,
+   "fr": [
+    "changer",
+    "remplacer",
+    "échanger"
+   ],
+   "kanji": [
+    "替"
+   ]
+  },
+  {
+   "id": "換える|かえる",
+   "written": "換える",
+   "kana": "かえる",
+   "level": 3,
+   "fr": [
+    "échanger",
+    "changer",
+    "convertir"
+   ],
+   "kanji": [
+    "換"
+   ]
+  },
+  {
    "id": "反る|かえる",
    "written": "反る",
    "kana": "かえる",
@@ -12233,6 +14930,19 @@
    ],
    "kanji": [
     "反"
+   ]
+  },
+  {
+   "id": "香り|かおり",
+   "written": "香り",
+   "kana": "かおり",
+   "level": 3,
+   "fr": [
+    "parfum",
+    "odeur agréable"
+   ],
+   "kanji": [
+    "香"
    ]
   },
   {
@@ -12263,6 +14973,20 @@
    ]
   },
   {
+   "id": "価格|かかく",
+   "written": "価格",
+   "kana": "かかく",
+   "level": 3,
+   "fr": [
+    "prix",
+    "valeur"
+   ],
+   "kanji": [
+    "価",
+    "格"
+   ]
+  },
+  {
    "id": "化学|かがく",
    "written": "化学",
    "kana": "かがく",
@@ -12273,6 +14997,20 @@
    "kanji": [
     "化",
     "学"
+   ]
+  },
+  {
+   "id": "輝く|かがやく",
+   "written": "輝く",
+   "kana": "かがやく",
+   "level": 3,
+   "fr": [
+    "briller",
+    "étinceler",
+    "scintiller"
+   ],
+   "kanji": [
+    "輝"
    ]
   },
   {
@@ -12287,6 +15025,20 @@
    ],
    "kanji": [
     "限"
+   ]
+  },
+  {
+   "id": "描く|かく",
+   "written": "描く",
+   "kana": "かく",
+   "level": 3,
+   "fr": [
+    "dessiner",
+    "peindre",
+    "décrire"
+   ],
+   "kanji": [
+    "描"
    ]
   },
   {
@@ -12314,6 +15066,21 @@
    "kanji": [
     "家",
     "具"
+   ]
+  },
+  {
+   "id": "覚悟|かくご",
+   "written": "覚悟",
+   "kana": "かくご",
+   "level": 3,
+   "fr": [
+    "résolution",
+    "préparation mentale",
+    "résignation"
+   ],
+   "kanji": [
+    "覚",
+    "悟"
    ]
   },
   {
@@ -12361,6 +15128,33 @@
    ]
   },
   {
+   "id": "隠す|かくす",
+   "written": "隠す",
+   "kana": "かくす",
+   "level": 3,
+   "fr": [
+    "cacher",
+    "dissimuler"
+   ],
+   "kanji": [
+    "隠"
+   ]
+  },
+  {
+   "id": "拡大|かくだい",
+   "written": "拡大",
+   "kana": "かくだい",
+   "level": 3,
+   "fr": [
+    "agrandissement",
+    "élargissement"
+   ],
+   "kanji": [
+    "拡",
+    "大"
+   ]
+  },
+  {
    "id": "確認|かくにん",
    "written": "確認",
    "kana": "かくにん",
@@ -12391,6 +15185,19 @@
    ]
   },
   {
+   "id": "隠れる|かくれる",
+   "written": "隠れる",
+   "kana": "かくれる",
+   "level": 3,
+   "fr": [
+    "se cacher",
+    "être caché"
+   ],
+   "kanji": [
+    "隠"
+   ]
+  },
+  {
    "id": "欠ける|かける",
    "written": "欠ける",
    "kana": "かける",
@@ -12405,6 +15212,21 @@
    ]
   },
   {
+   "id": "加減|かげん",
+   "written": "加減",
+   "kana": "かげん",
+   "level": 3,
+   "fr": [
+    "dosage",
+    "réglage",
+    "degré"
+   ],
+   "kanji": [
+    "加",
+    "減"
+   ]
+  },
+  {
    "id": "過去|かこ",
    "written": "過去",
    "kana": "かこ",
@@ -12415,6 +15237,32 @@
    "kanji": [
     "過",
     "去"
+   ]
+  },
+  {
+   "id": "囲む|かこむ",
+   "written": "囲む",
+   "kana": "かこむ",
+   "level": 3,
+   "fr": [
+    "entourer",
+    "encercler"
+   ],
+   "kanji": [
+    "囲"
+   ]
+  },
+  {
+   "id": "火災|かさい",
+   "written": "火災",
+   "kana": "かさい",
+   "level": 3,
+   "fr": [
+    "incendie"
+   ],
+   "kanji": [
+    "火",
+    "災"
    ]
   },
   {
@@ -12446,6 +15294,19 @@
    ]
   },
   {
+   "id": "飾り|かざり",
+   "written": "飾り",
+   "kana": "かざり",
+   "level": 3,
+   "fr": [
+    "décoration",
+    "ornement"
+   ],
+   "kanji": [
+    "飾"
+   ]
+  },
+  {
    "id": "貸し|かし",
    "written": "貸し",
    "kana": "かし",
@@ -12457,6 +15318,21 @@
    ],
    "kanji": [
     "貸"
+   ]
+  },
+  {
+   "id": "菓子|かし",
+   "written": "菓子",
+   "kana": "かし",
+   "level": 3,
+   "fr": [
+    "pâtisserie",
+    "friandise",
+    "sucrerie"
+   ],
+   "kanji": [
+    "菓",
+    "子"
    ]
   },
   {
@@ -12474,6 +15350,20 @@
    ]
   },
   {
+   "id": "賢い|かしこい",
+   "written": "賢い",
+   "kana": "かしこい",
+   "level": 3,
+   "fr": [
+    "intelligent",
+    "sage",
+    "astucieux"
+   ],
+   "kanji": [
+    "賢"
+   ]
+  },
+  {
    "id": "歌手|かしゅ",
    "written": "歌手",
    "kana": "かしゅ",
@@ -12485,6 +15375,19 @@
    "kanji": [
     "歌",
     "手"
+   ]
+  },
+  {
+   "id": "稼ぐ|かせぐ",
+   "written": "稼ぐ",
+   "kana": "かせぐ",
+   "level": 3,
+   "fr": [
+    "gagner sa vie",
+    "travailler dur"
+   ],
+   "kanji": [
+    "稼"
    ]
   },
   {
@@ -12501,6 +15404,34 @@
    ]
   },
   {
+   "id": "堅い|かたい",
+   "written": "堅い",
+   "kana": "かたい",
+   "level": 3,
+   "fr": [
+    "solide",
+    "ferme",
+    "sérieux (fiable)"
+   ],
+   "kanji": [
+    "堅"
+   ]
+  },
+  {
+   "id": "硬い|かたい",
+   "written": "硬い",
+   "kana": "かたい",
+   "level": 3,
+   "fr": [
+    "dur (matière)",
+    "rigide",
+    "raide (style, attitude)"
+   ],
+   "kanji": [
+    "硬"
+   ]
+  },
+  {
    "id": "方々|かたがた",
    "written": "方々",
    "kana": "かたがた",
@@ -12511,6 +15442,20 @@
    ],
    "kanji": [
     "方"
+   ]
+  },
+  {
+   "id": "片付く|かたづく",
+   "written": "片付く",
+   "kana": "かたづく",
+   "level": 3,
+   "fr": [
+    "être rangé",
+    "être réglé"
+   ],
+   "kanji": [
+    "片",
+    "付"
    ]
   },
   {
@@ -12541,6 +15486,20 @@
    ]
   },
   {
+   "id": "価値|かち",
+   "written": "価値",
+   "kana": "かち",
+   "level": 3,
+   "fr": [
+    "valeur",
+    "mérite"
+   ],
+   "kanji": [
+    "価",
+    "値"
+   ]
+  },
+  {
    "id": "活気|かっき",
    "written": "活気",
    "kana": "かっき",
@@ -12553,6 +15512,19 @@
    "kanji": [
     "活",
     "気"
+   ]
+  },
+  {
+   "id": "楽器|がっき",
+   "written": "楽器",
+   "kana": "がっき",
+   "level": 3,
+   "fr": [
+    "instrument de musique"
+   ],
+   "kanji": [
+    "楽",
+    "器"
    ]
   },
   {
@@ -12584,6 +15556,21 @@
    ]
   },
   {
+   "id": "活躍|かつやく",
+   "written": "活躍",
+   "kana": "かつやく",
+   "level": 3,
+   "fr": [
+    "rôle actif",
+    "se distinguer",
+    "brillante prestation"
+   ],
+   "kanji": [
+    "活",
+    "躍"
+   ]
+  },
+  {
    "id": "活用|かつよう",
    "written": "活用",
    "kana": "かつよう",
@@ -12599,6 +15586,20 @@
    ]
   },
   {
+   "id": "仮定|かてい",
+   "written": "仮定",
+   "kana": "かてい",
+   "level": 3,
+   "fr": [
+    "hypothèse",
+    "supposition"
+   ],
+   "kanji": [
+    "仮",
+    "定"
+   ]
+  },
+  {
    "id": "過程|かてい",
    "written": "過程",
    "kana": "かてい",
@@ -12609,6 +15610,21 @@
    ],
    "kanji": [
     "過",
+    "程"
+   ]
+  },
+  {
+   "id": "課程|かてい",
+   "written": "課程",
+   "kana": "かてい",
+   "level": 3,
+   "fr": [
+    "cursus",
+    "programme",
+    "cycle d'études"
+   ],
+   "kanji": [
+    "課",
     "程"
    ]
   },
@@ -12654,6 +15670,46 @@
    ]
   },
   {
+   "id": "被る|かぶる",
+   "written": "被る",
+   "kana": "かぶる",
+   "level": 3,
+   "fr": [
+    "porter (sur la tête)",
+    "être couvert de"
+   ],
+   "kanji": [
+    "被"
+   ]
+  },
+  {
+   "id": "我慢|がまん",
+   "written": "我慢",
+   "kana": "がまん",
+   "level": 3,
+   "fr": [
+    "patience",
+    "endurance"
+   ],
+   "kanji": [
+    "我",
+    "慢"
+   ]
+  },
+  {
+   "id": "髪の毛|かみのけ",
+   "written": "髪の毛",
+   "kana": "かみのけ",
+   "level": 3,
+   "fr": [
+    "cheveux"
+   ],
+   "kanji": [
+    "髪",
+    "毛"
+   ]
+  },
+  {
    "id": "科目|かもく",
    "written": "科目",
    "kana": "かもく",
@@ -12665,6 +15721,34 @@
    "kanji": [
     "科",
     "目"
+   ]
+  },
+  {
+   "id": "歌謡|かよう",
+   "written": "歌謡",
+   "kana": "かよう",
+   "level": 3,
+   "fr": [
+    "chanson",
+    "ballade"
+   ],
+   "kanji": [
+    "歌",
+    "謡"
+   ]
+  },
+  {
+   "id": "刈る|かる",
+   "written": "刈る",
+   "kana": "かる",
+   "level": 3,
+   "fr": [
+    "couper",
+    "tondre",
+    "moissonner"
+   ],
+   "kanji": [
+    "刈"
    ]
   },
   {
@@ -12695,6 +15779,30 @@
    "kanji": [
     "可",
     "愛"
+   ]
+  },
+  {
+   "id": "乾かす|かわかす",
+   "written": "乾かす",
+   "kana": "かわかす",
+   "level": 3,
+   "fr": [
+    "sécher"
+   ],
+   "kanji": [
+    "乾"
+   ]
+  },
+  {
+   "id": "渇く|かわく",
+   "written": "渇く",
+   "kana": "かわく",
+   "level": 3,
+   "fr": [
+    "avoir soif"
+   ],
+   "kanji": [
+    "渇"
    ]
   },
   {
@@ -12741,6 +15849,20 @@
    ]
   },
   {
+   "id": "間隔|かんかく",
+   "written": "間隔",
+   "kana": "かんかく",
+   "level": 3,
+   "fr": [
+    "intervalle",
+    "espacement"
+   ],
+   "kanji": [
+    "間",
+    "隔"
+   ]
+  },
+  {
    "id": "観客|かんきゃく",
    "written": "観客",
    "kana": "かんきゃく",
@@ -12752,6 +15874,34 @@
    "kanji": [
     "観",
     "客"
+   ]
+  },
+  {
+   "id": "環境|かんきょう",
+   "written": "環境",
+   "kana": "かんきょう",
+   "level": 3,
+   "fr": [
+    "environnement",
+    "milieu"
+   ],
+   "kanji": [
+    "環",
+    "境"
+   ]
+  },
+  {
+   "id": "歓迎|かんげい",
+   "written": "歓迎",
+   "kana": "かんげい",
+   "level": 3,
+   "fr": [
+    "accueil",
+    "bienvenue"
+   ],
+   "kanji": [
+    "歓",
+    "迎"
    ]
   },
   {
@@ -12794,6 +15944,49 @@
    ],
    "kanji": [
     "感"
+   ]
+  },
+  {
+   "id": "感謝|かんしゃ",
+   "written": "感謝",
+   "kana": "かんしゃ",
+   "level": 3,
+   "fr": [
+    "remerciement",
+    "gratitude"
+   ],
+   "kanji": [
+    "感",
+    "謝"
+   ]
+  },
+  {
+   "id": "患者|かんじゃ",
+   "written": "患者",
+   "kana": "かんじゃ",
+   "level": 3,
+   "fr": [
+    "patient",
+    "malade"
+   ],
+   "kanji": [
+    "患",
+    "者"
+   ]
+  },
+  {
+   "id": "勘定|かんじょう",
+   "written": "勘定",
+   "kana": "かんじょう",
+   "level": 3,
+   "fr": [
+    "compte",
+    "calcul",
+    "addition"
+   ],
+   "kanji": [
+    "勘",
+    "定"
    ]
   },
   {
@@ -12896,6 +16089,21 @@
    ]
   },
   {
+   "id": "乾燥|かんそう",
+   "written": "乾燥",
+   "kana": "かんそう",
+   "level": 3,
+   "fr": [
+    "sec",
+    "aride",
+    "déshydraté"
+   ],
+   "kanji": [
+    "乾",
+    "燥"
+   ]
+  },
+  {
    "id": "感想|かんそう",
    "written": "感想",
    "kana": "かんそう",
@@ -12922,6 +16130,50 @@
    "kanji": [
     "感",
     "動"
+   ]
+  },
+  {
+   "id": "監督|かんとく",
+   "written": "監督",
+   "kana": "かんとく",
+   "level": 3,
+   "fr": [
+    "supervision",
+    "direction",
+    "réalisateur"
+   ],
+   "kanji": [
+    "監",
+    "督"
+   ]
+  },
+  {
+   "id": "管理|かんり",
+   "written": "管理",
+   "kana": "かんり",
+   "level": 3,
+   "fr": [
+    "gestion",
+    "administration",
+    "contrôle"
+   ],
+   "kanji": [
+    "管",
+    "理"
+   ]
+  },
+  {
+   "id": "完了|かんりょう",
+   "written": "完了",
+   "kana": "かんりょう",
+   "level": 3,
+   "fr": [
+    "achèvement",
+    "fin"
+   ],
+   "kanji": [
+    "完",
+    "了"
    ]
   },
   {
@@ -12952,6 +16204,61 @@
    "kanji": [
     "議",
     "員"
+   ]
+  },
+  {
+   "id": "記憶|きおく",
+   "written": "記憶",
+   "kana": "きおく",
+   "level": 3,
+   "fr": [
+    "mémoire",
+    "souvenir"
+   ],
+   "kanji": [
+    "記",
+    "憶"
+   ]
+  },
+  {
+   "id": "気温|きおん",
+   "written": "気温",
+   "kana": "きおん",
+   "level": 3,
+   "fr": [
+    "température (de l'air)"
+   ],
+   "kanji": [
+    "気",
+    "温"
+   ]
+  },
+  {
+   "id": "機械|きかい",
+   "written": "機械",
+   "kana": "きかい",
+   "level": 3,
+   "fr": [
+    "machine",
+    "mécanisme"
+   ],
+   "kanji": [
+    "機",
+    "械"
+   ]
+  },
+  {
+   "id": "器械|きかい",
+   "written": "器械",
+   "kana": "きかい",
+   "level": 3,
+   "fr": [
+    "appareil",
+    "instrument"
+   ],
+   "kanji": [
+    "器",
+    "械"
    ]
   },
   {
@@ -12999,6 +16306,33 @@
    ]
   },
   {
+   "id": "企業|きぎょう",
+   "written": "企業",
+   "kana": "きぎょう",
+   "level": 3,
+   "fr": [
+    "entreprise",
+    "industrie"
+   ],
+   "kanji": [
+    "企",
+    "業"
+   ]
+  },
+  {
+   "id": "効く|きく",
+   "written": "効く",
+   "kana": "きく",
+   "level": 3,
+   "fr": [
+    "être efficace",
+    "faire effet"
+   ],
+   "kanji": [
+    "効"
+   ]
+  },
+  {
    "id": "期限|きげん",
    "written": "期限",
    "kana": "きげん",
@@ -13011,6 +16345,20 @@
    "kanji": [
     "期",
     "限"
+   ]
+  },
+  {
+   "id": "機嫌|きげん",
+   "written": "機嫌",
+   "kana": "きげん",
+   "level": 3,
+   "fr": [
+    "humeur",
+    "disposition d'esprit"
+   ],
+   "kanji": [
+    "機",
+    "嫌"
    ]
   },
   {
@@ -13052,6 +16400,20 @@
    "kanji": [
     "記",
     "事"
+   ]
+  },
+  {
+   "id": "技師|ぎし",
+   "written": "技師",
+   "kana": "ぎし",
+   "level": 3,
+   "fr": [
+    "ingénieur",
+    "technicien"
+   ],
+   "kanji": [
+    "技",
+    "師"
    ]
   },
   {
@@ -13109,6 +16471,20 @@
    "kanji": [
     "帰",
     "宅"
+   ]
+  },
+  {
+   "id": "貴重|きちょう",
+   "written": "貴重",
+   "kana": "きちょう",
+   "level": 3,
+   "fr": [
+    "précieux",
+    "de valeur"
+   ],
+   "kanji": [
+    "貴",
+    "重"
    ]
   },
   {
@@ -13199,6 +16575,20 @@
    ]
   },
   {
+   "id": "気の毒|きのどく",
+   "written": "気の毒",
+   "kana": "きのどく",
+   "level": 3,
+   "fr": [
+    "pitoyable",
+    "dommage"
+   ],
+   "kanji": [
+    "気",
+    "毒"
+   ]
+  },
+  {
    "id": "寄付|きふ",
    "written": "寄付",
    "kana": "きふ",
@@ -13211,6 +16601,36 @@
    "kanji": [
     "寄",
     "付"
+   ]
+  },
+  {
+   "id": "希望|きぼう",
+   "written": "希望",
+   "kana": "きぼう",
+   "level": 3,
+   "fr": [
+    "espoir",
+    "souhait",
+    "aspiration"
+   ],
+   "kanji": [
+    "希",
+    "望"
+   ]
+  },
+  {
+   "id": "基本|きほん",
+   "written": "基本",
+   "kana": "きほん",
+   "level": 3,
+   "fr": [
+    "base",
+    "fondement",
+    "fondamental"
+   ],
+   "kanji": [
+    "基",
+    "本"
    ]
   },
   {
@@ -13243,6 +16663,35 @@
    ]
   },
   {
+   "id": "奇妙|きみょう",
+   "written": "奇妙",
+   "kana": "きみょう",
+   "level": 3,
+   "fr": [
+    "étrange",
+    "bizarre",
+    "curieux"
+   ],
+   "kanji": [
+    "奇",
+    "妙"
+   ]
+  },
+  {
+   "id": "義務|ぎむ",
+   "written": "義務",
+   "kana": "ぎむ",
+   "level": 3,
+   "fr": [
+    "devoir",
+    "obligation"
+   ],
+   "kanji": [
+    "義",
+    "務"
+   ]
+  },
+  {
    "id": "疑問|ぎもん",
    "written": "疑問",
    "kana": "ぎもん",
@@ -13257,6 +16706,50 @@
    ]
   },
   {
+   "id": "休暇|きゅうか",
+   "written": "休暇",
+   "kana": "きゅうか",
+   "level": 3,
+   "fr": [
+    "congé",
+    "vacances"
+   ],
+   "kanji": [
+    "休",
+    "暇"
+   ]
+  },
+  {
+   "id": "休憩|きゅうけい",
+   "written": "休憩",
+   "kana": "きゅうけい",
+   "level": 3,
+   "fr": [
+    "pause",
+    "repos",
+    "entracte"
+   ],
+   "kanji": [
+    "休",
+    "憩"
+   ]
+  },
+  {
+   "id": "急激|きゅうげき",
+   "written": "急激",
+   "kana": "きゅうげき",
+   "level": 3,
+   "fr": [
+    "brusque",
+    "soudain",
+    "radical"
+   ],
+   "kanji": [
+    "急",
+    "激"
+   ]
+  },
+  {
    "id": "吸収|きゅうしゅう",
    "written": "吸収",
    "kana": "きゅうしゅう",
@@ -13268,6 +16761,20 @@
    "kanji": [
     "吸",
     "収"
+   ]
+  },
+  {
+   "id": "救助|きゅうじょ",
+   "written": "救助",
+   "kana": "きゅうじょ",
+   "level": 3,
+   "fr": [
+    "sauvetage",
+    "secours"
+   ],
+   "kanji": [
+    "救",
+    "助"
    ]
   },
   {
@@ -13326,6 +16833,20 @@
    ]
   },
   {
+   "id": "器用|きよう",
+   "written": "器用",
+   "kana": "きよう",
+   "level": 3,
+   "fr": [
+    "habile",
+    "adroit"
+   ],
+   "kanji": [
+    "器",
+    "用"
+   ]
+  },
+  {
    "id": "教科書|きょうかしょ",
    "written": "教科書",
    "kana": "きょうかしょ",
@@ -13337,6 +16858,36 @@
     "教",
     "科",
     "書"
+   ]
+  },
+  {
+   "id": "競技|きょうぎ",
+   "written": "競技",
+   "kana": "きょうぎ",
+   "level": 3,
+   "fr": [
+    "compétition sportive",
+    "épreuve",
+    "match"
+   ],
+   "kanji": [
+    "競",
+    "技"
+   ]
+  },
+  {
+   "id": "行儀|ぎょうぎ",
+   "written": "行儀",
+   "kana": "ぎょうぎ",
+   "level": 3,
+   "fr": [
+    "manières",
+    "savoir-vivre",
+    "bonne tenue"
+   ],
+   "kanji": [
+    "行",
+    "儀"
    ]
   },
   {
@@ -13352,6 +16903,20 @@
    "kanji": [
     "供",
     "給"
+   ]
+  },
+  {
+   "id": "教授|きょうじゅ",
+   "written": "教授",
+   "kana": "きょうじゅ",
+   "level": 3,
+   "fr": [
+    "enseignement",
+    "professeur d'université"
+   ],
+   "kanji": [
+    "教",
+    "授"
    ]
   },
   {
@@ -13413,6 +16978,20 @@
    ]
   },
   {
+   "id": "協力|きょうりょく",
+   "written": "協力",
+   "kana": "きょうりょく",
+   "level": 3,
+   "fr": [
+    "coopération",
+    "collaboration"
+   ],
+   "kanji": [
+    "協",
+    "力"
+   ]
+  },
+  {
    "id": "強力|きょうりょく",
    "written": "強力",
    "kana": "きょうりょく",
@@ -13438,6 +17017,35 @@
    "kanji": [
     "許",
     "可"
+   ]
+  },
+  {
+   "id": "巨大|きょだい",
+   "written": "巨大",
+   "kana": "きょだい",
+   "level": 3,
+   "fr": [
+    "immense",
+    "gigantesque",
+    "énorme"
+   ],
+   "kanji": [
+    "巨",
+    "大"
+   ]
+  },
+  {
+   "id": "嫌う|きらう",
+   "written": "嫌う",
+   "kana": "きらう",
+   "level": 3,
+   "fr": [
+    "détester",
+    "ne pas aimer",
+    "éviter"
+   ],
+   "kanji": [
+    "嫌"
    ]
   },
   {
@@ -13469,6 +17077,21 @@
    ]
   },
   {
+   "id": "記録|きろく",
+   "written": "記録",
+   "kana": "きろく",
+   "level": 3,
+   "fr": [
+    "enregistrement",
+    "archives",
+    "record"
+   ],
+   "kanji": [
+    "記",
+    "録"
+   ]
+  },
+  {
    "id": "議論|ぎろん",
    "written": "議論",
    "kana": "ぎろん",
@@ -13484,6 +17107,87 @@
    ]
   },
   {
+   "id": "禁煙|きんえん",
+   "written": "禁煙",
+   "kana": "きんえん",
+   "level": 3,
+   "fr": [
+    "interdiction de fumer"
+   ],
+   "kanji": [
+    "禁",
+    "煙"
+   ]
+  },
+  {
+   "id": "金額|きんがく",
+   "written": "金額",
+   "kana": "きんがく",
+   "level": 3,
+   "fr": [
+    "somme d'argent",
+    "montant"
+   ],
+   "kanji": [
+    "金",
+    "額"
+   ]
+  },
+  {
+   "id": "金庫|きんこ",
+   "written": "金庫",
+   "kana": "きんこ",
+   "level": 3,
+   "fr": [
+    "coffre-fort"
+   ],
+   "kanji": [
+    "金",
+    "庫"
+   ]
+  },
+  {
+   "id": "禁止|きんし",
+   "written": "禁止",
+   "kana": "きんし",
+   "level": 3,
+   "fr": [
+    "interdiction"
+   ],
+   "kanji": [
+    "禁",
+    "止"
+   ]
+  },
+  {
+   "id": "金銭|きんせん",
+   "written": "金銭",
+   "kana": "きんせん",
+   "level": 3,
+   "fr": [
+    "argent",
+    "monnaie",
+    "espèces"
+   ],
+   "kanji": [
+    "金",
+    "銭"
+   ]
+  },
+  {
+   "id": "金属|きんぞく",
+   "written": "金属",
+   "kana": "きんぞく",
+   "level": 3,
+   "fr": [
+    "métal"
+   ],
+   "kanji": [
+    "金",
+    "属"
+   ]
+  },
+  {
    "id": "近代|きんだい",
    "written": "近代",
    "kana": "きんだい",
@@ -13495,6 +17199,49 @@
    "kanji": [
     "近",
     "代"
+   ]
+  },
+  {
+   "id": "緊張|きんちょう",
+   "written": "緊張",
+   "kana": "きんちょう",
+   "level": 3,
+   "fr": [
+    "tension",
+    "nervosité",
+    "stress"
+   ],
+   "kanji": [
+    "緊",
+    "張"
+   ]
+  },
+  {
+   "id": "筋肉|きんにく",
+   "written": "筋肉",
+   "kana": "きんにく",
+   "level": 3,
+   "fr": [
+    "muscle",
+    "chair"
+   ],
+   "kanji": [
+    "筋",
+    "肉"
+   ]
+  },
+  {
+   "id": "金融|きんゆう",
+   "written": "金融",
+   "kana": "きんゆう",
+   "level": 3,
+   "fr": [
+    "finance",
+    "crédit"
+   ],
+   "kanji": [
+    "金",
+    "融"
    ]
   },
   {
@@ -13523,6 +17270,34 @@
    "kanji": [
     "偶",
     "然"
+   ]
+  },
+  {
+   "id": "臭い|くさい",
+   "written": "臭い",
+   "kana": "くさい",
+   "level": 3,
+   "fr": [
+    "qui sent mauvais",
+    "puant",
+    "louche"
+   ],
+   "kanji": [
+    "臭"
+   ]
+  },
+  {
+   "id": "腐る|くさる",
+   "written": "腐る",
+   "kana": "くさる",
+   "level": 3,
+   "fr": [
+    "pourrir",
+    "se gâter",
+    "s'avarier"
+   ],
+   "kanji": [
+    "腐"
    ]
   },
   {
@@ -13635,6 +17410,33 @@
    ]
   },
   {
+   "id": "酌む|くむ",
+   "written": "酌む",
+   "kana": "くむ",
+   "level": 3,
+   "fr": [
+    "servir à boire",
+    "puiser"
+   ],
+   "kanji": [
+    "酌"
+   ]
+  },
+  {
+   "id": "悔しい|くやしい",
+   "written": "悔しい",
+   "kana": "くやしい",
+   "level": 3,
+   "fr": [
+    "frustrant",
+    "rageant",
+    "humiliant"
+   ],
+   "kanji": [
+    "悔"
+   ]
+  },
+  {
    "id": "暮らし|くらし",
    "written": "暮らし",
    "kana": "くらし",
@@ -13660,6 +17462,34 @@
    ],
    "kanji": [
     "暮"
+   ]
+  },
+  {
+   "id": "繰り返す|くりかえす",
+   "written": "繰り返す",
+   "kana": "くりかえす",
+   "level": 3,
+   "fr": [
+    "répéter",
+    "recommencer"
+   ],
+   "kanji": [
+    "繰",
+    "返"
+   ]
+  },
+  {
+   "id": "狂う|くるう",
+   "written": "狂う",
+   "kana": "くるう",
+   "level": 3,
+   "fr": [
+    "devenir fou",
+    "se dérégler",
+    "se détraquer"
+   ],
+   "kanji": [
+    "狂"
    ]
   },
   {
@@ -13732,6 +17562,20 @@
    ]
   },
   {
+   "id": "詳しい|くわしい",
+   "written": "詳しい",
+   "kana": "くわしい",
+   "level": 3,
+   "fr": [
+    "détaillé",
+    "précis",
+    "bien informé"
+   ],
+   "kanji": [
+    "詳"
+   ]
+  },
+  {
    "id": "加わる|くわわる",
    "written": "加わる",
    "kana": "くわわる",
@@ -13743,6 +17587,65 @@
    ],
    "kanji": [
     "加"
+   ]
+  },
+  {
+   "id": "軍隊|ぐんたい",
+   "written": "軍隊",
+   "kana": "ぐんたい",
+   "level": 3,
+   "fr": [
+    "armée",
+    "troupes"
+   ],
+   "kanji": [
+    "軍",
+    "隊"
+   ]
+  },
+  {
+   "id": "訓練|くんれん",
+   "written": "訓練",
+   "kana": "くんれん",
+   "level": 3,
+   "fr": [
+    "entraînement",
+    "exercice",
+    "formation"
+   ],
+   "kanji": [
+    "訓",
+    "練"
+   ]
+  },
+  {
+   "id": "敬意|けいい",
+   "written": "敬意",
+   "kana": "けいい",
+   "level": 3,
+   "fr": [
+    "respect",
+    "déférence",
+    "hommage"
+   ],
+   "kanji": [
+    "敬",
+    "意"
+   ]
+  },
+  {
+   "id": "経営|けいえい",
+   "written": "経営",
+   "kana": "けいえい",
+   "level": 3,
+   "fr": [
+    "gestion",
+    "exploitation",
+    "direction"
+   ],
+   "kanji": [
+    "経",
+    "営"
    ]
   },
   {
@@ -13761,6 +17664,20 @@
    ]
   },
   {
+   "id": "傾向|けいこう",
+   "written": "傾向",
+   "kana": "けいこう",
+   "level": 3,
+   "fr": [
+    "tendance",
+    "inclination"
+   ],
+   "kanji": [
+    "傾",
+    "向"
+   ]
+  },
+  {
    "id": "警告|けいこく",
    "written": "警告",
    "kana": "けいこく",
@@ -13772,6 +17689,78 @@
    "kanji": [
     "警",
     "告"
+   ]
+  },
+  {
+   "id": "計算|けいさん",
+   "written": "計算",
+   "kana": "けいさん",
+   "level": 3,
+   "fr": [
+    "calcul",
+    "compte",
+    "estimation"
+   ],
+   "kanji": [
+    "計",
+    "算"
+   ]
+  },
+  {
+   "id": "掲示|けいじ",
+   "written": "掲示",
+   "kana": "けいじ",
+   "level": 3,
+   "fr": [
+    "avis",
+    "affichage",
+    "annonce"
+   ],
+   "kanji": [
+    "掲",
+    "示"
+   ]
+  },
+  {
+   "id": "刑事|けいじ",
+   "written": "刑事",
+   "kana": "けいじ",
+   "level": 3,
+   "fr": [
+    "affaire pénale",
+    "inspecteur de police"
+   ],
+   "kanji": [
+    "刑",
+    "事"
+   ]
+  },
+  {
+   "id": "芸術|げいじゅつ",
+   "written": "芸術",
+   "kana": "げいじゅつ",
+   "level": 3,
+   "fr": [
+    "art",
+    "beaux-arts"
+   ],
+   "kanji": [
+    "芸",
+    "術"
+   ]
+  },
+  {
+   "id": "契約|けいやく",
+   "written": "契約",
+   "kana": "けいやく",
+   "level": 3,
+   "fr": [
+    "contrat",
+    "engagement"
+   ],
+   "kanji": [
+    "契",
+    "約"
    ]
   },
   {
@@ -13789,6 +17778,20 @@
    ]
   },
   {
+   "id": "劇場|げきじょう",
+   "written": "劇場",
+   "kana": "げきじょう",
+   "level": 3,
+   "fr": [
+    "théâtre",
+    "salle de spectacle"
+   ],
+   "kanji": [
+    "劇",
+    "場"
+   ]
+  },
+  {
    "id": "化粧|けしょう",
    "written": "化粧",
    "kana": "けしょう",
@@ -13800,6 +17803,62 @@
    "kanji": [
     "化",
     "粧"
+   ]
+  },
+  {
+   "id": "血液|けつえき",
+   "written": "血液",
+   "kana": "けつえき",
+   "level": 3,
+   "fr": [
+    "sang"
+   ],
+   "kanji": [
+    "血",
+    "液"
+   ]
+  },
+  {
+   "id": "結果|けっか",
+   "written": "結果",
+   "kana": "けっか",
+   "level": 3,
+   "fr": [
+    "résultat",
+    "conséquence"
+   ],
+   "kanji": [
+    "結",
+    "果"
+   ]
+  },
+  {
+   "id": "欠陥|けっかん",
+   "written": "欠陥",
+   "kana": "けっかん",
+   "level": 3,
+   "fr": [
+    "défaut",
+    "vice",
+    "lacune"
+   ],
+   "kanji": [
+    "欠",
+    "陥"
+   ]
+  },
+  {
+   "id": "結局|けっきょく",
+   "written": "結局",
+   "kana": "けっきょく",
+   "level": 3,
+   "fr": [
+    "finalement",
+    "en fin de compte"
+   ],
+   "kanji": [
+    "結",
+    "局"
    ]
   },
   {
@@ -13857,6 +17916,19 @@
    "kanji": [
     "欠",
     "点"
+   ]
+  },
+  {
+   "id": "結論|けつろん",
+   "written": "結論",
+   "kana": "けつろん",
+   "level": 3,
+   "fr": [
+    "conclusion"
+   ],
+   "kanji": [
+    "結",
+    "論"
    ]
   },
   {
@@ -13931,6 +18003,35 @@
    ]
   },
   {
+   "id": "健康|けんこう",
+   "written": "健康",
+   "kana": "けんこう",
+   "level": 3,
+   "fr": [
+    "santé",
+    "en bonne santé"
+   ],
+   "kanji": [
+    "健",
+    "康"
+   ]
+  },
+  {
+   "id": "検査|けんさ",
+   "written": "検査",
+   "kana": "けんさ",
+   "level": 3,
+   "fr": [
+    "contrôle",
+    "inspection",
+    "examen"
+   ],
+   "kanji": [
+    "検",
+    "査"
+   ]
+  },
+  {
    "id": "現在|げんざい",
    "written": "現在",
    "kana": "げんざい",
@@ -13959,6 +18060,19 @@
    ]
   },
   {
+   "id": "現象|げんしょう",
+   "written": "現象",
+   "kana": "げんしょう",
+   "level": 3,
+   "fr": [
+    "phénomène"
+   ],
+   "kanji": [
+    "現",
+    "象"
+   ]
+  },
+  {
    "id": "現状|げんじょう",
    "written": "現状",
    "kana": "げんじょう",
@@ -13970,6 +18084,21 @@
    "kanji": [
     "現",
     "状"
+   ]
+  },
+  {
+   "id": "建設|けんせつ",
+   "written": "建設",
+   "kana": "けんせつ",
+   "level": 3,
+   "fr": [
+    "construction",
+    "édification",
+    "fondation"
+   ],
+   "kanji": [
+    "建",
+    "設"
    ]
   },
   {
@@ -13987,6 +18116,21 @@
    ]
   },
   {
+   "id": "建築|けんちく",
+   "written": "建築",
+   "kana": "けんちく",
+   "level": 3,
+   "fr": [
+    "construction",
+    "architecture",
+    "bâtiment"
+   ],
+   "kanji": [
+    "建",
+    "築"
+   ]
+  },
+  {
    "id": "見当|けんとう",
    "written": "見当",
    "kana": "けんとう",
@@ -13998,6 +18142,21 @@
    "kanji": [
     "見",
     "当"
+   ]
+  },
+  {
+   "id": "検討|けんとう",
+   "written": "検討",
+   "kana": "けんとう",
+   "level": 3,
+   "fr": [
+    "examen",
+    "étude",
+    "délibération"
+   ],
+   "kanji": [
+    "検",
+    "討"
    ]
   },
   {
@@ -14016,6 +18175,19 @@
    ]
   },
   {
+   "id": "憲法|けんぽう",
+   "written": "憲法",
+   "kana": "けんぽう",
+   "level": 3,
+   "fr": [
+    "constitution"
+   ],
+   "kanji": [
+    "憲",
+    "法"
+   ]
+  },
+  {
    "id": "権利|けんり",
    "written": "権利",
    "kana": "けんり",
@@ -14026,6 +18198,35 @@
    "kanji": [
     "権",
     "利"
+   ]
+  },
+  {
+   "id": "濃い|こい",
+   "written": "濃い",
+   "kana": "こい",
+   "level": 3,
+   "fr": [
+    "foncé",
+    "épais",
+    "concentré"
+   ],
+   "kanji": [
+    "濃"
+   ]
+  },
+  {
+   "id": "恋人|こいびと",
+   "written": "恋人",
+   "kana": "こいびと",
+   "level": 3,
+   "fr": [
+    "amoureux",
+    "petit ami",
+    "petite amie"
+   ],
+   "kanji": [
+    "恋",
+    "人"
    ]
   },
   {
@@ -14043,6 +18244,77 @@
    ]
   },
   {
+   "id": "講演|こうえん",
+   "written": "講演",
+   "kana": "こうえん",
+   "level": 3,
+   "fr": [
+    "conférence",
+    "exposé"
+   ],
+   "kanji": [
+    "講",
+    "演"
+   ]
+  },
+  {
+   "id": "効果|こうか",
+   "written": "効果",
+   "kana": "こうか",
+   "level": 3,
+   "fr": [
+    "effet",
+    "efficacité",
+    "résultat"
+   ],
+   "kanji": [
+    "効",
+    "果"
+   ]
+  },
+  {
+   "id": "硬貨|こうか",
+   "written": "硬貨",
+   "kana": "こうか",
+   "level": 3,
+   "fr": [
+    "pièce de monnaie"
+   ],
+   "kanji": [
+    "硬",
+    "貨"
+   ]
+  },
+  {
+   "id": "高価|こうか",
+   "written": "高価",
+   "kana": "こうか",
+   "level": 3,
+   "fr": [
+    "prix élevé",
+    "cher"
+   ],
+   "kanji": [
+    "高",
+    "価"
+   ]
+  },
+  {
+   "id": "豪華|ごうか",
+   "written": "豪華",
+   "kana": "ごうか",
+   "level": 3,
+   "fr": [
+    "luxueux",
+    "somptueux",
+    "fastueux"
+   ],
+   "kanji": [
+    "豪",
+    "華"
+   ]
+  },
+  {
    "id": "合格|ごうかく",
    "written": "合格",
    "kana": "ごうかく",
@@ -14054,6 +18326,34 @@
    "kanji": [
     "合",
     "格"
+   ]
+  },
+  {
+   "id": "交換|こうかん",
+   "written": "交換",
+   "kana": "こうかん",
+   "level": 3,
+   "fr": [
+    "échange",
+    "troc"
+   ],
+   "kanji": [
+    "交",
+    "換"
+   ]
+  },
+  {
+   "id": "航空|こうくう",
+   "written": "航空",
+   "kana": "こうくう",
+   "level": 3,
+   "fr": [
+    "aviation",
+    "navigation aérienne"
+   ],
+   "kanji": [
+    "航",
+    "空"
    ]
   },
   {
@@ -14085,6 +18385,36 @@
    ]
   },
   {
+   "id": "攻撃|こうげき",
+   "written": "攻撃",
+   "kana": "こうげき",
+   "level": 3,
+   "fr": [
+    "attaque",
+    "offensive",
+    "critique"
+   ],
+   "kanji": [
+    "攻",
+    "撃"
+   ]
+  },
+  {
+   "id": "貢献|こうけん",
+   "written": "貢献",
+   "kana": "こうけん",
+   "level": 3,
+   "fr": [
+    "contribution",
+    "apport",
+    "service rendu"
+   ],
+   "kanji": [
+    "貢",
+    "献"
+   ]
+  },
+  {
    "id": "広告|こうこく",
    "written": "広告",
    "kana": "こうこく",
@@ -14110,6 +18440,20 @@
    "kanji": [
     "交",
     "際"
+   ]
+  },
+  {
+   "id": "校舎|こうしゃ",
+   "written": "校舎",
+   "kana": "こうしゃ",
+   "level": 3,
+   "fr": [
+    "bâtiment scolaire",
+    "école (locaux)"
+   ],
+   "kanji": [
+    "校",
+    "舎"
    ]
   },
   {
@@ -14211,6 +18555,20 @@
    ]
   },
   {
+   "id": "後輩|こうはい",
+   "written": "後輩",
+   "kana": "こうはい",
+   "level": 3,
+   "fr": [
+    "cadet",
+    "élève plus jeune"
+   ],
+   "kanji": [
+    "後",
+    "輩"
+   ]
+  },
+  {
    "id": "幸福|こうふく",
    "written": "幸福",
    "kana": "こうふく",
@@ -14238,6 +18596,35 @@
    ]
   },
   {
+   "id": "候補|こうほ",
+   "written": "候補",
+   "kana": "こうほ",
+   "level": 3,
+   "fr": [
+    "candidat",
+    "candidature"
+   ],
+   "kanji": [
+    "候",
+    "補"
+   ]
+  },
+  {
+   "id": "考慮|こうりょ",
+   "written": "考慮",
+   "kana": "こうりょ",
+   "level": 3,
+   "fr": [
+    "prise en compte",
+    "considération",
+    "réflexion"
+   ],
+   "kanji": [
+    "考",
+    "慮"
+   ]
+  },
+  {
    "id": "越える|こえる",
    "written": "越える",
    "kana": "こえる",
@@ -14248,6 +18635,34 @@
    ],
    "kanji": [
     "越"
+   ]
+  },
+  {
+   "id": "超える|こえる",
+   "written": "超える",
+   "kana": "こえる",
+   "level": 3,
+   "fr": [
+    "dépasser",
+    "franchir",
+    "traverser"
+   ],
+   "kanji": [
+    "超"
+   ]
+  },
+  {
+   "id": "凍る|こおる",
+   "written": "凍る",
+   "kana": "こおる",
+   "level": 3,
+   "fr": [
+    "geler",
+    "être gelé",
+    "se figer"
+   ],
+   "kanji": [
+    "凍"
    ]
   },
   {
@@ -14293,6 +18708,20 @@
    ]
   },
   {
+   "id": "故郷|こきょう",
+   "written": "故郷",
+   "kana": "こきょう",
+   "level": 3,
+   "fr": [
+    "pays natal",
+    "ville natale"
+   ],
+   "kanji": [
+    "故",
+    "郷"
+   ]
+  },
+  {
    "id": "国語|こくご",
    "written": "国語",
    "kana": "こくご",
@@ -14304,6 +18733,46 @@
    "kanji": [
     "国",
     "語"
+   ]
+  },
+  {
+   "id": "国籍|こくせき",
+   "written": "国籍",
+   "kana": "こくせき",
+   "level": 3,
+   "fr": [
+    "nationalité"
+   ],
+   "kanji": [
+    "国",
+    "籍"
+   ]
+  },
+  {
+   "id": "黒板|こくばん",
+   "written": "黒板",
+   "kana": "こくばん",
+   "level": 3,
+   "fr": [
+    "tableau noir"
+   ],
+   "kanji": [
+    "黒",
+    "板"
+   ]
+  },
+  {
+   "id": "克服|こくふく",
+   "written": "克服",
+   "kana": "こくふく",
+   "level": 3,
+   "fr": [
+    "fait de surmonter",
+    "surmonter (une difficulté)"
+   ],
+   "kanji": [
+    "克",
+    "服"
    ]
   },
   {
@@ -14321,6 +18790,35 @@
    ]
   },
   {
+   "id": "穀物|こくもつ",
+   "written": "穀物",
+   "kana": "こくもつ",
+   "level": 3,
+   "fr": [
+    "céréales",
+    "grains"
+   ],
+   "kanji": [
+    "穀",
+    "物"
+   ]
+  },
+  {
+   "id": "個人|こじん",
+   "written": "個人",
+   "kana": "こじん",
+   "level": 3,
+   "fr": [
+    "individu",
+    "particulier",
+    "personne"
+   ],
+   "kanji": [
+    "個",
+    "人"
+   ]
+  },
+  {
    "id": "越す|こす",
    "written": "越す",
    "kana": "こす",
@@ -14332,6 +18830,20 @@
    ],
    "kanji": [
     "越"
+   ]
+  },
+  {
+   "id": "超す|こす",
+   "written": "超す",
+   "kana": "こす",
+   "level": 3,
+   "fr": [
+    "dépasser",
+    "franchir",
+    "passer"
+   ],
+   "kanji": [
+    "超"
    ]
   },
   {
@@ -14360,6 +18872,59 @@
    "kanji": [
     "国",
     "会"
+   ]
+  },
+  {
+   "id": "国境|こっきょう",
+   "written": "国境",
+   "kana": "こっきょう",
+   "level": 3,
+   "fr": [
+    "frontière"
+   ],
+   "kanji": [
+    "国",
+    "境"
+   ]
+  },
+  {
+   "id": "骨折|こっせつ",
+   "written": "骨折",
+   "kana": "こっせつ",
+   "level": 3,
+   "fr": [
+    "fracture"
+   ],
+   "kanji": [
+    "骨",
+    "折"
+   ]
+  },
+  {
+   "id": "小包|こづつみ",
+   "written": "小包",
+   "kana": "こづつみ",
+   "level": 3,
+   "fr": [
+    "colis",
+    "paquet"
+   ],
+   "kanji": [
+    "小",
+    "包"
+   ]
+  },
+  {
+   "id": "異なる|ことなる",
+   "written": "異なる",
+   "kana": "ことなる",
+   "level": 3,
+   "fr": [
+    "différer",
+    "être différent"
+   ],
+   "kanji": [
+    "異"
    ]
   },
   {
@@ -14399,6 +18964,19 @@
    ],
    "kanji": [
     "好"
+   ]
+  },
+  {
+   "id": "小麦|こむぎ",
+   "written": "小麦",
+   "kana": "こむぎ",
+   "level": 3,
+   "fr": [
+    "blé"
+   ],
+   "kanji": [
+    "小",
+    "麦"
    ]
   },
   {
@@ -14469,6 +19047,21 @@
    ]
   },
   {
+   "id": "混雑|こんざつ",
+   "written": "混雑",
+   "kana": "こんざつ",
+   "level": 3,
+   "fr": [
+    "confusion",
+    "encombrement",
+    "affluence"
+   ],
+   "kanji": [
+    "混",
+    "雑"
+   ]
+  },
+  {
    "id": "困難|こんなん",
    "written": "困難",
    "kana": "こんなん",
@@ -14507,6 +19100,21 @@
    "kanji": [
     "婚",
     "約"
+   ]
+  },
+  {
+   "id": "混乱|こんらん",
+   "written": "混乱",
+   "kana": "こんらん",
+   "level": 3,
+   "fr": [
+    "chaos",
+    "confusion",
+    "désordre"
+   ],
+   "kanji": [
+    "混",
+    "乱"
    ]
   },
   {
@@ -14596,6 +19204,35 @@
    ]
   },
   {
+   "id": "裁判|さいばん",
+   "written": "裁判",
+   "kana": "さいばん",
+   "level": 3,
+   "fr": [
+    "procès",
+    "jugement"
+   ],
+   "kanji": [
+    "裁",
+    "判"
+   ]
+  },
+  {
+   "id": "材料|ざいりょう",
+   "written": "材料",
+   "kana": "ざいりょう",
+   "level": 3,
+   "fr": [
+    "ingrédients",
+    "matériau",
+    "matériaux"
+   ],
+   "kanji": [
+    "材",
+    "料"
+   ]
+  },
+  {
    "id": "幸い|さいわい",
    "written": "幸い",
    "kana": "さいわい",
@@ -14606,6 +19243,34 @@
    ],
    "kanji": [
     "幸"
+   ]
+  },
+  {
+   "id": "逆らう|さからう",
+   "written": "逆らう",
+   "kana": "さからう",
+   "level": 3,
+   "fr": [
+    "s'opposer à",
+    "désobéir",
+    "aller à contre-courant"
+   ],
+   "kanji": [
+    "逆"
+   ]
+  },
+  {
+   "id": "盛り|さかり",
+   "written": "盛り",
+   "kana": "さかり",
+   "level": 3,
+   "fr": [
+    "portion servie",
+    "apogée",
+    "pic"
+   ],
+   "kanji": [
+    "盛"
    ]
   },
   {
@@ -14620,6 +19285,20 @@
    "kanji": [
     "作",
     "業"
+   ]
+  },
+  {
+   "id": "裂く|さく",
+   "written": "裂く",
+   "kana": "さく",
+   "level": 3,
+   "fr": [
+    "déchirer",
+    "fendre",
+    "séparer de force"
+   ],
+   "kanji": [
+    "裂"
    ]
   },
   {
@@ -14651,6 +19330,34 @@
    ]
   },
   {
+   "id": "叫ぶ|さけぶ",
+   "written": "叫ぶ",
+   "kana": "さけぶ",
+   "level": 3,
+   "fr": [
+    "crier",
+    "s'écrier",
+    "hurler"
+   ],
+   "kanji": [
+    "叫"
+   ]
+  },
+  {
+   "id": "避ける|さける",
+   "written": "避ける",
+   "kana": "さける",
+   "level": 3,
+   "fr": [
+    "éviter",
+    "esquiver",
+    "parer"
+   ],
+   "kanji": [
+    "避"
+   ]
+  },
+  {
    "id": "支える|ささえる",
    "written": "支える",
    "kana": "ささえる",
@@ -14661,6 +19368,34 @@
    ],
    "kanji": [
     "支"
+   ]
+  },
+  {
+   "id": "刺さる|ささる",
+   "written": "刺さる",
+   "kana": "ささる",
+   "level": 3,
+   "fr": [
+    "se planter",
+    "se ficher",
+    "piquer"
+   ],
+   "kanji": [
+    "刺"
+   ]
+  },
+  {
+   "id": "刺す|さす",
+   "written": "刺す",
+   "kana": "さす",
+   "level": 3,
+   "fr": [
+    "piquer",
+    "poignarder",
+    "percer"
+   ],
+   "kanji": [
+    "刺"
    ]
   },
   {
@@ -14677,6 +19412,20 @@
    ]
   },
   {
+   "id": "挿す|さす",
+   "written": "挿す",
+   "kana": "さす",
+   "level": 3,
+   "fr": [
+    "insérer",
+    "enfoncer",
+    "greffer"
+   ],
+   "kanji": [
+    "挿"
+   ]
+  },
+  {
    "id": "注す|さす",
    "written": "注す",
    "kana": "さす",
@@ -14687,6 +19436,20 @@
    ],
    "kanji": [
     "注"
+   ]
+  },
+  {
+   "id": "射す|さす",
+   "written": "射す",
+   "kana": "さす",
+   "level": 3,
+   "fr": [
+    "luire",
+    "briller",
+    "éclairer"
+   ],
+   "kanji": [
+    "射"
    ]
   },
   {
@@ -14701,6 +19464,20 @@
    "kanji": [
     "座",
     "席"
+   ]
+  },
+  {
+   "id": "誘う|さそう",
+   "written": "誘う",
+   "kana": "さそう",
+   "level": 3,
+   "fr": [
+    "inviter",
+    "proposer de venir",
+    "tenter"
+   ],
+   "kanji": [
+    "誘"
    ]
   },
   {
@@ -14728,6 +19505,19 @@
    "kanji": [
     "作",
     "曲"
+   ]
+  },
+  {
+   "id": "砂漠|さばく",
+   "written": "砂漠",
+   "kana": "さばく",
+   "level": 3,
+   "fr": [
+    "désert"
+   ],
+   "kanji": [
+    "砂",
+    "漠"
    ]
   },
   {
@@ -14924,6 +19714,34 @@
    ]
   },
   {
+   "id": "魅力|みりょく",
+   "written": "魅力",
+   "kana": "みりょく",
+   "level": 3,
+   "fr": [
+    "charme",
+    "attrait",
+    "fascination"
+   ],
+   "kanji": [
+    "魅",
+    "力"
+   ]
+  },
+  {
+   "id": "診る|みる",
+   "written": "診る",
+   "kana": "みる",
+   "level": 3,
+   "fr": [
+    "examiner un patient",
+    "ausculter"
+   ],
+   "kanji": [
+    "診"
+   ]
+  },
+  {
    "id": "向かい|むかい",
    "written": "向かい",
    "kana": "むかい",
@@ -14989,6 +19807,106 @@
    ]
   },
   {
+   "id": "無視|むし",
+   "written": "無視",
+   "kana": "むし",
+   "level": 3,
+   "fr": [
+    "ignorer",
+    "négliger",
+    "mépris"
+   ],
+   "kanji": [
+    "無",
+    "視"
+   ]
+  },
+  {
+   "id": "蒸し暑い|むしあつい",
+   "written": "蒸し暑い",
+   "kana": "むしあつい",
+   "level": 3,
+   "fr": [
+    "chaud et humide",
+    "moite",
+    "étouffant"
+   ],
+   "kanji": [
+    "蒸",
+    "暑"
+   ]
+  },
+  {
+   "id": "虫歯|むしば",
+   "written": "虫歯",
+   "kana": "むしば",
+   "level": 3,
+   "fr": [
+    "carie dentaire",
+    "dent cariée"
+   ],
+   "kanji": [
+    "虫",
+    "歯"
+   ]
+  },
+  {
+   "id": "寧ろ|むしろ",
+   "written": "寧ろ",
+   "kana": "むしろ",
+   "level": 3,
+   "fr": [
+    "plutôt",
+    "plus volontiers",
+    "mieux vaut"
+   ],
+   "kanji": [
+    "寧"
+   ]
+  },
+  {
+   "id": "蒸す|むす",
+   "written": "蒸す",
+   "kana": "むす",
+   "level": 3,
+   "fr": [
+    "cuire à la vapeur",
+    "être moite et chaud"
+   ],
+   "kanji": [
+    "蒸"
+   ]
+  },
+  {
+   "id": "結ぶ|むすぶ",
+   "written": "結ぶ",
+   "kana": "むすぶ",
+   "level": 3,
+   "fr": [
+    "nouer",
+    "attacher",
+    "conclure"
+   ],
+   "kanji": [
+    "結"
+   ]
+  },
+  {
+   "id": "無駄|むだ",
+   "written": "無駄",
+   "kana": "むだ",
+   "level": 3,
+   "fr": [
+    "inutile",
+    "vain",
+    "gaspillage"
+   ],
+   "kanji": [
+    "無",
+    "駄"
+   ]
+  },
+  {
    "id": "夢中|むちゅう",
    "written": "夢中",
    "kana": "むちゅう",
@@ -15032,6 +19950,33 @@
    ]
   },
   {
+   "id": "名刺|めいし",
+   "written": "名刺",
+   "kana": "めいし",
+   "level": 3,
+   "fr": [
+    "carte de visite"
+   ],
+   "kanji": [
+    "名",
+    "刺"
+   ]
+  },
+  {
+   "id": "名詞|めいし",
+   "written": "名詞",
+   "kana": "めいし",
+   "level": 3,
+   "fr": [
+    "nom (grammaire)",
+    "substantif"
+   ],
+   "kanji": [
+    "名",
+    "詞"
+   ]
+  },
+  {
    "id": "命じる|めいじる",
    "written": "命じる",
    "kana": "めいじる",
@@ -15059,6 +20004,36 @@
    ]
   },
   {
+   "id": "命令|めいれい",
+   "written": "命令",
+   "kana": "めいれい",
+   "level": 3,
+   "fr": [
+    "ordre",
+    "commandement",
+    "instruction"
+   ],
+   "kanji": [
+    "命",
+    "令"
+   ]
+  },
+  {
+   "id": "迷惑|めいわく",
+   "written": "迷惑",
+   "kana": "めいわく",
+   "level": 3,
+   "fr": [
+    "dérangement",
+    "gêne",
+    "ennui"
+   ],
+   "kanji": [
+    "迷",
+    "惑"
+   ]
+  },
+  {
    "id": "目上|めうえ",
    "written": "目上",
    "kana": "めうえ",
@@ -15070,6 +20045,49 @@
    "kanji": [
     "目",
     "上"
+   ]
+  },
+  {
+   "id": "滅多に|めったに",
+   "written": "滅多に",
+   "kana": "めったに",
+   "level": 3,
+   "fr": [
+    "rarement (avec négation)",
+    "presque jamais"
+   ],
+   "kanji": [
+    "滅",
+    "多"
+   ]
+  },
+  {
+   "id": "免許|めんきょ",
+   "written": "免許",
+   "kana": "めんきょ",
+   "level": 3,
+   "fr": [
+    "permis",
+    "licence",
+    "autorisation"
+   ],
+   "kanji": [
+    "免",
+    "許"
+   ]
+  },
+  {
+   "id": "面接|めんせつ",
+   "written": "面接",
+   "kana": "めんせつ",
+   "level": 3,
+   "fr": [
+    "entretien",
+    "entrevue"
+   ],
+   "kanji": [
+    "面",
+    "接"
    ]
   },
   {
@@ -15102,6 +20120,48 @@
    ]
   },
   {
+   "id": "申し訳|もうしわけ",
+   "written": "申し訳",
+   "kana": "もうしわけ",
+   "level": 3,
+   "fr": [
+    "excuse",
+    "justification",
+    "regrets"
+   ],
+   "kanji": [
+    "申",
+    "訳"
+   ]
+  },
+  {
+   "id": "毛布|もうふ",
+   "written": "毛布",
+   "kana": "もうふ",
+   "level": 3,
+   "fr": [
+    "couverture"
+   ],
+   "kanji": [
+    "毛",
+    "布"
+   ]
+  },
+  {
+   "id": "燃える|もえる",
+   "written": "燃える",
+   "kana": "もえる",
+   "level": 3,
+   "fr": [
+    "brûler",
+    "prendre feu",
+    "s'enflammer"
+   ],
+   "kanji": [
+    "燃"
+   ]
+  },
+  {
    "id": "目的|もくてき",
    "written": "目的",
    "kana": "もくてき",
@@ -15113,6 +20173,21 @@
    "kanji": [
     "目",
     "的"
+   ]
+  },
+  {
+   "id": "目標|もくひょう",
+   "written": "目標",
+   "kana": "もくひょう",
+   "level": 3,
+   "fr": [
+    "objectif",
+    "cible",
+    "but"
+   ],
+   "kanji": [
+    "目",
+    "標"
    ]
   },
   {
@@ -15199,6 +20274,20 @@
    ]
   },
   {
+   "id": "基づく|もとづく",
+   "written": "基づく",
+   "kana": "もとづく",
+   "level": 3,
+   "fr": [
+    "se fonder sur",
+    "reposer sur",
+    "être basé sur"
+   ],
+   "kanji": [
+    "基"
+   ]
+  },
+  {
    "id": "求める|もとめる",
    "written": "求める",
    "kana": "もとめる",
@@ -15256,6 +20345,62 @@
    ]
   },
   {
+   "id": "燃やす|もやす",
+   "written": "燃やす",
+   "kana": "もやす",
+   "level": 3,
+   "fr": [
+    "brûler",
+    "faire brûler",
+    "mettre le feu à"
+   ],
+   "kanji": [
+    "燃"
+   ]
+  },
+  {
+   "id": "模様|もよう",
+   "written": "模様",
+   "kana": "もよう",
+   "level": 3,
+   "fr": [
+    "motif",
+    "dessin",
+    "aspect des choses"
+   ],
+   "kanji": [
+    "模",
+    "様"
+   ]
+  },
+  {
+   "id": "文句|もんく",
+   "written": "文句",
+   "kana": "もんく",
+   "level": 3,
+   "fr": [
+    "plainte",
+    "réclamation",
+    "mots"
+   ],
+   "kanji": [
+    "文",
+    "句"
+   ]
+  },
+  {
+   "id": "訳す|やくす",
+   "written": "訳す",
+   "kana": "やくす",
+   "level": 3,
+   "fr": [
+    "traduire"
+   ],
+   "kanji": [
+    "訳"
+   ]
+  },
+  {
    "id": "役割|やくわり",
    "written": "役割",
    "kana": "やくわり",
@@ -15268,6 +20413,62 @@
    "kanji": [
     "役",
     "割"
+   ]
+  },
+  {
+   "id": "家賃|やちん",
+   "written": "家賃",
+   "kana": "やちん",
+   "level": 3,
+   "fr": [
+    "loyer"
+   ],
+   "kanji": [
+    "家",
+    "賃"
+   ]
+  },
+  {
+   "id": "厄介|やっかい",
+   "written": "厄介",
+   "kana": "やっかい",
+   "level": 3,
+   "fr": [
+    "ennui",
+    "embarras",
+    "fardeau"
+   ],
+   "kanji": [
+    "厄",
+    "介"
+   ]
+  },
+  {
+   "id": "雇う|やとう",
+   "written": "雇う",
+   "kana": "やとう",
+   "level": 3,
+   "fr": [
+    "embaucher",
+    "employer",
+    "engager"
+   ],
+   "kanji": [
+    "雇"
+   ]
+  },
+  {
+   "id": "屋根|やね",
+   "written": "屋根",
+   "kana": "やね",
+   "level": 3,
+   "fr": [
+    "toit",
+    "toiture"
+   ],
+   "kanji": [
+    "屋",
+    "根"
    ]
   },
   {
@@ -15311,6 +20512,36 @@
    ]
   },
   {
+   "id": "唯一|ゆいいつ",
+   "written": "唯一",
+   "kana": "ゆいいつ",
+   "level": 3,
+   "fr": [
+    "unique",
+    "seul",
+    "exclusif"
+   ],
+   "kanji": [
+    "唯",
+    "一"
+   ]
+  },
+  {
+   "id": "勇気|ゆうき",
+   "written": "勇気",
+   "kana": "ゆうき",
+   "level": 3,
+   "fr": [
+    "courage",
+    "bravoure",
+    "audace"
+   ],
+   "kanji": [
+    "勇",
+    "気"
+   ]
+  },
+  {
    "id": "友好|ゆうこう",
    "written": "友好",
    "kana": "ゆうこう",
@@ -15322,6 +20553,36 @@
    "kanji": [
     "友",
     "好"
+   ]
+  },
+  {
+   "id": "有効|ゆうこう",
+   "written": "有効",
+   "kana": "ゆうこう",
+   "level": 3,
+   "fr": [
+    "valable",
+    "valide",
+    "efficace"
+   ],
+   "kanji": [
+    "有",
+    "効"
+   ]
+  },
+  {
+   "id": "優秀|ゆうしゅう",
+   "written": "優秀",
+   "kana": "ゆうしゅう",
+   "level": 3,
+   "fr": [
+    "excellent",
+    "brillant",
+    "supérieur"
+   ],
+   "kanji": [
+    "優",
+    "秀"
    ]
   },
   {
@@ -15379,6 +20640,21 @@
    ]
   },
   {
+   "id": "郵便|ゆうびん",
+   "written": "郵便",
+   "kana": "ゆうびん",
+   "level": 3,
+   "fr": [
+    "courrier",
+    "poste",
+    "service postal"
+   ],
+   "kanji": [
+    "郵",
+    "便"
+   ]
+  },
+  {
    "id": "有利|ゆうり",
    "written": "有利",
    "kana": "ゆうり",
@@ -15390,6 +20666,49 @@
    "kanji": [
     "有",
     "利"
+   ]
+  },
+  {
+   "id": "愉快|ゆかい",
+   "written": "愉快",
+   "kana": "ゆかい",
+   "level": 3,
+   "fr": [
+    "plaisant",
+    "agréable",
+    "joyeux"
+   ],
+   "kanji": [
+    "愉",
+    "快"
+   ]
+  },
+  {
+   "id": "譲る|ゆずる",
+   "written": "譲る",
+   "kana": "ゆずる",
+   "level": 3,
+   "fr": [
+    "céder",
+    "transmettre",
+    "laisser sa place"
+   ],
+   "kanji": [
+    "譲"
+   ]
+  },
+  {
+   "id": "豊か|ゆたか",
+   "written": "豊か",
+   "kana": "ゆたか",
+   "level": 3,
+   "fr": [
+    "abondant",
+    "riche",
+    "copieux"
+   ],
+   "kanji": [
+    "豊"
    ]
   },
   {
@@ -15420,6 +20739,20 @@
    ]
   },
   {
+   "id": "酔う|よう",
+   "written": "酔う",
+   "kana": "よう",
+   "level": 3,
+   "fr": [
+    "s'enivrer",
+    "être ivre",
+    "avoir le mal des transports"
+   ],
+   "kanji": [
+    "酔"
+   ]
+  },
+  {
    "id": "容易|ようい",
    "written": "容易",
    "kana": "ようい",
@@ -15431,6 +20764,20 @@
    "kanji": [
     "容",
     "易"
+   ]
+  },
+  {
+   "id": "容器|ようき",
+   "written": "容器",
+   "kana": "ようき",
+   "level": 3,
+   "fr": [
+    "récipient",
+    "contenant"
+   ],
+   "kanji": [
+    "容",
+    "器"
    ]
   },
   {
@@ -15505,6 +20852,21 @@
    ]
   },
   {
+   "id": "要素|ようそ",
+   "written": "要素",
+   "kana": "ようそ",
+   "level": 3,
+   "fr": [
+    "élément",
+    "facteur",
+    "composant"
+   ],
+   "kanji": [
+    "要",
+    "素"
+   ]
+  },
+  {
    "id": "要点|ようてん",
    "written": "要点",
    "kana": "ようてん",
@@ -15560,6 +20922,34 @@
    ]
   },
   {
+   "id": "汚す|よごす",
+   "written": "汚す",
+   "kana": "よごす",
+   "level": 3,
+   "fr": [
+    "salir",
+    "souiller",
+    "polluer"
+   ],
+   "kanji": [
+    "汚"
+   ]
+  },
+  {
+   "id": "予算|よさん",
+   "written": "予算",
+   "kana": "よさん",
+   "level": 3,
+   "fr": [
+    "budget",
+    "estimation des coûts"
+   ],
+   "kanji": [
+    "予",
+    "算"
+   ]
+  },
+  {
    "id": "止す|よす",
    "written": "止す",
    "kana": "よす",
@@ -15584,6 +20974,21 @@
    ],
    "kanji": [
     "寄"
+   ]
+  },
+  {
+   "id": "予測|よそく",
+   "written": "予測",
+   "kana": "よそく",
+   "level": 3,
+   "fr": [
+    "prévision",
+    "prédiction",
+    "estimation"
+   ],
+   "kanji": [
+    "予",
+    "測"
    ]
   },
   {
@@ -15642,6 +21047,20 @@
    ]
   },
   {
+   "id": "予防|よぼう",
+   "written": "予防",
+   "kana": "よぼう",
+   "level": 3,
+   "fr": [
+    "prévention",
+    "protection"
+   ],
+   "kanji": [
+    "予",
+    "防"
+   ]
+  },
+  {
    "id": "読み|よみ",
    "written": "読み",
    "kana": "よみ",
@@ -15652,6 +21071,21 @@
    ],
    "kanji": [
     "読"
+   ]
+  },
+  {
+   "id": "余裕|よゆう",
+   "written": "余裕",
+   "kana": "よゆう",
+   "level": 3,
+   "fr": [
+    "marge",
+    "aisance",
+    "temps ou argent de reste"
+   ],
+   "kanji": [
+    "余",
+    "裕"
    ]
   },
   {
@@ -15681,6 +21115,21 @@
    ]
   },
   {
+   "id": "利益|りえき",
+   "written": "利益",
+   "kana": "りえき",
+   "level": 3,
+   "fr": [
+    "bénéfice",
+    "profit",
+    "avantage"
+   ],
+   "kanji": [
+    "利",
+    "益"
+   ]
+  },
+  {
    "id": "理解|りかい",
    "written": "理解",
    "kana": "りかい",
@@ -15707,6 +21156,19 @@
    "kanji": [
     "利",
     "口"
+   ]
+  },
+  {
+   "id": "離婚|りこん",
+   "written": "離婚",
+   "kana": "りこん",
+   "level": 3,
+   "fr": [
+    "divorce"
+   ],
+   "kanji": [
+    "離",
+    "婚"
    ]
   },
   {
@@ -15751,6 +21213,20 @@
    ]
   },
   {
+   "id": "両替|りょうがえ",
+   "written": "両替",
+   "kana": "りょうがえ",
+   "level": 3,
+   "fr": [
+    "change de monnaie",
+    "échange d'argent"
+   ],
+   "kanji": [
+    "両",
+    "替"
+   ]
+  },
+  {
    "id": "料金|りょうきん",
    "written": "料金",
    "kana": "りょうきん",
@@ -15776,6 +21252,21 @@
    "kanji": [
     "例",
     "外"
+   ]
+  },
+  {
+   "id": "礼儀|れいぎ",
+   "written": "礼儀",
+   "kana": "れいぎ",
+   "level": 3,
+   "fr": [
+    "politesse",
+    "bonnes manières",
+    "savoir-vivre"
+   ],
+   "kanji": [
+    "礼",
+    "儀"
    ]
   },
   {
@@ -15931,6 +21422,20 @@
    ]
   },
   {
+   "id": "湧く|わく",
+   "written": "湧く",
+   "kana": "わく",
+   "level": 3,
+   "fr": [
+    "jaillir",
+    "surgir",
+    "sourdre"
+   ],
+   "kanji": [
+    "湧"
+   ]
+  },
+  {
    "id": "分ける|わける",
    "written": "分ける",
    "kana": "わける",
@@ -16012,6 +21517,19 @@
    ]
   },
   {
+   "id": "我々|われわれ",
+   "written": "我々",
+   "kana": "われわれ",
+   "level": 3,
+   "fr": [
+    "nous",
+    "nous autres"
+   ],
+   "kanji": [
+    "我"
+   ]
+  },
+  {
    "id": "当り|あたり",
    "written": "当り",
    "kana": "あたり",
@@ -16080,6 +21598,93 @@
    ]
   },
   {
+   "id": "依然|いぜん",
+   "written": "依然",
+   "kana": "いぜん",
+   "level": 3,
+   "fr": [
+    "toujours",
+    "encore",
+    "comme avant"
+   ],
+   "kanji": [
+    "依",
+    "然"
+   ]
+  },
+  {
+   "id": "傷める|いためる",
+   "written": "傷める",
+   "kana": "いためる",
+   "level": 3,
+   "fr": [
+    "abîmer",
+    "endommager",
+    "blesser"
+   ],
+   "kanji": [
+    "傷"
+   ]
+  },
+  {
+   "id": "一帯|いったい",
+   "written": "一帯",
+   "kana": "いったい",
+   "level": 3,
+   "fr": [
+    "toute la région",
+    "alentours",
+    "zone"
+   ],
+   "kanji": [
+    "一",
+    "帯"
+   ]
+  },
+  {
+   "id": "異動|いどう",
+   "written": "異動",
+   "kana": "いどう",
+   "level": 3,
+   "fr": [
+    "mutation",
+    "changement de poste",
+    "transfert"
+   ],
+   "kanji": [
+    "異",
+    "動"
+   ]
+  },
+  {
+   "id": "衣料|いりょう",
+   "written": "衣料",
+   "kana": "いりょう",
+   "level": 3,
+   "fr": [
+    "vêtements",
+    "habillement"
+   ],
+   "kanji": [
+    "衣",
+    "料"
+   ]
+  },
+  {
+   "id": "埋まる|うまる",
+   "written": "埋まる",
+   "kana": "うまる",
+   "level": 3,
+   "fr": [
+    "être enterré",
+    "être comblé",
+    "être rempli"
+   ],
+   "kanji": [
+    "埋"
+   ]
+  },
+  {
    "id": "産む|うむ",
    "written": "産む",
    "kana": "うむ",
@@ -16133,6 +21738,32 @@
    ]
   },
   {
+   "id": "驚き|おどろき",
+   "written": "驚き",
+   "kana": "おどろき",
+   "level": 3,
+   "fr": [
+    "surprise",
+    "étonnement",
+    "stupéfaction"
+   ],
+   "kanji": [
+    "驚"
+   ]
+  },
+  {
+   "id": "織る|おる",
+   "written": "織る",
+   "kana": "おる",
+   "level": 3,
+   "fr": [
+    "tisser"
+   ],
+   "kanji": [
+    "織"
+   ]
+  },
+  {
    "id": "欠く|かく",
    "written": "欠く",
    "kana": "かく",
@@ -16146,6 +21777,35 @@
    ]
   },
   {
+   "id": "学歴|がくれき",
+   "written": "学歴",
+   "kana": "がくれき",
+   "level": 3,
+   "fr": [
+    "parcours scolaire",
+    "formation",
+    "diplômes"
+   ],
+   "kanji": [
+    "学",
+    "歴"
+   ]
+  },
+  {
+   "id": "駆ける|かける",
+   "written": "駆ける",
+   "kana": "かける",
+   "level": 3,
+   "fr": [
+    "courir",
+    "galoper",
+    "se précipiter"
+   ],
+   "kanji": [
+    "駆"
+   ]
+  },
+  {
    "id": "賭ける|かける",
    "written": "賭ける",
    "kana": "かける",
@@ -16156,6 +21816,36 @@
    ],
    "kanji": [
     "賭"
+   ]
+  },
+  {
+   "id": "課題|かだい",
+   "written": "課題",
+   "kana": "かだい",
+   "level": 3,
+   "fr": [
+    "tâche",
+    "devoir",
+    "problème à résoudre"
+   ],
+   "kanji": [
+    "課",
+    "題"
+   ]
+  },
+  {
+   "id": "片付け|かたづけ",
+   "written": "片付け",
+   "kana": "かたづけ",
+   "level": 3,
+   "fr": [
+    "rangement",
+    "mise en ordre",
+    "achèvement"
+   ],
+   "kanji": [
+    "片",
+    "付"
    ]
   },
   {
@@ -16186,6 +21876,35 @@
    ]
   },
   {
+   "id": "狩り|かり",
+   "written": "狩り",
+   "kana": "かり",
+   "level": 3,
+   "fr": [
+    "chasse",
+    "cueillette",
+    "recherche"
+   ],
+   "kanji": [
+    "狩"
+   ]
+  },
+  {
+   "id": "刊行|かんこう",
+   "written": "刊行",
+   "kana": "かんこう",
+   "level": 3,
+   "fr": [
+    "publication",
+    "parution",
+    "édition"
+   ],
+   "kanji": [
+    "刊",
+    "行"
+   ]
+  },
+  {
    "id": "慣行|かんこう",
    "written": "慣行",
    "kana": "かんこう",
@@ -16197,6 +21916,78 @@
    "kanji": [
     "慣",
     "行"
+   ]
+  },
+  {
+   "id": "歓声|かんせい",
+   "written": "歓声",
+   "kana": "かんせい",
+   "level": 3,
+   "fr": [
+    "cris de joie",
+    "acclamations",
+    "ovation"
+   ],
+   "kanji": [
+    "歓",
+    "声"
+   ]
+  },
+  {
+   "id": "官僚|かんりょう",
+   "written": "官僚",
+   "kana": "かんりょう",
+   "level": 3,
+   "fr": [
+    "bureaucrate",
+    "fonctionnaire",
+    "bureaucratie"
+   ],
+   "kanji": [
+    "官",
+    "僚"
+   ]
+  },
+  {
+   "id": "器官|きかん",
+   "written": "器官",
+   "kana": "きかん",
+   "level": 3,
+   "fr": [
+    "organe"
+   ],
+   "kanji": [
+    "器",
+    "官"
+   ]
+  },
+  {
+   "id": "季刊|きかん",
+   "written": "季刊",
+   "kana": "きかん",
+   "level": 3,
+   "fr": [
+    "trimestriel",
+    "publication trimestrielle"
+   ],
+   "kanji": [
+    "季",
+    "刊"
+   ]
+  },
+  {
+   "id": "起源|きげん",
+   "written": "起源",
+   "kana": "きげん",
+   "level": 3,
+   "fr": [
+    "origine",
+    "source",
+    "commencement"
+   ],
+   "kanji": [
+    "起",
+    "源"
    ]
   },
   {
@@ -16214,6 +22005,20 @@
    ]
   },
   {
+   "id": "築く|きずく",
+   "written": "築く",
+   "kana": "きずく",
+   "level": 3,
+   "fr": [
+    "construire",
+    "bâtir",
+    "édifier"
+   ],
+   "kanji": [
+    "築"
+   ]
+  },
+  {
    "id": "規制|きせい",
    "written": "規制",
    "kana": "きせい",
@@ -16225,6 +22030,65 @@
    "kanji": [
     "規",
     "制"
+   ]
+  },
+  {
+   "id": "丘陵|きゅうりょう",
+   "written": "丘陵",
+   "kana": "きゅうりょう",
+   "level": 3,
+   "fr": [
+    "colline",
+    "coteau"
+   ],
+   "kanji": [
+    "丘",
+    "陵"
+   ]
+  },
+  {
+   "id": "協議|きょうぎ",
+   "written": "協議",
+   "kana": "きょうぎ",
+   "level": 3,
+   "fr": [
+    "concertation",
+    "discussion",
+    "négociation"
+   ],
+   "kanji": [
+    "協",
+    "議"
+   ]
+  },
+  {
+   "id": "享受|きょうじゅ",
+   "written": "享受",
+   "kana": "きょうじゅ",
+   "level": 3,
+   "fr": [
+    "jouir de",
+    "profiter de",
+    "bénéficier de"
+   ],
+   "kanji": [
+    "享",
+    "受"
+   ]
+  },
+  {
+   "id": "協調|きょうちょう",
+   "written": "協調",
+   "kana": "きょうちょう",
+   "level": 3,
+   "fr": [
+    "coopération",
+    "harmonie",
+    "conciliation"
+   ],
+   "kanji": [
+    "協",
+    "調"
    ]
   },
   {
@@ -16241,6 +22105,107 @@
    ]
   },
   {
+   "id": "近視|きんし",
+   "written": "近視",
+   "kana": "きんし",
+   "level": 3,
+   "fr": [
+    "myopie"
+   ],
+   "kanji": [
+    "近",
+    "視"
+   ]
+  },
+  {
+   "id": "経緯|けいい",
+   "written": "経緯",
+   "kana": "けいい",
+   "level": 3,
+   "fr": [
+    "déroulement",
+    "circonstances",
+    "historique"
+   ],
+   "kanji": [
+    "経",
+    "緯"
+   ]
+  },
+  {
+   "id": "計器|けいき",
+   "written": "計器",
+   "kana": "けいき",
+   "level": 3,
+   "fr": [
+    "instrument de mesure",
+    "compteur",
+    "jauge"
+   ],
+   "kanji": [
+    "計",
+    "器"
+   ]
+  },
+  {
+   "id": "契機|けいき",
+   "written": "契機",
+   "kana": "けいき",
+   "level": 3,
+   "fr": [
+    "occasion",
+    "déclencheur",
+    "opportunité"
+   ],
+   "kanji": [
+    "契",
+    "機"
+   ]
+  },
+  {
+   "id": "携帯|けいたい",
+   "written": "携帯",
+   "kana": "けいたい",
+   "level": 3,
+   "fr": [
+    "portable",
+    "porter sur soi",
+    "téléphone mobile"
+   ],
+   "kanji": [
+    "携",
+    "帯"
+   ]
+  },
+  {
+   "id": "形態|けいたい",
+   "written": "形態",
+   "kana": "けいたい",
+   "level": 3,
+   "fr": [
+    "forme",
+    "configuration",
+    "aspect"
+   ],
+   "kanji": [
+    "形",
+    "態"
+   ]
+  },
+  {
+   "id": "血管|けっかん",
+   "written": "血管",
+   "kana": "けっかん",
+   "level": 3,
+   "fr": [
+    "vaisseau sanguin"
+   ],
+   "kanji": [
+    "血",
+    "管"
+   ]
+  },
+  {
    "id": "決行|けっこう",
    "written": "決行",
    "kana": "けっこう",
@@ -16251,6 +22216,21 @@
    "kanji": [
     "決",
     "行"
+   ]
+  },
+  {
+   "id": "減少|げんしょう",
+   "written": "減少",
+   "kana": "げんしょう",
+   "level": 3,
+   "fr": [
+    "diminution",
+    "baisse",
+    "réduction"
+   ],
+   "kanji": [
+    "減",
+    "少"
    ]
   },
   {
@@ -16265,6 +22245,228 @@
    "kanji": [
     "公",
     "演"
+   ]
+  },
+  {
+   "id": "後悔|こうかい",
+   "written": "後悔",
+   "kana": "こうかい",
+   "level": 3,
+   "fr": [
+    "regret",
+    "remords",
+    "repentir"
+   ],
+   "kanji": [
+    "後",
+    "悔"
+   ]
+  },
+  {
+   "id": "航海|こうかい",
+   "written": "航海",
+   "kana": "こうかい",
+   "level": 3,
+   "fr": [
+    "navigation",
+    "traversée en mer",
+    "voyage en mer"
+   ],
+   "kanji": [
+    "航",
+    "海"
+   ]
+  },
+  {
+   "id": "拘束|こうそく",
+   "written": "拘束",
+   "kana": "こうそく",
+   "level": 3,
+   "fr": [
+    "contrainte",
+    "restriction",
+    "détention"
+   ],
+   "kanji": [
+    "拘",
+    "束"
+   ]
+  },
+  {
+   "id": "荒廃|こうはい",
+   "written": "荒廃",
+   "kana": "こうはい",
+   "level": 3,
+   "fr": [
+    "ruine",
+    "délabrement",
+    "dévastation"
+   ],
+   "kanji": [
+    "荒",
+    "廃"
+   ]
+  },
+  {
+   "id": "降伏|こうふく",
+   "written": "降伏",
+   "kana": "こうふく",
+   "level": 3,
+   "fr": [
+    "reddition",
+    "capitulation",
+    "soumission"
+   ],
+   "kanji": [
+    "降",
+    "伏"
+   ]
+  },
+  {
+   "id": "興奮|こうふん",
+   "written": "興奮",
+   "kana": "こうふん",
+   "level": 3,
+   "fr": [
+    "excitation",
+    "exaltation",
+    "agitation"
+   ],
+   "kanji": [
+    "興",
+    "奮"
+   ]
+  },
+  {
+   "id": "語句|ごく",
+   "written": "語句",
+   "kana": "ごく",
+   "level": 3,
+   "fr": [
+    "mots et expressions",
+    "termes",
+    "locutions"
+   ],
+   "kanji": [
+    "語",
+    "句"
+   ]
+  },
+  {
+   "id": "個々|ここ",
+   "written": "個々",
+   "kana": "ここ",
+   "level": 3,
+   "fr": [
+    "chacun",
+    "individuel",
+    "un par un"
+   ],
+   "kanji": [
+    "個"
+   ]
+  },
+  {
+   "id": "故人|こじん",
+   "written": "故人",
+   "kana": "こじん",
+   "level": 3,
+   "fr": [
+    "défunt",
+    "personne décédée"
+   ],
+   "kanji": [
+    "故",
+    "人"
+   ]
+  },
+  {
+   "id": "小銭|こぜに",
+   "written": "小銭",
+   "kana": "こぜに",
+   "level": 3,
+   "fr": [
+    "petite monnaie",
+    "pièces",
+    "monnaie"
+   ],
+   "kanji": [
+    "小",
+    "銭"
+   ]
+  },
+  {
+   "id": "採集|さいしゅう",
+   "written": "採集",
+   "kana": "さいしゅう",
+   "level": 3,
+   "fr": [
+    "collecte",
+    "récolte",
+    "cueillette"
+   ],
+   "kanji": [
+    "採",
+    "集"
+   ]
+  },
+  {
+   "id": "設備|せつび",
+   "written": "設備",
+   "kana": "せつび",
+   "level": 3,
+   "fr": [
+    "équipement",
+    "installations",
+    "aménagements"
+   ],
+   "kanji": [
+    "設",
+    "備"
+   ]
+  },
+  {
+   "id": "絶滅|ぜつめつ",
+   "written": "絶滅",
+   "kana": "ぜつめつ",
+   "level": 3,
+   "fr": [
+    "extinction",
+    "anéantissement",
+    "disparition"
+   ],
+   "kanji": [
+    "絶",
+    "滅"
+   ]
+  },
+  {
+   "id": "節約|せつやく",
+   "written": "節約",
+   "kana": "せつやく",
+   "level": 3,
+   "fr": [
+    "économie",
+    "épargne",
+    "réduction des dépenses"
+   ],
+   "kanji": [
+    "節",
+    "約"
+   ]
+  },
+  {
+   "id": "攻める|せめる",
+   "written": "攻める",
+   "kana": "せめる",
+   "level": 3,
+   "fr": [
+    "attaquer",
+    "assaillir",
+    "passer à l'offensive"
+   ],
+   "kanji": [
+    "攻"
    ]
   },
   {
@@ -16296,6 +22498,21 @@
    ]
   },
   {
+   "id": "専攻|せんこう",
+   "written": "専攻",
+   "kana": "せんこう",
+   "level": 3,
+   "fr": [
+    "spécialité",
+    "domaine d'études",
+    "matière principale"
+   ],
+   "kanji": [
+    "専",
+    "攻"
+   ]
+  },
+  {
    "id": "全国|ぜんこく",
    "written": "全国",
    "kana": "ぜんこく",
@@ -16307,6 +22524,21 @@
    "kanji": [
     "全",
     "国"
+   ]
+  },
+  {
+   "id": "洗剤|せんざい",
+   "written": "洗剤",
+   "kana": "せんざい",
+   "level": 3,
+   "fr": [
+    "détergent",
+    "lessive",
+    "produit nettoyant"
+   ],
+   "kanji": [
+    "洗",
+    "剤"
    ]
   },
   {
@@ -16396,6 +22628,50 @@
    ]
   },
   {
+   "id": "選択|せんたく",
+   "written": "選択",
+   "kana": "せんたく",
+   "level": 3,
+   "fr": [
+    "choix",
+    "sélection"
+   ],
+   "kanji": [
+    "選",
+    "択"
+   ]
+  },
+  {
+   "id": "宣伝|せんでん",
+   "written": "宣伝",
+   "kana": "せんでん",
+   "level": 3,
+   "fr": [
+    "publicité",
+    "propagande",
+    "promotion"
+   ],
+   "kanji": [
+    "宣",
+    "伝"
+   ]
+  },
+  {
+   "id": "騒音|そうおん",
+   "written": "騒音",
+   "kana": "そうおん",
+   "level": 3,
+   "fr": [
+    "bruit",
+    "vacarme",
+    "nuisance sonore"
+   ],
+   "kanji": [
+    "騒",
+    "音"
+   ]
+  },
+  {
    "id": "増加|ぞうか",
    "written": "増加",
    "kana": "ぞうか",
@@ -16410,6 +22686,35 @@
    ]
   },
   {
+   "id": "操作|そうさ",
+   "written": "操作",
+   "kana": "そうさ",
+   "level": 3,
+   "fr": [
+    "manipulation",
+    "maniement",
+    "opération"
+   ],
+   "kanji": [
+    "操",
+    "作"
+   ]
+  },
+  {
+   "id": "想像|そうぞう",
+   "written": "想像",
+   "kana": "そうぞう",
+   "level": 3,
+   "fr": [
+    "imagination",
+    "supposition"
+   ],
+   "kanji": [
+    "想",
+    "像"
+   ]
+  },
+  {
    "id": "相続|そうぞく",
    "written": "相続",
    "kana": "そうぞく",
@@ -16421,6 +22726,21 @@
    "kanji": [
     "相",
     "続"
+   ]
+  },
+  {
+   "id": "装置|そうち",
+   "written": "装置",
+   "kana": "そうち",
+   "level": 3,
+   "fr": [
+    "dispositif",
+    "appareil",
+    "installation"
+   ],
+   "kanji": [
+    "装",
+    "置"
    ]
   },
   {
@@ -16449,6 +22769,21 @@
    "kanji": [
     "速",
     "度"
+   ]
+  },
+  {
+   "id": "組織|そしき",
+   "written": "組織",
+   "kana": "そしき",
+   "level": 3,
+   "fr": [
+    "organisation",
+    "structure",
+    "tissu biologique"
+   ],
+   "kanji": [
+    "組",
+    "織"
    ]
   },
   {
@@ -16505,6 +22840,36 @@
    ]
   },
   {
+   "id": "蕎麦|そば",
+   "written": "蕎麦",
+   "kana": "そば",
+   "level": 3,
+   "fr": [
+    "soba",
+    "nouilles de sarrasin",
+    "sarrasin"
+   ],
+   "kanji": [
+    "蕎",
+    "麦"
+   ]
+  },
+  {
+   "id": "粗末|そまつ",
+   "written": "粗末",
+   "kana": "そまつ",
+   "level": 3,
+   "fr": [
+    "grossier",
+    "médiocre",
+    "pauvre"
+   ],
+   "kanji": [
+    "粗",
+    "末"
+   ]
+  },
+  {
    "id": "揃う|そろう",
    "written": "揃う",
    "kana": "そろう",
@@ -16532,6 +22897,36 @@
    ]
   },
   {
+   "id": "損害|そんがい",
+   "written": "損害",
+   "kana": "そんがい",
+   "level": 3,
+   "fr": [
+    "dommage",
+    "perte",
+    "préjudice"
+   ],
+   "kanji": [
+    "損",
+    "害"
+   ]
+  },
+  {
+   "id": "尊敬|そんけい",
+   "written": "尊敬",
+   "kana": "そんけい",
+   "level": 3,
+   "fr": [
+    "respect",
+    "estime",
+    "vénération"
+   ],
+   "kanji": [
+    "尊",
+    "敬"
+   ]
+  },
+  {
    "id": "存在|そんざい",
    "written": "存在",
    "kana": "そんざい",
@@ -16546,6 +22941,21 @@
    ]
   },
   {
+   "id": "尊重|そんちょう",
+   "written": "尊重",
+   "kana": "そんちょう",
+   "level": 3,
+   "fr": [
+    "respect",
+    "considération",
+    "égard"
+   ],
+   "kanji": [
+    "尊",
+    "重"
+   ]
+  },
+  {
    "id": "体育|たいいく",
    "written": "体育",
    "kana": "たいいく",
@@ -16557,6 +22967,20 @@
    "kanji": [
     "体",
     "育"
+   ]
+  },
+  {
+   "id": "体温|たいおん",
+   "written": "体温",
+   "kana": "たいおん",
+   "level": 3,
+   "fr": [
+    "température corporelle",
+    "température du corps"
+   ],
+   "kanji": [
+    "体",
+    "温"
    ]
   },
   {
@@ -16602,6 +23026,35 @@
    ]
   },
   {
+   "id": "退屈|たいくつ",
+   "written": "退屈",
+   "kana": "たいくつ",
+   "level": 3,
+   "fr": [
+    "ennui",
+    "ennuyeux",
+    "monotone"
+   ],
+   "kanji": [
+    "退",
+    "屈"
+   ]
+  },
+  {
+   "id": "滞在|たいざい",
+   "written": "滞在",
+   "kana": "たいざい",
+   "level": 3,
+   "fr": [
+    "séjour",
+    "résidence temporaire"
+   ],
+   "kanji": [
+    "滞",
+    "在"
+   ]
+  },
+  {
    "id": "大使|たいし",
    "written": "大使",
    "kana": "たいし",
@@ -16642,6 +23095,49 @@
    ]
   },
   {
+   "id": "対象|たいしょう",
+   "written": "対象",
+   "kana": "たいしょう",
+   "level": 3,
+   "fr": [
+    "cible",
+    "objet",
+    "sujet"
+   ],
+   "kanji": [
+    "対",
+    "象"
+   ]
+  },
+  {
+   "id": "対照|たいしょう",
+   "written": "対照",
+   "kana": "たいしょう",
+   "level": 3,
+   "fr": [
+    "contraste",
+    "comparaison",
+    "opposition"
+   ],
+   "kanji": [
+    "対",
+    "照"
+   ]
+  },
+  {
+   "id": "大臣|だいじん",
+   "written": "大臣",
+   "kana": "だいじん",
+   "level": 3,
+   "fr": [
+    "ministre"
+   ],
+   "kanji": [
+    "大",
+    "臣"
+   ]
+  },
+  {
    "id": "対する|たいする",
    "written": "対する",
    "kana": "たいする",
@@ -16667,6 +23163,36 @@
    "kanji": [
     "大",
     "戦"
+   ]
+  },
+  {
+   "id": "態度|たいど",
+   "written": "態度",
+   "kana": "たいど",
+   "level": 3,
+   "fr": [
+    "attitude",
+    "comportement",
+    "conduite"
+   ],
+   "kanji": [
+    "態",
+    "度"
+   ]
+  },
+  {
+   "id": "大統領|だいとうりょう",
+   "written": "大統領",
+   "kana": "だいとうりょう",
+   "level": 3,
+   "fr": [
+    "président",
+    "chef d'État"
+   ],
+   "kanji": [
+    "大",
+    "統",
+    "領"
    ]
   },
   {
@@ -16711,6 +23237,20 @@
     "大",
     "部",
     "分"
+   ]
+  },
+  {
+   "id": "逮捕|たいほ",
+   "written": "逮捕",
+   "kana": "たいほ",
+   "level": 3,
+   "fr": [
+    "arrestation",
+    "capture"
+   ],
+   "kanji": [
+    "逮",
+    "捕"
    ]
   },
   {
@@ -16769,6 +23309,19 @@
    ]
   },
   {
+   "id": "大陸|たいりく",
+   "written": "大陸",
+   "kana": "たいりく",
+   "level": 3,
+   "fr": [
+    "continent"
+   ],
+   "kanji": [
+    "大",
+    "陸"
+   ]
+  },
+  {
    "id": "倒す|たおす",
    "written": "倒す",
    "kana": "たおす",
@@ -16807,6 +23360,20 @@
    ],
    "kanji": [
     "高"
+   ]
+  },
+  {
+   "id": "炊く|たく",
+   "written": "炊く",
+   "kana": "たく",
+   "level": 3,
+   "fr": [
+    "cuire (riz)",
+    "faire bouillir",
+    "cuisiner"
+   ],
+   "kanji": [
+    "炊"
    ]
   },
   {
@@ -16931,6 +23498,20 @@
    ]
   },
   {
+   "id": "畳む|たたむ",
+   "written": "畳む",
+   "kana": "たたむ",
+   "level": 3,
+   "fr": [
+    "plier",
+    "replier",
+    "fermer"
+   ],
+   "kanji": [
+    "畳"
+   ]
+  },
+  {
    "id": "立ち上がる|たちあがる",
    "written": "立ち上がる",
    "kana": "たちあがる",
@@ -17014,6 +23595,20 @@
    ]
   },
   {
+   "id": "足袋|たび",
+   "written": "足袋",
+   "kana": "たび",
+   "level": 3,
+   "fr": [
+    "tabi",
+    "chaussettes japonaises à orteil séparé"
+   ],
+   "kanji": [
+    "足",
+    "袋"
+   ]
+  },
+  {
    "id": "偶々|たまたま",
    "written": "偶々",
    "kana": "たまたま",
@@ -17037,6 +23632,20 @@
    ],
    "kanji": [
     "溜"
+   ]
+  },
+  {
+   "id": "黙る|だまる",
+   "written": "黙る",
+   "kana": "だまる",
+   "level": 3,
+   "fr": [
+    "se taire",
+    "rester silencieux",
+    "garder le silence"
+   ],
+   "kanji": [
+    "黙"
    ]
   },
   {
@@ -17149,6 +23758,65 @@
    ]
   },
   {
+   "id": "単純|たんじゅん",
+   "written": "単純",
+   "kana": "たんじゅん",
+   "level": 3,
+   "fr": [
+    "simplicité",
+    "simple",
+    "naïf"
+   ],
+   "kanji": [
+    "単",
+    "純"
+   ]
+  },
+  {
+   "id": "誕生|たんじょう",
+   "written": "誕生",
+   "kana": "たんじょう",
+   "level": 3,
+   "fr": [
+    "naissance",
+    "création"
+   ],
+   "kanji": [
+    "誕",
+    "生"
+   ]
+  },
+  {
+   "id": "団体|だんたい",
+   "written": "団体",
+   "kana": "だんたい",
+   "level": 3,
+   "fr": [
+    "groupe",
+    "organisation",
+    "association"
+   ],
+   "kanji": [
+    "団",
+    "体"
+   ]
+  },
+  {
+   "id": "担当|たんとう",
+   "written": "担当",
+   "kana": "たんとう",
+   "level": 3,
+   "fr": [
+    "responsable de",
+    "chargé de",
+    "en charge"
+   ],
+   "kanji": [
+    "担",
+    "当"
+   ]
+  },
+  {
    "id": "単なる|たんなる",
    "written": "単なる",
    "kana": "たんなる",
@@ -17186,6 +23854,36 @@
    "kanji": [
     "地",
     "位"
+   ]
+  },
+  {
+   "id": "地域|ちいき",
+   "written": "地域",
+   "kana": "ちいき",
+   "level": 3,
+   "fr": [
+    "région",
+    "zone",
+    "localité"
+   ],
+   "kanji": [
+    "地",
+    "域"
+   ]
+  },
+  {
+   "id": "知恵|ちえ",
+   "written": "知恵",
+   "kana": "ちえ",
+   "level": 3,
+   "fr": [
+    "sagesse",
+    "intelligence",
+    "ingéniosité"
+   ],
+   "kanji": [
+    "知",
+    "恵"
    ]
   },
   {
@@ -17339,6 +24037,21 @@
    ]
   },
   {
+   "id": "地平線|ちへいせん",
+   "written": "地平線",
+   "kana": "ちへいせん",
+   "level": 3,
+   "fr": [
+    "horizon",
+    "ligne d'horizon"
+   ],
+   "kanji": [
+    "地",
+    "平",
+    "線"
+   ]
+  },
+  {
    "id": "地方|ちほう",
    "written": "地方",
    "kana": "ちほう",
@@ -17350,6 +24063,21 @@
    "kanji": [
     "地",
     "方"
+   ]
+  },
+  {
+   "id": "中央|ちゅうおう",
+   "written": "中央",
+   "kana": "ちゅうおう",
+   "level": 3,
+   "fr": [
+    "centre",
+    "milieu",
+    "central"
+   ],
+   "kanji": [
+    "中",
+    "央"
    ]
   },
   {
@@ -17390,6 +24118,20 @@
    "kanji": [
     "中",
     "止"
+   ]
+  },
+  {
+   "id": "駐車|ちゅうしゃ",
+   "written": "駐車",
+   "kana": "ちゅうしゃ",
+   "level": 3,
+   "fr": [
+    "stationnement",
+    "garer une voiture"
+   ],
+   "kanji": [
+    "駐",
+    "車"
    ]
   },
   {
@@ -17462,6 +24204,21 @@
    ]
   },
   {
+   "id": "調査|ちょうさ",
+   "written": "調査",
+   "kana": "ちょうさ",
+   "level": 3,
+   "fr": [
+    "enquête",
+    "étude",
+    "recherche"
+   ],
+   "kanji": [
+    "調",
+    "査"
+   ]
+  },
+  {
    "id": "調子|ちょうし",
    "written": "調子",
    "kana": "ちょうし",
@@ -17491,6 +24248,50 @@
    ]
   },
   {
+   "id": "貯金|ちょきん",
+   "written": "貯金",
+   "kana": "ちょきん",
+   "level": 3,
+   "fr": [
+    "épargne",
+    "économies",
+    "mettre de l'argent de côté"
+   ],
+   "kanji": [
+    "貯",
+    "金"
+   ]
+  },
+  {
+   "id": "直接|ちょくせつ",
+   "written": "直接",
+   "kana": "ちょくせつ",
+   "level": 3,
+   "fr": [
+    "direct",
+    "immédiat",
+    "en personne"
+   ],
+   "kanji": [
+    "直",
+    "接"
+   ]
+  },
+  {
+   "id": "著者|ちょしゃ",
+   "written": "著者",
+   "kana": "ちょしゃ",
+   "level": 3,
+   "fr": [
+    "auteur",
+    "écrivain"
+   ],
+   "kanji": [
+    "著",
+    "者"
+   ]
+  },
+  {
    "id": "散らす|ちらす",
    "written": "散らす",
    "kana": "ちらす",
@@ -17517,6 +24318,20 @@
    ]
   },
   {
+   "id": "遂に|ついに",
+   "written": "遂に",
+   "kana": "ついに",
+   "level": 3,
+   "fr": [
+    "enfin",
+    "finalement",
+    "à la fin"
+   ],
+   "kanji": [
+    "遂"
+   ]
+  },
+  {
    "id": "通過|つうか",
    "written": "通過",
    "kana": "つうか",
@@ -17528,6 +24343,20 @@
    "kanji": [
     "通",
     "過"
+   ]
+  },
+  {
+   "id": "通貨|つうか",
+   "written": "通貨",
+   "kana": "つうか",
+   "level": 3,
+   "fr": [
+    "monnaie",
+    "devise"
+   ],
+   "kanji": [
+    "通",
+    "貨"
    ]
   },
   {
@@ -17597,6 +24426,20 @@
    "kanji": [
     "通",
     "信"
+   ]
+  },
+  {
+   "id": "通訳|つうやく",
+   "written": "通訳",
+   "kana": "つうやく",
+   "level": 3,
+   "fr": [
+    "interprétation",
+    "interprète"
+   ],
+   "kanji": [
+    "通",
+    "訳"
    ]
   },
   {
@@ -17679,6 +24522,20 @@
    ],
    "kanji": [
     "付"
+   ]
+  },
+  {
+   "id": "就く|つく",
+   "written": "就く",
+   "kana": "つく",
+   "level": 3,
+   "fr": [
+    "occuper un poste",
+    "prendre place",
+    "suivre un maître"
+   ],
+   "kanji": [
+    "就"
    ]
   },
   {
@@ -17775,6 +24632,20 @@
    ]
   },
   {
+   "id": "包み|つつみ",
+   "written": "包み",
+   "kana": "つつみ",
+   "level": 3,
+   "fr": [
+    "paquet",
+    "colis",
+    "ballot"
+   ],
+   "kanji": [
+    "包"
+   ]
+  },
+  {
    "id": "勤め|つとめ",
    "written": "勤め",
    "kana": "つとめ",
@@ -17827,6 +24698,20 @@
    ]
   },
   {
+   "id": "詰める|つめる",
+   "written": "詰める",
+   "kana": "つめる",
+   "level": 3,
+   "fr": [
+    "remplir",
+    "tasser",
+    "raccourcir"
+   ],
+   "kanji": [
+    "詰"
+   ]
+  },
+  {
    "id": "積もる|つもる",
    "written": "積もる",
    "kana": "つもる",
@@ -17837,6 +24722,33 @@
    ],
    "kanji": [
     "積"
+   ]
+  },
+  {
+   "id": "梅雨|つゆ",
+   "written": "梅雨",
+   "kana": "つゆ",
+   "level": 3,
+   "fr": [
+    "saison des pluies"
+   ],
+   "kanji": [
+    "梅",
+    "雨"
+   ]
+  },
+  {
+   "id": "辛い|つらい",
+   "written": "辛い",
+   "kana": "つらい",
+   "level": 3,
+   "fr": [
+    "pénible",
+    "douloureux",
+    "dur"
+   ],
+   "kanji": [
+    "辛"
    ]
   },
   {
@@ -17894,6 +24806,21 @@
    ]
   },
   {
+   "id": "提案|ていあん",
+   "written": "提案",
+   "kana": "ていあん",
+   "level": 3,
+   "fr": [
+    "proposition",
+    "suggestion",
+    "offre"
+   ],
+   "kanji": [
+    "提",
+    "案"
+   ]
+  },
+  {
    "id": "定期|ていき",
    "written": "定期",
    "kana": "ていき",
@@ -17905,6 +24832,49 @@
    "kanji": [
     "定",
     "期"
+   ]
+  },
+  {
+   "id": "抵抗|ていこう",
+   "written": "抵抗",
+   "kana": "ていこう",
+   "level": 3,
+   "fr": [
+    "résistance",
+    "opposition"
+   ],
+   "kanji": [
+    "抵",
+    "抗"
+   ]
+  },
+  {
+   "id": "提出|ていしゅつ",
+   "written": "提出",
+   "kana": "ていしゅつ",
+   "level": 3,
+   "fr": [
+    "remise",
+    "présentation",
+    "dépôt"
+   ],
+   "kanji": [
+    "提",
+    "出"
+   ]
+  },
+  {
+   "id": "停電|ていでん",
+   "written": "停電",
+   "kana": "ていでん",
+   "level": 3,
+   "fr": [
+    "panne de courant",
+    "coupure d'électricité"
+   ],
+   "kanji": [
+    "停",
+    "電"
    ]
   },
   {
@@ -17920,6 +24890,21 @@
    "kanji": [
     "程",
     "度"
+   ]
+  },
+  {
+   "id": "停留所|ていりゅうじょ",
+   "written": "停留所",
+   "kana": "ていりゅうじょ",
+   "level": 3,
+   "fr": [
+    "arrêt de bus",
+    "arrêt de tramway"
+   ],
+   "kanji": [
+    "停",
+    "留",
+    "所"
    ]
   },
   {
@@ -18007,6 +24992,19 @@
    ]
   },
   {
+   "id": "哲学|てつがく",
+   "written": "哲学",
+   "kana": "てつがく",
+   "level": 3,
+   "fr": [
+    "philosophie"
+   ],
+   "kanji": [
+    "哲",
+    "学"
+   ]
+  },
+  {
    "id": "手伝い|てつだい",
    "written": "手伝い",
    "kana": "てつだい",
@@ -18021,6 +25019,50 @@
    ]
   },
   {
+   "id": "徹底|てってい",
+   "written": "徹底",
+   "kana": "てってい",
+   "level": 3,
+   "fr": [
+    "rigueur",
+    "minutie",
+    "exhaustivité"
+   ],
+   "kanji": [
+    "徹",
+    "底"
+   ]
+  },
+  {
+   "id": "鉄道|てつどう",
+   "written": "鉄道",
+   "kana": "てつどう",
+   "level": 3,
+   "fr": [
+    "chemin de fer",
+    "voie ferrée",
+    "réseau ferroviaire"
+   ],
+   "kanji": [
+    "鉄",
+    "道"
+   ]
+  },
+  {
+   "id": "徹夜|てつや",
+   "written": "徹夜",
+   "kana": "てつや",
+   "level": 3,
+   "fr": [
+    "nuit blanche",
+    "veillée toute la nuit"
+   ],
+   "kanji": [
+    "徹",
+    "夜"
+   ]
+  },
+  {
    "id": "手間|てま",
    "written": "手間",
    "kana": "てま",
@@ -18032,6 +25074,21 @@
    "kanji": [
     "手",
     "間"
+   ]
+  },
+  {
+   "id": "典型|てんけい",
+   "written": "典型",
+   "kana": "てんけい",
+   "level": 3,
+   "fr": [
+    "type",
+    "modèle",
+    "exemple typique"
+   ],
+   "kanji": [
+    "典",
+    "型"
    ]
   },
   {
@@ -18063,6 +25120,20 @@
    ]
   },
   {
+   "id": "伝統|でんとう",
+   "written": "伝統",
+   "kana": "でんとう",
+   "level": 3,
+   "fr": [
+    "tradition",
+    "coutume"
+   ],
+   "kanji": [
+    "伝",
+    "統"
+   ]
+  },
+  {
    "id": "天然|てんねん",
    "written": "天然",
    "kana": "てんねん",
@@ -18089,6 +25160,20 @@
    ]
   },
   {
+   "id": "答案|とうあん",
+   "written": "答案",
+   "kana": "とうあん",
+   "level": 3,
+   "fr": [
+    "copie d'examen",
+    "réponse écrite"
+   ],
+   "kanji": [
+    "答",
+    "案"
+   ]
+  },
+  {
    "id": "同一|どういつ",
    "written": "同一",
    "kana": "どういつ",
@@ -18103,6 +25188,20 @@
    ]
   },
   {
+   "id": "銅貨|どうか",
+   "written": "銅貨",
+   "kana": "どうか",
+   "level": 3,
+   "fr": [
+    "pièce de cuivre",
+    "monnaie de cuivre"
+   ],
+   "kanji": [
+    "銅",
+    "貨"
+   ]
+  },
+  {
    "id": "当時|とうじ",
    "written": "当時",
    "kana": "とうじ",
@@ -18114,6 +25213,19 @@
    "kanji": [
     "当",
     "時"
+   ]
+  },
+  {
+   "id": "動詞|どうし",
+   "written": "動詞",
+   "kana": "どうし",
+   "level": 3,
+   "fr": [
+    "verbe"
+   ],
+   "kanji": [
+    "動",
+    "詞"
    ]
   },
   {
@@ -18144,6 +25256,35 @@
    ]
   },
   {
+   "id": "道徳|どうとく",
+   "written": "道徳",
+   "kana": "どうとく",
+   "level": 3,
+   "fr": [
+    "morale",
+    "éthique",
+    "moralité"
+   ],
+   "kanji": [
+    "道",
+    "徳"
+   ]
+  },
+  {
+   "id": "投票|とうひょう",
+   "written": "投票",
+   "kana": "とうひょう",
+   "level": 3,
+   "fr": [
+    "vote",
+    "scrutin"
+   ],
+   "kanji": [
+    "投",
+    "票"
+   ]
+  },
+  {
    "id": "東洋|とうよう",
    "written": "東洋",
    "kana": "とうよう",
@@ -18168,6 +25309,34 @@
    "kanji": [
     "同",
     "様"
+   ]
+  },
+  {
+   "id": "童謡|どうよう",
+   "written": "童謡",
+   "kana": "どうよう",
+   "level": 3,
+   "fr": [
+    "chanson enfantine",
+    "comptine"
+   ],
+   "kanji": [
+    "童",
+    "謡"
+   ]
+  },
+  {
+   "id": "同僚|どうりょう",
+   "written": "同僚",
+   "kana": "どうりょう",
+   "level": 3,
+   "fr": [
+    "collègue",
+    "confrère"
+   ],
+   "kanji": [
+    "同",
+    "僚"
    ]
   },
   {
@@ -18227,6 +25396,20 @@
    ]
   },
   {
+   "id": "溶く|とく",
+   "written": "溶く",
+   "kana": "とく",
+   "level": 3,
+   "fr": [
+    "délayer",
+    "dissoudre",
+    "diluer"
+   ],
+   "kanji": [
+    "溶"
+   ]
+  },
+  {
    "id": "解く|とく",
    "written": "解く",
    "kana": "とく",
@@ -18281,6 +25464,35 @@
    ]
   },
   {
+   "id": "独身|どくしん",
+   "written": "独身",
+   "kana": "どくしん",
+   "level": 3,
+   "fr": [
+    "célibataire",
+    "non marié"
+   ],
+   "kanji": [
+    "独",
+    "身"
+   ]
+  },
+  {
+   "id": "特徴|とくちょう",
+   "written": "特徴",
+   "kana": "とくちょう",
+   "level": 3,
+   "fr": [
+    "caractéristique",
+    "trait distinctif",
+    "particularité"
+   ],
+   "kanji": [
+    "特",
+    "徴"
+   ]
+  },
+  {
    "id": "特長|とくちょう",
    "written": "特長",
    "kana": "とくちょう",
@@ -18292,6 +25504,49 @@
    "kanji": [
     "特",
     "長"
+   ]
+  },
+  {
+   "id": "独特|どくとく",
+   "written": "独特",
+   "kana": "どくとく",
+   "level": 3,
+   "fr": [
+    "particulier",
+    "original",
+    "unique en son genre"
+   ],
+   "kanji": [
+    "独",
+    "特"
+   ]
+  },
+  {
+   "id": "独立|どくりつ",
+   "written": "独立",
+   "kana": "どくりつ",
+   "level": 3,
+   "fr": [
+    "indépendance",
+    "autonomie"
+   ],
+   "kanji": [
+    "独",
+    "立"
+   ]
+  },
+  {
+   "id": "溶ける|とける",
+   "written": "溶ける",
+   "kana": "とける",
+   "level": 3,
+   "fr": [
+    "fondre",
+    "se dissoudre",
+    "se liquéfier"
+   ],
+   "kanji": [
+    "溶"
    ]
   },
   {
@@ -18390,6 +25645,20 @@
    ]
   },
   {
+   "id": "途端|とたん",
+   "written": "途端",
+   "kana": "とたん",
+   "level": 3,
+   "fr": [
+    "à l'instant où",
+    "juste au moment de"
+   ],
+   "kanji": [
+    "途",
+    "端"
+   ]
+  },
+  {
    "id": "土地|とち",
    "written": "土地",
    "kana": "とち",
@@ -18416,6 +25685,20 @@
    "kanji": [
     "突",
     "然"
+   ]
+  },
+  {
+   "id": "届く|とどく",
+   "written": "届く",
+   "kana": "とどく",
+   "level": 3,
+   "fr": [
+    "parvenir",
+    "atteindre",
+    "arriver"
+   ],
+   "kanji": [
+    "届"
    ]
   },
   {
@@ -18457,6 +25740,20 @@
    ],
    "kanji": [
     "留"
+   ]
+  },
+  {
+   "id": "泊める|とめる",
+   "written": "泊める",
+   "kana": "とめる",
+   "level": 3,
+   "fr": [
+    "héberger",
+    "loger",
+    "accueillir pour la nuit"
+   ],
+   "kanji": [
+    "泊"
    ]
   },
   {
@@ -18556,6 +25853,21 @@
    ]
   },
   {
+   "id": "仲間|なかま",
+   "written": "仲間",
+   "kana": "なかま",
+   "level": 3,
+   "fr": [
+    "compagnon",
+    "camarade",
+    "collègue"
+   ],
+   "kanji": [
+    "仲",
+    "間"
+   ]
+  },
+  {
    "id": "中身|なかみ",
    "written": "中身",
    "kana": "なかみ",
@@ -18581,6 +25893,34 @@
    "kanji": [
     "中",
     "味"
+   ]
+  },
+  {
+   "id": "眺め|ながめ",
+   "written": "眺め",
+   "kana": "ながめ",
+   "level": 3,
+   "fr": [
+    "vue",
+    "panorama",
+    "paysage"
+   ],
+   "kanji": [
+    "眺"
+   ]
+  },
+  {
+   "id": "眺める|ながめる",
+   "written": "眺める",
+   "kana": "ながめる",
+   "level": 3,
+   "fr": [
+    "contempler",
+    "regarder au loin",
+    "observer"
+   ],
+   "kanji": [
+    "眺"
    ]
   },
   {
@@ -18624,6 +25964,20 @@
    ]
   },
   {
+   "id": "殴る|なぐる",
+   "written": "殴る",
+   "kana": "なぐる",
+   "level": 3,
+   "fr": [
+    "frapper",
+    "cogner",
+    "donner un coup de poing"
+   ],
+   "kanji": [
+    "殴"
+   ]
+  },
+  {
    "id": "無し|なし",
    "written": "無し",
    "kana": "なし",
@@ -18634,6 +25988,21 @@
    ],
    "kanji": [
     "無"
+   ]
+  },
+  {
+   "id": "納得|なっとく",
+   "written": "納得",
+   "kana": "なっとく",
+   "level": 3,
+   "fr": [
+    "compréhension",
+    "acceptation",
+    "être convaincu"
+   ],
+   "kanji": [
+    "納",
+    "得"
    ]
   },
   {
@@ -18649,6 +26018,34 @@
    ]
   },
   {
+   "id": "怠ける|なまける",
+   "written": "怠ける",
+   "kana": "なまける",
+   "level": 3,
+   "fr": [
+    "paresser",
+    "être paresseux",
+    "négliger"
+   ],
+   "kanji": [
+    "怠"
+   ]
+  },
+  {
+   "id": "悩む|なやむ",
+   "written": "悩む",
+   "kana": "なやむ",
+   "level": 3,
+   "fr": [
+    "se tourmenter",
+    "souffrir de",
+    "être préoccupé"
+   ],
+   "kanji": [
+    "悩"
+   ]
+  },
+  {
    "id": "鳴らす|ならす",
    "written": "鳴らす",
    "kana": "ならす",
@@ -18659,6 +26056,20 @@
    ],
    "kanji": [
     "鳴"
+   ]
+  },
+  {
+   "id": "為る|なる",
+   "written": "為る",
+   "kana": "なる",
+   "level": 3,
+   "fr": [
+    "devenir",
+    "se changer en",
+    "atteindre"
+   ],
+   "kanji": [
+    "為"
    ]
   },
   {
@@ -18742,6 +26153,20 @@
    ]
   },
   {
+   "id": "煮える|にえる",
+   "written": "煮える",
+   "kana": "にえる",
+   "level": 3,
+   "fr": [
+    "bouillir",
+    "cuire",
+    "être cuit"
+   ],
+   "kanji": [
+    "煮"
+   ]
+  },
+  {
    "id": "苦手|にがて",
    "written": "苦手",
    "kana": "にがて",
@@ -18754,6 +26179,20 @@
    "kanji": [
     "苦",
     "手"
+   ]
+  },
+  {
+   "id": "握る|にぎる",
+   "written": "握る",
+   "kana": "にぎる",
+   "level": 3,
+   "fr": [
+    "saisir",
+    "serrer",
+    "empoigner"
+   ],
+   "kanji": [
+    "握"
    ]
   },
   {
@@ -18835,6 +26274,20 @@
    "kanji": [
     "入",
     "場"
+   ]
+  },
+  {
+   "id": "煮る|にる",
+   "written": "煮る",
+   "kana": "にる",
+   "level": 3,
+   "fr": [
+    "faire mijoter",
+    "cuire à l'eau",
+    "bouillir"
+   ],
+   "kanji": [
+    "煮"
    ]
   },
   {
@@ -18935,6 +26388,20 @@
    ]
   },
   {
+   "id": "熱帯|ねったい",
+   "written": "熱帯",
+   "kana": "ねったい",
+   "level": 3,
+   "fr": [
+    "tropiques",
+    "zone tropicale"
+   ],
+   "kanji": [
+    "熱",
+    "帯"
+   ]
+  },
+  {
    "id": "熱中|ねっちゅう",
    "written": "熱中",
    "kana": "ねっちゅう",
@@ -19006,6 +26473,61 @@
    ]
   },
   {
+   "id": "年齢|ねんれい",
+   "written": "年齢",
+   "kana": "ねんれい",
+   "level": 3,
+   "fr": [
+    "âge"
+   ],
+   "kanji": [
+    "年",
+    "齢"
+   ]
+  },
+  {
+   "id": "農家|のうか",
+   "written": "農家",
+   "kana": "のうか",
+   "level": 3,
+   "fr": [
+    "agriculteur",
+    "famille paysanne",
+    "ferme"
+   ],
+   "kanji": [
+    "農",
+    "家"
+   ]
+  },
+  {
+   "id": "農業|のうぎょう",
+   "written": "農業",
+   "kana": "のうぎょう",
+   "level": 3,
+   "fr": [
+    "agriculture"
+   ],
+   "kanji": [
+    "農",
+    "業"
+   ]
+  },
+  {
+   "id": "農民|のうみん",
+   "written": "農民",
+   "kana": "のうみん",
+   "level": 3,
+   "fr": [
+    "paysans",
+    "agriculteurs"
+   ],
+   "kanji": [
+    "農",
+    "民"
+   ]
+  },
+  {
    "id": "能力|のうりょく",
    "written": "能力",
    "kana": "のうりょく",
@@ -19061,6 +26583,20 @@
    ]
   },
   {
+   "id": "載せる|のせる",
+   "written": "載せる",
+   "kana": "のせる",
+   "level": 3,
+   "fr": [
+    "poser sur",
+    "publier",
+    "charger"
+   ],
+   "kanji": [
+    "載"
+   ]
+  },
+  {
    "id": "除く|のぞく",
    "written": "除く",
    "kana": "のぞく",
@@ -19101,6 +26637,76 @@
    ]
   },
   {
+   "id": "伸ばす|のばす",
+   "written": "伸ばす",
+   "kana": "のばす",
+   "level": 3,
+   "fr": [
+    "étirer",
+    "allonger",
+    "faire progresser"
+   ],
+   "kanji": [
+    "伸"
+   ]
+  },
+  {
+   "id": "延ばす|のばす",
+   "written": "延ばす",
+   "kana": "のばす",
+   "level": 3,
+   "fr": [
+    "prolonger",
+    "reporter",
+    "différer"
+   ],
+   "kanji": [
+    "延"
+   ]
+  },
+  {
+   "id": "伸びる|のびる",
+   "written": "伸びる",
+   "kana": "のびる",
+   "level": 3,
+   "fr": [
+    "s'allonger",
+    "progresser",
+    "pousser"
+   ],
+   "kanji": [
+    "伸"
+   ]
+  },
+  {
+   "id": "延びる|のびる",
+   "written": "延びる",
+   "kana": "のびる",
+   "level": 3,
+   "fr": [
+    "se prolonger",
+    "être reporté",
+    "durer plus longtemps"
+   ],
+   "kanji": [
+    "延"
+   ]
+  },
+  {
+   "id": "述べる|のべる",
+   "written": "述べる",
+   "kana": "のべる",
+   "level": 3,
+   "fr": [
+    "exposer",
+    "déclarer",
+    "mentionner"
+   ],
+   "kanji": [
+    "述"
+   ]
+  },
+  {
    "id": "上る|のぼる",
    "written": "上る",
    "kana": "のぼる",
@@ -19112,6 +26718,47 @@
    ],
    "kanji": [
     "上"
+   ]
+  },
+  {
+   "id": "昇る|のぼる",
+   "written": "昇る",
+   "kana": "のぼる",
+   "level": 3,
+   "fr": [
+    "monter",
+    "s'élever",
+    "se lever (soleil)"
+   ],
+   "kanji": [
+    "昇"
+   ]
+  },
+  {
+   "id": "載る|のる",
+   "written": "載る",
+   "kana": "のる",
+   "level": 3,
+   "fr": [
+    "être publié",
+    "figurer",
+    "être posé sur"
+   ],
+   "kanji": [
+    "載"
+   ]
+  },
+  {
+   "id": "梅雨|ばいう",
+   "written": "梅雨",
+   "kana": "ばいう",
+   "level": 3,
+   "fr": [
+    "saison des pluies"
+   ],
+   "kanji": [
+    "梅",
+    "雨"
    ]
   },
   {
@@ -19129,6 +26776,21 @@
    ]
   },
   {
+   "id": "俳優|はいゆう",
+   "written": "俳優",
+   "kana": "はいゆう",
+   "level": 3,
+   "fr": [
+    "acteur",
+    "actrice",
+    "comédien"
+   ],
+   "kanji": [
+    "俳",
+    "優"
+   ]
+  },
+  {
    "id": "生える|はえる",
    "written": "生える",
    "kana": "はえる",
@@ -19139,6 +26801,36 @@
    ],
    "kanji": [
     "生"
+   ]
+  },
+  {
+   "id": "馬鹿|ばか",
+   "written": "馬鹿",
+   "kana": "ばか",
+   "level": 3,
+   "fr": [
+    "idiot",
+    "imbécile",
+    "stupide"
+   ],
+   "kanji": [
+    "馬",
+    "鹿"
+   ]
+  },
+  {
+   "id": "博士|はかせ",
+   "written": "博士",
+   "kana": "はかせ",
+   "level": 3,
+   "fr": [
+    "docteur",
+    "titulaire d'un doctorat",
+    "savant"
+   ],
+   "kanji": [
+    "博",
+    "士"
    ]
   },
   {
@@ -19155,6 +26847,75 @@
    ]
   },
   {
+   "id": "量る|はかる",
+   "written": "量る",
+   "kana": "はかる",
+   "level": 3,
+   "fr": [
+    "peser",
+    "mesurer une quantité",
+    "jauger"
+   ],
+   "kanji": [
+    "量"
+   ]
+  },
+  {
+   "id": "測る|はかる",
+   "written": "測る",
+   "kana": "はかる",
+   "level": 3,
+   "fr": [
+    "mesurer",
+    "arpenter",
+    "évaluer"
+   ],
+   "kanji": [
+    "測"
+   ]
+  },
+  {
+   "id": "掃く|はく",
+   "written": "掃く",
+   "kana": "はく",
+   "level": 3,
+   "fr": [
+    "balayer",
+    "nettoyer"
+   ],
+   "kanji": [
+    "掃"
+   ]
+  },
+  {
+   "id": "吐く|はく",
+   "written": "吐く",
+   "kana": "はく",
+   "level": 3,
+   "fr": [
+    "vomir",
+    "cracher",
+    "exhaler"
+   ],
+   "kanji": [
+    "吐"
+   ]
+  },
+  {
+   "id": "拍手|はくしゅ",
+   "written": "拍手",
+   "kana": "はくしゅ",
+   "level": 3,
+   "fr": [
+    "applaudissements",
+    "battre des mains"
+   ],
+   "kanji": [
+    "拍",
+    "手"
+   ]
+  },
+  {
    "id": "莫大|ばくだい",
    "written": "莫大",
    "kana": "ばくだい",
@@ -19166,6 +26927,49 @@
    "kanji": [
     "莫",
     "大"
+   ]
+  },
+  {
+   "id": "爆発|ばくはつ",
+   "written": "爆発",
+   "kana": "ばくはつ",
+   "level": 3,
+   "fr": [
+    "explosion",
+    "éruption",
+    "détonation"
+   ],
+   "kanji": [
+    "爆",
+    "発"
+   ]
+  },
+  {
+   "id": "博物館|はくぶつかん",
+   "written": "博物館",
+   "kana": "はくぶつかん",
+   "level": 3,
+   "fr": [
+    "musée"
+   ],
+   "kanji": [
+    "博",
+    "物",
+    "館"
+   ]
+  },
+  {
+   "id": "激しい|はげしい",
+   "written": "激しい",
+   "kana": "はげしい",
+   "level": 3,
+   "fr": [
+    "violent",
+    "intense",
+    "véhément"
+   ],
+   "kanji": [
+    "激"
    ]
   },
   {
@@ -19279,6 +27083,35 @@
    ]
   },
   {
+   "id": "発射|はっしゃ",
+   "written": "発射",
+   "kana": "はっしゃ",
+   "level": 3,
+   "fr": [
+    "tir",
+    "lancement",
+    "décharge"
+   ],
+   "kanji": [
+    "発",
+    "射"
+   ]
+  },
+  {
+   "id": "罰する|ばっする",
+   "written": "罰する",
+   "kana": "ばっする",
+   "level": 3,
+   "fr": [
+    "punir",
+    "sanctionner",
+    "châtier"
+   ],
+   "kanji": [
+    "罰"
+   ]
+  },
+  {
    "id": "発達|はったつ",
    "written": "発達",
    "kana": "はったつ",
@@ -19290,6 +27123,21 @@
    "kanji": [
     "発",
     "達"
+   ]
+  },
+  {
+   "id": "発展|はってん",
+   "written": "発展",
+   "kana": "はってん",
+   "level": 3,
+   "fr": [
+    "développement",
+    "essor",
+    "progrès"
+   ],
+   "kanji": [
+    "発",
+    "展"
    ]
   },
   {
@@ -19321,6 +27169,21 @@
    ]
   },
   {
+   "id": "派手|はで",
+   "written": "派手",
+   "kana": "はで",
+   "level": 3,
+   "fr": [
+    "voyant",
+    "tapageur",
+    "éclatant"
+   ],
+   "kanji": [
+    "派",
+    "手"
+   ]
+  },
+  {
    "id": "話し合う|はなしあう",
    "written": "話し合う",
    "kana": "はなしあう",
@@ -19332,6 +27195,20 @@
    "kanji": [
     "話",
     "合"
+   ]
+  },
+  {
+   "id": "離す|はなす",
+   "written": "離す",
+   "kana": "はなす",
+   "level": 3,
+   "fr": [
+    "séparer",
+    "éloigner",
+    "détacher"
+   ],
+   "kanji": [
+    "離"
    ]
   },
   {
@@ -19348,6 +27225,20 @@
    ]
   },
   {
+   "id": "離れる|はなれる",
+   "written": "離れる",
+   "kana": "はなれる",
+   "level": 3,
+   "fr": [
+    "s'éloigner",
+    "quitter",
+    "être éloigné de"
+   ],
+   "kanji": [
+    "離"
+   ]
+  },
+  {
    "id": "放れる|はなれる",
    "written": "放れる",
    "kana": "はなれる",
@@ -19361,6 +27252,21 @@
    ]
   },
   {
+   "id": "羽根|はね",
+   "written": "羽根",
+   "kana": "はね",
+   "level": 3,
+   "fr": [
+    "plume",
+    "volant de badminton",
+    "aile"
+   ],
+   "kanji": [
+    "羽",
+    "根"
+   ]
+  },
+  {
    "id": "母親|ははおや",
    "written": "母親",
    "kana": "ははおや",
@@ -19371,6 +27277,20 @@
    "kanji": [
     "母",
     "親"
+   ]
+  },
+  {
+   "id": "省く|はぶく",
+   "written": "省く",
+   "kana": "はぶく",
+   "level": 3,
+   "fr": [
+    "omettre",
+    "supprimer",
+    "économiser"
+   ],
+   "kanji": [
+    "省"
    ]
   },
   {
@@ -19402,6 +27322,36 @@
    ]
   },
   {
+   "id": "範囲|はんい",
+   "written": "範囲",
+   "kana": "はんい",
+   "level": 3,
+   "fr": [
+    "étendue",
+    "portée",
+    "champ d'application"
+   ],
+   "kanji": [
+    "範",
+    "囲"
+   ]
+  },
+  {
+   "id": "反抗|はんこう",
+   "written": "反抗",
+   "kana": "はんこう",
+   "level": 3,
+   "fr": [
+    "révolte",
+    "opposition",
+    "rébellion"
+   ],
+   "kanji": [
+    "反",
+    "抗"
+   ]
+  },
+  {
    "id": "犯罪|はんざい",
    "written": "犯罪",
    "kana": "はんざい",
@@ -19413,6 +27363,21 @@
    "kanji": [
     "犯",
     "罪"
+   ]
+  },
+  {
+   "id": "反省|はんせい",
+   "written": "反省",
+   "kana": "はんせい",
+   "level": 3,
+   "fr": [
+    "réflexion sur soi",
+    "remise en question",
+    "regret"
+   ],
+   "kanji": [
+    "反",
+    "省"
    ]
   },
   {
@@ -19441,6 +27406,62 @@
    "kanji": [
     "犯",
     "人"
+   ]
+  },
+  {
+   "id": "販売|はんばい",
+   "written": "販売",
+   "kana": "はんばい",
+   "level": 3,
+   "fr": [
+    "vente",
+    "commercialisation"
+   ],
+   "kanji": [
+    "販",
+    "売"
+   ]
+  },
+  {
+   "id": "被害|ひがい",
+   "written": "被害",
+   "kana": "ひがい",
+   "level": 3,
+   "fr": [
+    "dégâts",
+    "dommages",
+    "préjudice"
+   ],
+   "kanji": [
+    "被",
+    "害"
+   ]
+  },
+  {
+   "id": "比較|ひかく",
+   "written": "比較",
+   "kana": "ひかく",
+   "level": 3,
+   "fr": [
+    "comparaison"
+   ],
+   "kanji": [
+    "比",
+    "較"
+   ]
+  },
+  {
+   "id": "悲劇|ひげき",
+   "written": "悲劇",
+   "kana": "ひげき",
+   "level": 3,
+   "fr": [
+    "tragédie",
+    "drame"
+   ],
+   "kanji": [
+    "悲",
+    "劇"
    ]
   },
   {
@@ -19527,6 +27548,21 @@
    ]
   },
   {
+   "id": "引っ張る|ひっぱる",
+   "written": "引っ張る",
+   "kana": "ひっぱる",
+   "level": 3,
+   "fr": [
+    "tirer",
+    "étirer",
+    "entraîner"
+   ],
+   "kanji": [
+    "引",
+    "張"
+   ]
+  },
+  {
    "id": "否定|ひてい",
    "written": "否定",
    "kana": "ひてい",
@@ -19581,6 +27617,20 @@
    ]
   },
   {
+   "id": "独り|ひとり",
+   "written": "独り",
+   "kana": "ひとり",
+   "level": 3,
+   "fr": [
+    "seul",
+    "célibataire",
+    "en solitaire"
+   ],
+   "kanji": [
+    "独"
+   ]
+  },
+  {
    "id": "一人一人|ひとりひとり",
    "written": "一人一人",
    "kana": "ひとりひとり",
@@ -19592,6 +27642,65 @@
    "kanji": [
     "一",
     "人"
+   ]
+  },
+  {
+   "id": "批判|ひはん",
+   "written": "批判",
+   "kana": "ひはん",
+   "level": 3,
+   "fr": [
+    "critique",
+    "reproche",
+    "désapprobation"
+   ],
+   "kanji": [
+    "批",
+    "判"
+   ]
+  },
+  {
+   "id": "批評|ひひょう",
+   "written": "批評",
+   "kana": "ひひょう",
+   "level": 3,
+   "fr": [
+    "critique",
+    "commentaire",
+    "compte rendu"
+   ],
+   "kanji": [
+    "批",
+    "評"
+   ]
+  },
+  {
+   "id": "秘密|ひみつ",
+   "written": "秘密",
+   "kana": "ひみつ",
+   "level": 3,
+   "fr": [
+    "secret",
+    "confidentialité"
+   ],
+   "kanji": [
+    "秘",
+    "密"
+   ]
+  },
+  {
+   "id": "微妙|びみょう",
+   "written": "微妙",
+   "kana": "びみょう",
+   "level": 3,
+   "fr": [
+    "subtil",
+    "délicat",
+    "douteux"
+   ],
+   "kanji": [
+    "微",
+    "妙"
    ]
   },
   {
@@ -19619,6 +27728,20 @@
    "kanji": [
     "費",
     "用"
+   ]
+  },
+  {
+   "id": "評価|ひょうか",
+   "written": "評価",
+   "kana": "ひょうか",
+   "level": 3,
+   "fr": [
+    "évaluation",
+    "estimation"
+   ],
+   "kanji": [
+    "評",
+    "価"
    ]
   },
   {
@@ -19659,6 +27782,20 @@
    "kanji": [
     "平",
     "等"
+   ]
+  },
+  {
+   "id": "評判|ひょうばん",
+   "written": "評判",
+   "kana": "ひょうばん",
+   "level": 3,
+   "fr": [
+    "réputation",
+    "renommée"
+   ],
+   "kanji": [
+    "評",
+    "判"
    ]
   },
   {
@@ -19785,6 +27922,20 @@
    ]
   },
   {
+   "id": "武器|ぶき",
+   "written": "武器",
+   "kana": "ぶき",
+   "level": 3,
+   "fr": [
+    "arme",
+    "armement"
+   ],
+   "kanji": [
+    "武",
+    "器"
+   ]
+  },
+  {
    "id": "拭く|ふく",
    "written": "拭く",
    "kana": "ふく",
@@ -19794,6 +27945,47 @@
    ],
    "kanji": [
     "拭"
+   ]
+  },
+  {
+   "id": "服装|ふくそう",
+   "written": "服装",
+   "kana": "ふくそう",
+   "level": 3,
+   "fr": [
+    "tenue",
+    "vêtements"
+   ],
+   "kanji": [
+    "服",
+    "装"
+   ]
+  },
+  {
+   "id": "含む|ふくむ",
+   "written": "含む",
+   "kana": "ふくむ",
+   "level": 3,
+   "fr": [
+    "contenir",
+    "inclure",
+    "comprendre"
+   ],
+   "kanji": [
+    "含"
+   ]
+  },
+  {
+   "id": "含める|ふくめる",
+   "written": "含める",
+   "kana": "ふくめる",
+   "level": 3,
+   "fr": [
+    "inclure",
+    "comprendre dans"
+   ],
+   "kanji": [
+    "含"
    ]
   },
   {
@@ -19899,6 +28091,20 @@
    ]
   },
   {
+   "id": "防ぐ|ふせぐ",
+   "written": "防ぐ",
+   "kana": "ふせぐ",
+   "level": 3,
+   "fr": [
+    "prévenir",
+    "se défendre contre",
+    "protéger"
+   ],
+   "kanji": [
+    "防"
+   ]
+  },
+  {
    "id": "不足|ふそく",
    "written": "不足",
    "kana": "ふそく",
@@ -19926,6 +28132,48 @@
    ]
   },
   {
+   "id": "双子|ふたご",
+   "written": "双子",
+   "kana": "ふたご",
+   "level": 3,
+   "fr": [
+    "jumeaux",
+    "jumelles"
+   ],
+   "kanji": [
+    "双",
+    "子"
+   ]
+  },
+  {
+   "id": "再び|ふたたび",
+   "written": "再び",
+   "kana": "ふたたび",
+   "level": 3,
+   "fr": [
+    "de nouveau",
+    "encore une fois"
+   ],
+   "kanji": [
+    "再"
+   ]
+  },
+  {
+   "id": "普段|ふだん",
+   "written": "普段",
+   "kana": "ふだん",
+   "level": 3,
+   "fr": [
+    "d'habitude",
+    "ordinaire",
+    "tous les jours"
+   ],
+   "kanji": [
+    "普",
+    "段"
+   ]
+  },
+  {
    "id": "打つ|ぶつ",
    "written": "打つ",
    "kana": "ぶつ",
@@ -19950,6 +28198,20 @@
    "kanji": [
     "不",
     "通"
+   ]
+  },
+  {
+   "id": "物価|ぶっか",
+   "written": "物価",
+   "kana": "ぶっか",
+   "level": 3,
+   "fr": [
+    "prix (des marchandises)",
+    "coût de la vie"
+   ],
+   "kanji": [
+    "物",
+    "価"
    ]
   },
   {
@@ -20036,6 +28298,19 @@
    ]
   },
   {
+   "id": "殖やす|ふやす",
+   "written": "殖やす",
+   "kana": "ふやす",
+   "level": 3,
+   "fr": [
+    "multiplier",
+    "accroître"
+   ],
+   "kanji": [
+    "殖"
+   ]
+  },
+  {
    "id": "不利|ふり",
    "written": "不利",
    "kana": "ふり",
@@ -20047,6 +28322,76 @@
    "kanji": [
     "不",
     "利"
+   ]
+  },
+  {
+   "id": "振る|ふる",
+   "written": "振る",
+   "kana": "ふる",
+   "level": 3,
+   "fr": [
+    "agiter",
+    "secouer",
+    "saupoudrer"
+   ],
+   "kanji": [
+    "振"
+   ]
+  },
+  {
+   "id": "震える|ふるえる",
+   "written": "震える",
+   "kana": "ふるえる",
+   "level": 3,
+   "fr": [
+    "trembler",
+    "frissonner",
+    "frémir"
+   ],
+   "kanji": [
+    "震"
+   ]
+  },
+  {
+   "id": "触れる|ふれる",
+   "written": "触れる",
+   "kana": "ふれる",
+   "level": 3,
+   "fr": [
+    "toucher",
+    "effleurer",
+    "aborder (un sujet)"
+   ],
+   "kanji": [
+    "触"
+   ]
+  },
+  {
+   "id": "雰囲気|ふんいき",
+   "written": "雰囲気",
+   "kana": "ふんいき",
+   "level": 3,
+   "fr": [
+    "ambiance",
+    "atmosphère"
+   ],
+   "kanji": [
+    "雰",
+    "囲",
+    "気"
+   ]
+  },
+  {
+   "id": "分析|ぶんせき",
+   "written": "分析",
+   "kana": "ぶんせき",
+   "level": 3,
+   "fr": [
+    "analyse"
+   ],
+   "kanji": [
+    "分",
+    "析"
    ]
   },
   {
@@ -20077,6 +28422,20 @@
    ]
   },
   {
+   "id": "平均|へいきん",
+   "written": "平均",
+   "kana": "へいきん",
+   "level": 3,
+   "fr": [
+    "moyenne",
+    "équilibre"
+   ],
+   "kanji": [
+    "平",
+    "均"
+   ]
+  },
+  {
    "id": "平和|へいわ",
    "written": "平和",
    "kana": "へいわ",
@@ -20100,6 +28459,32 @@
    ],
    "kanji": [
     "別"
+   ]
+  },
+  {
+   "id": "減らす|へらす",
+   "written": "減らす",
+   "kana": "へらす",
+   "level": 3,
+   "fr": [
+    "réduire",
+    "diminuer"
+   ],
+   "kanji": [
+    "減"
+   ]
+  },
+  {
+   "id": "減る|へる",
+   "written": "減る",
+   "kana": "へる",
+   "level": 3,
+   "fr": [
+    "diminuer",
+    "baisser"
+   ],
+   "kanji": [
+    "減"
    ]
   },
   {
@@ -20131,6 +28516,34 @@
    ]
   },
   {
+   "id": "弁当|べんとう",
+   "written": "弁当",
+   "kana": "べんとう",
+   "level": 3,
+   "fr": [
+    "panier-repas",
+    "boîte-repas japonaise"
+   ],
+   "kanji": [
+    "弁",
+    "当"
+   ]
+  },
+  {
+   "id": "冒険|ぼうけん",
+   "written": "冒険",
+   "kana": "ぼうけん",
+   "level": 3,
+   "fr": [
+    "aventure",
+    "risque"
+   ],
+   "kanji": [
+    "冒",
+    "険"
+   ]
+  },
+  {
    "id": "方向|ほうこう",
    "written": "方向",
    "kana": "ほうこう",
@@ -20156,6 +28569,49 @@
    "kanji": [
     "報",
     "告"
+   ]
+  },
+  {
+   "id": "宝石|ほうせき",
+   "written": "宝石",
+   "kana": "ほうせき",
+   "level": 3,
+   "fr": [
+    "pierre précieuse",
+    "gemme"
+   ],
+   "kanji": [
+    "宝",
+    "石"
+   ]
+  },
+  {
+   "id": "包装|ほうそう",
+   "written": "包装",
+   "kana": "ほうそう",
+   "level": 3,
+   "fr": [
+    "emballage",
+    "empaquetage"
+   ],
+   "kanji": [
+    "包",
+    "装"
+   ]
+  },
+  {
+   "id": "豊富|ほうふ",
+   "written": "豊富",
+   "kana": "ほうふ",
+   "level": 3,
+   "fr": [
+    "abondant",
+    "abondance",
+    "riche"
+   ],
+   "kanji": [
+    "豊",
+    "富"
    ]
   },
   {
@@ -20199,6 +28655,48 @@
    ]
   },
   {
+   "id": "誇り|ほこり",
+   "written": "誇り",
+   "kana": "ほこり",
+   "level": 3,
+   "fr": [
+    "fierté",
+    "orgueil"
+   ],
+   "kanji": [
+    "誇"
+   ]
+  },
+  {
+   "id": "保証|ほしょう",
+   "written": "保証",
+   "kana": "ほしょう",
+   "level": 3,
+   "fr": [
+    "garantie",
+    "caution",
+    "assurance"
+   ],
+   "kanji": [
+    "保",
+    "証"
+   ]
+  },
+  {
+   "id": "保存|ほぞん",
+   "written": "保存",
+   "kana": "ほぞん",
+   "level": 3,
+   "fr": [
+    "conservation",
+    "sauvegarde"
+   ],
+   "kanji": [
+    "保",
+    "存"
+   ]
+  },
+  {
    "id": "歩道|ほどう",
    "written": "歩道",
    "kana": "ほどう",
@@ -20210,6 +28708,19 @@
    "kanji": [
     "歩",
     "道"
+   ]
+  },
+  {
+   "id": "微笑む|ほほえむ",
+   "written": "微笑む",
+   "kana": "ほほえむ",
+   "level": 3,
+   "fr": [
+    "sourire"
+   ],
+   "kanji": [
+    "微",
+    "笑"
    ]
   },
   {
@@ -20283,6 +28794,31 @@
    ]
   },
   {
+   "id": "巻く|まく",
+   "written": "巻く",
+   "kana": "まく",
+   "level": 3,
+   "fr": [
+    "enrouler",
+    "bobiner"
+   ],
+   "kanji": [
+    "巻"
+   ]
+  },
+  {
+   "id": "蒔く|まく",
+   "written": "蒔く",
+   "kana": "まく",
+   "level": 3,
+   "fr": [
+    "semer"
+   ],
+   "kanji": [
+    "蒔"
+   ]
+  },
+  {
    "id": "撒く|まく",
    "written": "撒く",
    "kana": "まく",
@@ -20310,6 +28846,19 @@
    ]
   },
   {
+   "id": "混ざる|まざる",
+   "written": "混ざる",
+   "kana": "まざる",
+   "level": 3,
+   "fr": [
+    "se mélanger",
+    "s'incorporer"
+   ],
+   "kanji": [
+    "混"
+   ]
+  },
+  {
    "id": "交ざる|まざる",
    "written": "交ざる",
    "kana": "まざる",
@@ -20320,6 +28869,19 @@
    ],
    "kanji": [
     "交"
+   ]
+  },
+  {
+   "id": "混じる|まじる",
+   "written": "混じる",
+   "kana": "まじる",
+   "level": 3,
+   "fr": [
+    "se mêler à",
+    "s'intercaler"
+   ],
+   "kanji": [
+    "混"
    ]
   },
   {
@@ -20359,6 +28921,19 @@
    ],
    "kanji": [
     "貧"
+   ]
+  },
+  {
+   "id": "混ぜる|まぜる",
+   "written": "混ぜる",
+   "kana": "まぜる",
+   "level": 3,
+   "fr": [
+    "mélanger",
+    "remuer"
+   ],
+   "kanji": [
+    "混"
    ]
   },
   {
@@ -20457,6 +29032,45 @@
    ]
   },
   {
+   "id": "裂ける|さける",
+   "written": "裂ける",
+   "kana": "さける",
+   "level": 3,
+   "fr": [
+    "se déchirer",
+    "se fendre",
+    "éclater"
+   ],
+   "kanji": [
+    "裂"
+   ]
+  },
+  {
+   "id": "裁く|さばく",
+   "written": "裁く",
+   "kana": "さばく",
+   "level": 3,
+   "fr": [
+    "juger"
+   ],
+   "kanji": [
+    "裁"
+   ]
+  },
+  {
+   "id": "酸化|さんか",
+   "written": "酸化",
+   "kana": "さんか",
+   "level": 3,
+   "fr": [
+    "oxydation"
+   ],
+   "kanji": [
+    "酸",
+    "化"
+   ]
+  },
+  {
    "id": "資格|しかく",
    "written": "資格",
    "kana": "しかく",
@@ -20469,6 +29083,74 @@
    "kanji": [
     "資",
     "格"
+   ]
+  },
+  {
+   "id": "視覚|しかく",
+   "written": "視覚",
+   "kana": "しかく",
+   "level": 3,
+   "fr": [
+    "vue",
+    "sens de la vue"
+   ],
+   "kanji": [
+    "視",
+    "覚"
+   ]
+  },
+  {
+   "id": "指揮|しき",
+   "written": "指揮",
+   "kana": "しき",
+   "level": 3,
+   "fr": [
+    "commandement",
+    "direction (orchestre)"
+   ],
+   "kanji": [
+    "指",
+    "揮"
+   ]
+  },
+  {
+   "id": "磁気|じき",
+   "written": "磁気",
+   "kana": "じき",
+   "level": 3,
+   "fr": [
+    "magnétisme"
+   ],
+   "kanji": [
+    "磁",
+    "気"
+   ]
+  },
+  {
+   "id": "磁器|じき",
+   "written": "磁器",
+   "kana": "じき",
+   "level": 3,
+   "fr": [
+    "porcelaine"
+   ],
+   "kanji": [
+    "磁",
+    "器"
+   ]
+  },
+  {
+   "id": "自己|じこ",
+   "written": "自己",
+   "kana": "じこ",
+   "level": 3,
+   "fr": [
+    "soi-même",
+    "soi"
+   ],
+   "kanji": [
+    "自",
+    "己"
    ]
   },
   {
@@ -20500,6 +29182,62 @@
    ]
   },
   {
+   "id": "視点|してん",
+   "written": "視点",
+   "kana": "してん",
+   "level": 3,
+   "fr": [
+    "point de vue",
+    "perspective"
+   ],
+   "kanji": [
+    "視",
+    "点"
+   ]
+  },
+  {
+   "id": "脂肪|しぼう",
+   "written": "脂肪",
+   "kana": "しぼう",
+   "level": 3,
+   "fr": [
+    "graisse",
+    "matière grasse"
+   ],
+   "kanji": [
+    "脂",
+    "肪"
+   ]
+  },
+  {
+   "id": "志望|しぼう",
+   "written": "志望",
+   "kana": "しぼう",
+   "level": 3,
+   "fr": [
+    "aspiration",
+    "souhait"
+   ],
+   "kanji": [
+    "志",
+    "望"
+   ]
+  },
+  {
+   "id": "修飾|しゅうしょく",
+   "written": "修飾",
+   "kana": "しゅうしょく",
+   "level": 3,
+   "fr": [
+    "modification (grammaire)",
+    "embellissement"
+   ],
+   "kanji": [
+    "修",
+    "飾"
+   ]
+  },
+  {
    "id": "私用|しよう",
    "written": "私用",
    "kana": "しよう",
@@ -20528,6 +29266,34 @@
    ]
   },
   {
+   "id": "生涯|しょうがい",
+   "written": "生涯",
+   "kana": "しょうがい",
+   "level": 3,
+   "fr": [
+    "vie entière",
+    "existence"
+   ],
+   "kanji": [
+    "生",
+    "涯"
+   ]
+  },
+  {
+   "id": "上司|じょうし",
+   "written": "上司",
+   "kana": "じょうし",
+   "level": 3,
+   "fr": [
+    "supérieur",
+    "chef hiérarchique"
+   ],
+   "kanji": [
+    "上",
+    "司"
+   ]
+  },
+  {
    "id": "正体|しょうたい",
    "written": "正体",
    "kana": "しょうたい",
@@ -20542,6 +29308,48 @@
    ]
   },
   {
+   "id": "照明|しょうめい",
+   "written": "照明",
+   "kana": "しょうめい",
+   "level": 3,
+   "fr": [
+    "éclairage",
+    "illumination"
+   ],
+   "kanji": [
+    "照",
+    "明"
+   ]
+  },
+  {
+   "id": "女史|じょし",
+   "written": "女史",
+   "kana": "じょし",
+   "level": 3,
+   "fr": [
+    "madame (titre honorifique)",
+    "femme distinguée"
+   ],
+   "kanji": [
+    "女",
+    "史"
+   ]
+  },
+  {
+   "id": "助詞|じょし",
+   "written": "助詞",
+   "kana": "じょし",
+   "level": 3,
+   "fr": [
+    "particule (grammaire)",
+    "postposition"
+   ],
+   "kanji": [
+    "助",
+    "詞"
+   ]
+  },
+  {
    "id": "進行|しんこう",
    "written": "進行",
    "kana": "しんこう",
@@ -20553,6 +29361,34 @@
    "kanji": [
     "進",
     "行"
+   ]
+  },
+  {
+   "id": "新興|しんこう",
+   "written": "新興",
+   "kana": "しんこう",
+   "level": 3,
+   "fr": [
+    "émergent",
+    "en plein essor"
+   ],
+   "kanji": [
+    "新",
+    "興"
+   ]
+  },
+  {
+   "id": "振興|しんこう",
+   "written": "振興",
+   "kana": "しんこう",
+   "level": 3,
+   "fr": [
+    "promotion",
+    "relance"
+   ],
+   "kanji": [
+    "振",
+    "興"
    ]
   },
   {
@@ -20596,6 +29432,19 @@
    ]
   },
   {
+   "id": "擦る|する",
+   "written": "擦る",
+   "kana": "する",
+   "level": 3,
+   "fr": [
+    "frotter",
+    "égratigner"
+   ],
+   "kanji": [
+    "擦"
+   ]
+  },
+  {
    "id": "正規|せいき",
    "written": "正規",
    "kana": "せいき",
@@ -20607,6 +29456,35 @@
    "kanji": [
     "正",
     "規"
+   ]
+  },
+  {
+   "id": "精巧|せいこう",
+   "written": "精巧",
+   "kana": "せいこう",
+   "level": 3,
+   "fr": [
+    "raffiné",
+    "élaboré",
+    "minutieux"
+   ],
+   "kanji": [
+    "精",
+    "巧"
+   ]
+  },
+  {
+   "id": "精算|せいさん",
+   "written": "精算",
+   "kana": "せいさん",
+   "level": 3,
+   "fr": [
+    "décompte précis",
+    "régularisation"
+   ],
+   "kanji": [
+    "精",
+    "算"
    ]
   },
   {
@@ -20638,6 +29516,20 @@
    ]
   },
   {
+   "id": "姓名|せいめい",
+   "written": "姓名",
+   "kana": "せいめい",
+   "level": 3,
+   "fr": [
+    "nom complet",
+    "nom et prénom"
+   ],
+   "kanji": [
+    "姓",
+    "名"
+   ]
+  },
+  {
    "id": "生理|せいり",
    "written": "生理",
    "kana": "せいり",
@@ -20649,6 +29541,20 @@
    "kanji": [
     "生",
     "理"
+   ]
+  },
+  {
+   "id": "選挙|せんきょ",
+   "written": "選挙",
+   "kana": "せんきょ",
+   "level": 3,
+   "fr": [
+    "élection",
+    "scrutin"
+   ],
+   "kanji": [
+    "選",
+    "挙"
    ]
   },
   {
@@ -20677,6 +29583,74 @@
    "kanji": [
     "選",
     "考"
+   ]
+  },
+  {
+   "id": "沿う|そう",
+   "written": "沿う",
+   "kana": "そう",
+   "level": 3,
+   "fr": [
+    "longer",
+    "suivre"
+   ],
+   "kanji": [
+    "沿"
+   ]
+  },
+  {
+   "id": "添う|そう",
+   "written": "添う",
+   "kana": "そう",
+   "level": 3,
+   "fr": [
+    "accompagner",
+    "se conformer à"
+   ],
+   "kanji": [
+    "添"
+   ]
+  },
+  {
+   "id": "捜査|そうさ",
+   "written": "捜査",
+   "kana": "そうさ",
+   "level": 3,
+   "fr": [
+    "enquête (policière)",
+    "investigation"
+   ],
+   "kanji": [
+    "捜",
+    "査"
+   ]
+  },
+  {
+   "id": "操縦|そうじゅう",
+   "written": "操縦",
+   "kana": "そうじゅう",
+   "level": 3,
+   "fr": [
+    "pilotage",
+    "manœuvre",
+    "manipulation"
+   ],
+   "kanji": [
+    "操",
+    "縦"
+   ]
+  },
+  {
+   "id": "創造|そうぞう",
+   "written": "創造",
+   "kana": "そうぞう",
+   "level": 3,
+   "fr": [
+    "création"
+   ],
+   "kanji": [
+    "創",
+    "造"
    ]
   },
   {
@@ -20731,6 +29705,75 @@
    ],
    "kanji": [
     "例"
+   ]
+  },
+  {
+   "id": "挑戦|ちょうせん",
+   "written": "挑戦",
+   "kana": "ちょうせん",
+   "level": 3,
+   "fr": [
+    "défi",
+    "tentative"
+   ],
+   "kanji": [
+    "挑",
+    "戦"
+   ]
+  },
+  {
+   "id": "治療|ちりょう",
+   "written": "治療",
+   "kana": "ちりょう",
+   "level": 3,
+   "fr": [
+    "traitement médical",
+    "soins"
+   ],
+   "kanji": [
+    "治",
+    "療"
+   ]
+  },
+  {
+   "id": "接ぐ|つぐ",
+   "written": "接ぐ",
+   "kana": "つぐ",
+   "level": 3,
+   "fr": [
+    "assembler",
+    "raccorder",
+    "greffer"
+   ],
+   "kanji": [
+    "接"
+   ]
+  },
+  {
+   "id": "継ぐ|つぐ",
+   "written": "継ぐ",
+   "kana": "つぐ",
+   "level": 3,
+   "fr": [
+    "succéder",
+    "hériter",
+    "prendre la suite"
+   ],
+   "kanji": [
+    "継"
+   ]
+  },
+  {
+   "id": "摘む|つむ",
+   "written": "摘む",
+   "kana": "つむ",
+   "level": 3,
+   "fr": [
+    "cueillir",
+    "élaguer"
+   ],
+   "kanji": [
+    "摘"
    ]
   },
   {
@@ -20813,6 +29856,34 @@
    ]
   },
   {
+   "id": "同士|どうし",
+   "written": "同士",
+   "kana": "どうし",
+   "level": 3,
+   "fr": [
+    "entre semblables (suffixe)",
+    "camarade"
+   ],
+   "kanji": [
+    "同",
+    "士"
+   ]
+  },
+  {
+   "id": "同志|どうし",
+   "written": "同志",
+   "kana": "どうし",
+   "level": 3,
+   "fr": [
+    "camarade",
+    "personne de même idéal"
+   ],
+   "kanji": [
+    "同",
+    "志"
+   ]
+  },
+  {
    "id": "当然|とうぜん",
    "written": "当然",
    "kana": "とうぜん",
@@ -20825,6 +29896,21 @@
    "kanji": [
     "当",
     "然"
+   ]
+  },
+  {
+   "id": "動揺|どうよう",
+   "written": "動揺",
+   "kana": "どうよう",
+   "level": 3,
+   "fr": [
+    "agitation",
+    "trouble",
+    "émoi"
+   ],
+   "kanji": [
+    "動",
+    "揺"
    ]
   },
   {
@@ -20882,6 +29968,34 @@
    ]
   },
   {
+   "id": "年鑑|ねんかん",
+   "written": "年鑑",
+   "kana": "ねんかん",
+   "level": 3,
+   "fr": [
+    "annuaire",
+    "almanach"
+   ],
+   "kanji": [
+    "年",
+    "鑑"
+   ]
+  },
+  {
+   "id": "臨む|のぞむ",
+   "written": "臨む",
+   "kana": "のぞむ",
+   "level": 3,
+   "fr": [
+    "donner sur",
+    "faire face à",
+    "assister à"
+   ],
+   "kanji": [
+    "臨"
+   ]
+  },
+  {
    "id": "映える|はえる",
    "written": "映える",
    "kana": "はえる",
@@ -20892,6 +30006,19 @@
    ],
    "kanji": [
     "映"
+   ]
+  },
+  {
+   "id": "諮る|はかる",
+   "written": "諮る",
+   "kana": "はかる",
+   "level": 3,
+   "fr": [
+    "consulter",
+    "délibérer"
+   ],
+   "kanji": [
+    "諮"
    ]
   },
   {
@@ -20962,6 +30089,20 @@
    ]
   },
   {
+   "id": "振り|ふり",
+   "written": "振り",
+   "kana": "ふり",
+   "level": 3,
+   "fr": [
+    "allure",
+    "manière",
+    "semblant"
+   ],
+   "kanji": [
+    "振"
+   ]
+  },
+  {
    "id": "経る|へる",
    "written": "経る",
    "kana": "へる",
@@ -20973,6 +30114,48 @@
    ],
    "kanji": [
     "経"
+   ]
+  },
+  {
+   "id": "保護|ほご",
+   "written": "保護",
+   "kana": "ほご",
+   "level": 3,
+   "fr": [
+    "protection",
+    "abri"
+   ],
+   "kanji": [
+    "保",
+    "護"
+   ]
+  },
+  {
+   "id": "保障|ほしょう",
+   "written": "保障",
+   "kana": "ほしょう",
+   "level": 3,
+   "fr": [
+    "sécurité garantie",
+    "protection"
+   ],
+   "kanji": [
+    "保",
+    "障"
+   ]
+  },
+  {
+   "id": "補償|ほしょう",
+   "written": "補償",
+   "kana": "ほしょう",
+   "level": 3,
+   "fr": [
+    "indemnisation",
+    "compensation"
+   ],
+   "kanji": [
+    "補",
+    "償"
    ]
   },
   {
@@ -21016,6 +30199,20 @@
    ]
   },
   {
+   "id": "野党|やとう",
+   "written": "野党",
+   "kana": "やとう",
+   "level": 3,
+   "fr": [
+    "parti d'opposition",
+    "opposition"
+   ],
+   "kanji": [
+    "野",
+    "党"
+   ]
+  },
+  {
    "id": "有機|ゆうき",
    "written": "有機",
    "kana": "ゆうき",
@@ -21053,6 +30250,32 @@
    "kanji": [
     "予",
     "想"
+   ]
+  },
+  {
+   "id": "弱まる|よわまる",
+   "written": "弱まる",
+   "kana": "よわまる",
+   "level": 3,
+   "fr": [
+    "s'affaiblir",
+    "faiblir"
+   ],
+   "kanji": [
+    "弱"
+   ]
+  },
+  {
+   "id": "弱める|よわめる",
+   "written": "弱める",
+   "kana": "よわめる",
+   "level": 3,
+   "fr": [
+    "affaiblir",
+    "atténuer"
+   ],
+   "kanji": [
+    "弱"
    ]
   },
   {

@@ -56,7 +56,7 @@ L'encadré de l'accueil (« Comment faire ») et celui des « Réglages » (« I
 ## 4. Créer une sélection
 
 - [ ] Touche « Nouvelle sélection ».
-  - On doit voir : un champ « Nom » et la liste des kanji par niveau (N5, N4, N3), chacun marqué « jamais vu ». Le bouton « Enregistrer » est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
+  - On doit voir : un champ « Nom » et la liste des kanji par niveau (N5 à N1), chacun marqué « jamais vu ». Le bouton « Enregistrer » est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
 - [ ] Coche un kanji, puis touche « Enregistrer » sans donner de nom.
   - On doit voir : le message « Donne un nom à la sélection. », rien n'est enregistré.
 - [ ] Donne le nom « Essai », puis touche « Tout cocher » dans le niveau N5, et « Enregistrer ».

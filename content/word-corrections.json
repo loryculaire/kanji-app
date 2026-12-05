@@ -8,5 +8,7 @@
   { "from": "曲る|まがる", "to": "曲がる|まがる", "note": "n5.csv : graphie usuelle 曲がる" },
   { "from": "落る|おちる", "to": "落ちる|おちる", "note": "n4.csv : okurigana manquant" },
   { "from": "落す|おとす", "to": "落とす|おとす", "note": "n4.csv : graphie usuelle 落とす" },
-  { "from": "回る、回す|まわる、まわす", "to": "回る|まわる", "note": "n4.csv : deux verbes dans une seule entrée ; on garde 回る" }
+  { "from": "回る、回す|まわる、まわす", "to": "回る|まわる", "note": "n4.csv : deux verbes dans une seule entrée ; on garde 回る" },
+  { "from": "生ける, 活ける|いける", "to": "生ける|いける", "note": "n1.csv : deux graphies dans une seule entrée ; on garde 生ける" },
+  { "from": "日日|ひにち", "to": "日にち|ひにち", "note": "n2.csv : graphie usuelle 日にち (déjà présente : les deux entrées fusionnent)" }
 ]
