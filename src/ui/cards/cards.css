@@ -133,11 +133,8 @@ body:has(.trace-card-active) { margin: 0; }
   box-sizing: border-box;
   height: 100vh; /* repli si 100dvh n'est pas compris */
   height: 100dvh;
-  /* Zones sûres : la zone et ses commandes restent au-dessus de la barre d'accueil et hors de l'encoche. */
-  padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  padding-right: calc(14px + env(safe-area-inset-right, 0px));
+  /* Les autres marges (zones sûres comprises) viennent de .screen ; le bas reste au-dessus de la barre d'accueil. */
   padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-  padding-left: calc(14px + env(safe-area-inset-left, 0px));
 }
 /* min-height: 0 : la carte ne grandit pas avec la zone ; si l'écran est trop petit, ses éléments
    débordent en bas, dans l'ordre, sans se chevaucher, et la page défile. */

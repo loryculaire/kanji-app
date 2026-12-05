@@ -45,7 +45,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,png,svg,json,woff2,ico,webmanifest}'],
         // Au-delà, Workbox ignorerait le fichier (simple avertissement) : marge pour les tracés des niveaux à venir.
         maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
-        // La nouvelle version attend la fermeture de l'app : jamais de changement au milieu d'une séance.
+        // La nouvelle version attend : elle n'est activée qu'à l'accueil ou au lancement suivant (src/ui/updates.ts).
         skipWaiting: false,
         clientsClaim: false,
       },

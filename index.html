@@ -8,7 +8,25 @@
     <title>Kanji</title>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Texte affiché tant que l'app n'a pas démarré ; React le remplace au montage. -->
+    <div id="root">
+      <main style="max-width: 460px; margin: 0 auto; padding: 24px 16px; font: 16px/1.4 -apple-system, system-ui, sans-serif; color: #1d2330">
+        <p>Chargement…</p>
+        <p id="aide-demarrage" data-testid="aide-demarrage" hidden>
+          L’app ne démarre pas. Ferme-la complètement, rouvre-la, puis recharge la page. À la toute première
+          ouverture, une connexion à Internet est nécessaire ; ensuite, l’app fonctionne sans réseau.
+        </p>
+        <noscript>
+          <p>L’app a besoin de JavaScript : active-le dans les réglages du navigateur, puis recharge la page.</p>
+        </noscript>
+      </main>
+    </div>
+    <script>
+      setTimeout(function () {
+        var aide = document.getElementById('aide-demarrage');
+        if (aide) aide.hidden = false;
+      }, 8000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

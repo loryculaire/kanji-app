@@ -74,7 +74,7 @@ test('après la première visite, tout le build est en cache, dont chaque fichie
   for (const f of attendus) expect(enCache, `${f} absent du cache`).toContain(f);
 
   // Un fichier de l'app par fichier de contenu (niveaux et tracés), quel que soit le nombre de niveaux.
-  const contenus = readdirSync(DATA).filter((n) => /^(level|strokes)-\d\.json$/.test(n));
+  const contenus = readdirSync(DATA).filter((n) => /^(level|strokes)-\d+\.json$/.test(n));
   expect(contenus).toEqual(expect.arrayContaining(['level-5.json', 'level-4.json', 'strokes-5.json', 'strokes-4.json']));
   for (const c of contenus) {
     const nom = c.replace(/\.json$/, '');

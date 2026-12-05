@@ -19,6 +19,8 @@ export default defineConfig({
     },
     {
       name: 'android',
+      // update.spec.ts construit deux versions de l'app et ne dépend pas du profil : joué une fois, sur « iphone ».
+      testIgnore: /update\.spec\.ts$/,
       use: {
         ...devices['Pixel 7'],
         browserName: 'chromium',

@@ -5,7 +5,7 @@ import type { CardState } from '../domain/queue';
 import type { CardId, Selection } from '../domain/types';
 import type { Settings } from '../storage/db';
 import * as repo from '../storage/repo';
-import { storageProblem, type StorageProblem } from '../storage/availability';
+import { storageProblem, withTimeout, type StorageProblem } from '../storage/availability';
 
 export interface AppData {
   content: ContentIndex;
@@ -23,6 +23,9 @@ type Loaded = Pick<AppData, 'selections' | 'states' | 'settings' | 'introducedTo
 
 let content: ContentIndex | null = null;
 
+const RELECTURE_IMPOSSIBLE =
+  'Les données de l’app n’ont pas pu être relues : ce qui est affiché n’est peut-être pas à jour. Recharge l’app.';
+
 async function fetchAll(): Promise<Loaded> {
   const [selections, states, settings, introducedToday] = await Promise.all([
     repo.listSelections(),
@@ -36,26 +39,46 @@ async function fetchAll(): Promise<Loaded> {
 
 /**
  * Charge une fois le contenu, puis sélections, états et réglages ; null pendant le chargement.
- * `error` : le stockage n'a pas pu être lu au démarrage (refusé, inaccessible ou plein).
+ * `error` : le stockage n'a pas pu être lu au démarrage (refusé, plein, ou sans réponse).
+ * `warning` : une relecture de la base a échoué après le démarrage ; les données affichées peuvent être anciennes.
+ * Une erreur qui n'est pas une erreur de stockage (donnée abîmée, bogue) est relancée au rendu, pour le
+ * périmètre d'erreur de la racine.
  */
-export function useAppData(): { data: AppData | null; error: StorageProblem | null } {
+export function useAppData(): { data: AppData | null; error: StorageProblem | null; warning: string | null } {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState<StorageProblem | null>(null);
+  const [warning, setWarning] = useState<string | null>(null);
+  const [fatal, setFatal] = useState<{ error: unknown } | null>(null);
+  if (fatal) throw fatal.error;
 
-  const reload = useCallback(async () => {
+  /** Relit la base ; en cas d'échec, l'erreur est signalée à l'écran puis relancée. */
+  const refresh = useCallback(async () => {
     try {
-      setLoaded(await fetchAll());
-      setError(null);
+      setLoaded(await withTimeout(fetchAll()));
+      setWarning(null);
     } catch (e) {
-      setError(storageProblem(e));
+      if (storageProblem(e)) setWarning(RELECTURE_IMPOSSIBLE);
+      else setFatal({ error: e });
+      throw e;
     }
   }, []);
 
+  const reload = useCallback(() => refresh().catch(() => undefined), [refresh]);
+
   useEffect(() => {
     let alive = true;
-    fetchAll().then(
-      (l) => alive && setLoaded(l),
-      (e: unknown) => alive && setError(storageProblem(e)),
+    withTimeout(fetchAll()).then(
+      (l) => {
+        if (!alive) return;
+        setLoaded(l);
+        setError(null);
+      },
+      (e: unknown) => {
+        if (!alive) return;
+        const problem = storageProblem(e);
+        if (problem) setError(problem);
+        else setFatal({ error: e });
+      },
     );
     return () => {
       alive = false;
@@ -67,19 +90,23 @@ export function useAppData(): { data: AppData | null; error: StorageProblem | nu
       const first = (await repo.listSelections()).length === 0;
       await repo.saveSelection(s);
       if (first) void repo.requestPersistence();
-      await reload();
+      await refresh();
     },
-    [reload],
+    [refresh],
   );
 
   const deleteSelection = useCallback(
     async (id: string) => {
       await repo.deleteSelection(id);
-      await reload();
+      await refresh();
     },
-    [reload],
+    [refresh],
   );
 
-  if (!loaded) return { data: null, error };
-  return { data: { content: (content ??= loadContent()), ...loaded, saveSelection, deleteSelection, reload }, error };
+  if (!loaded) return { data: null, error, warning };
+  return {
+    data: { content: (content ??= loadContent()), ...loaded, saveSelection, deleteSelection, reload },
+    error,
+    warning,
+  };
 }

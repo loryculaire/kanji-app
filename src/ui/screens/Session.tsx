@@ -6,6 +6,7 @@ import { applyAnswer, applyFreeAnswer, buildCalendarQueue, pickNext, type CardSt
 import { emptyCard, intervalLabels } from '../../domain/scheduler';
 import type { CardId, Exercise, Rating } from '../../domain/types';
 import * as repo from '../../storage/repo';
+import { storageProblem } from '../../storage/availability';
 import { CardEcriture } from '../cards/CardEcriture';
 import { CardKanaKanji } from '../cards/CardKanaKanji';
 import { CardKanjiKana } from '../cards/CardKanjiKana';
@@ -159,9 +160,13 @@ export function Session({ data, selectionId, exercise, free }: Props) {
       }
       setError(null);
       setRun({ ...run, states, queue, current, labels: labelsFor(current, states, now), answered: run.answered + 1 });
-    } catch {
+    } catch (e) {
       rated.current = null;
-      setError('La réponse n’a pas pu être enregistrée. Réessaie.');
+      setError(
+        storageProblem(e) === 'plein'
+          ? 'La réponse n’a pas pu être enregistrée : le téléphone n’a plus de place. Libère de la place (photos, apps inutilisées), puis réessaie.'
+          : 'La réponse n’a pas pu être enregistrée. Réessaie.',
+      );
     } finally {
       setSaving(false);
     }

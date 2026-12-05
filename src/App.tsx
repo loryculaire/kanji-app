@@ -11,8 +11,22 @@ import { Session } from './ui/screens/Session';
 import { StorageUnavailable } from './ui/screens/StorageUnavailable';
 
 export function App() {
+  const { data, error, warning } = useAppData();
+  // Structure fixe : l'apparition de l'avertissement ne remonte pas l'écran (saisie en cours conservée).
+  return (
+    <>
+      {warning && (
+        <p role="alert" className="error app-warning" data-testid="alerte-donnees">
+          {warning}
+        </p>
+      )}
+      <Screen data={data} error={error} />
+    </>
+  );
+}
+
+function Screen({ data, error }: Pick<ReturnType<typeof useAppData>, 'data' | 'error'>) {
   const route = useRoute();
-  const { data, error } = useAppData();
   if (!data) {
     if (error) return <StorageUnavailable problem={error} />;
     return (
