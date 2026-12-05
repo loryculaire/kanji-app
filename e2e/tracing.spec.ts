@@ -159,3 +159,56 @@ test('mot de deux kanji : 映 puis 画, indicateur de progression', async ({ pag
   for (const m of GA) await drawStroke(page, m);
   await expect(resultat(page)).toHaveText('Terminé : 0 erreur, indice non utilisé, note proposée : Correct');
 });
+
+test('les instances détruites ne laissent pas d’écouteurs mouseup/touchend sur document', async ({ page }) => {
+  await page.addInitScript(() => {
+    const live = new Set<unknown>();
+    const add = Document.prototype.addEventListener;
+    const remove = Document.prototype.removeEventListener;
+    Document.prototype.addEventListener = function (this: Document, type: string, cb: unknown, opts?: unknown) {
+      if (type === 'mouseup' || type === 'touchend') live.add(cb);
+      return add.call(this, type, cb as EventListener, opts as AddEventListenerOptions);
+    } as typeof add;
+    Document.prototype.removeEventListener = function (this: Document, type: string, cb: unknown, opts?: unknown) {
+      if (type === 'mouseup' || type === 'touchend') live.delete(cb);
+      return remove.call(this, type, cb as EventListener, opts as EventListenerOptions);
+    } as typeof remove;
+    (window as unknown as { endListeners: () => number }).endListeners = () => live.size;
+  });
+  await page.reload();
+  await expect(etat(page)).toHaveText('Trait 1 / 4');
+  const count = () => page.evaluate(() => (window as unknown as { endListeners: () => number }).endListeners());
+  const initial = await count();
+  for (const name of ['本', '食', '映画', '語', '日本語', '日']) {
+    await page.getByRole('button', { name, exact: true }).tap();
+    await page.getByRole('button', { name: 'Recommencer' }).tap();
+  }
+  await expect(etat(page)).toHaveText('Trait 1 / 4');
+  expect(await count()).toBe(initial);
+  // Les écouteurs de l'instance courante fonctionnent toujours.
+  await drawStroke(page, NICHI[0]);
+  await expect(etat(page)).toHaveText('Trait 2 / 4');
+});
+
+test('changer la tolérance ou le contour ne remet pas le tracé à zéro', async ({ page }) => {
+  await drawStroke(page, NICHI[0]);
+  await expect(etat(page)).toHaveText('Trait 2 / 4');
+  await page.getByTestId('zone-trace').locator('svg').evaluate((s) => s.setAttribute('data-marque', 'x'));
+  await page.getByRole('slider').fill('1.6');
+  await expect(page.getByText('1,6')).toBeVisible();
+  await page.getByRole('checkbox', { name: 'Contour gris du kanji visible' }).tap();
+  await expect(etat(page)).toHaveText('Trait 2 / 4');
+  await expect(page.getByTestId('zone-trace').locator('svg[data-marque="x"]')).toHaveCount(1);
+  await drawStroke(page, NICHI[1]);
+  await expect(etat(page)).toHaveText('Trait 3 / 4');
+});
+
+test('la tolérance modifiée en cours de kanji s’applique au trait suivant', async ({ page }) => {
+  const shifted = NICHI[0].map(([x, y]) => [x + 160, y]);
+  await page.getByRole('slider').fill('0.5');
+  await drawStroke(page, shifted);
+  await expect(etat(page)).toHaveText('Trait 1 / 4 · 1 erreur');
+  await page.getByRole('slider').fill('2');
+  await drawStroke(page, shifted);
+  await expect(etat(page)).toHaveText('Trait 2 / 4 · 1 erreur');
+});

@@ -1,6 +1,6 @@
 // Seul fichier qui importe hanzi-writer (version épinglée exactement dans package.json).
 // Il concentre aussi la robustesse aux gestes interrompus : voir docs/trace-blocage.md.
-import HanziWriter from 'hanzi-writer';
+import HanziWriter, { type QuizOptions } from 'hanzi-writer';
 import type { StrokeData } from '../../domain/types';
 
 /** Marge interne du modèle, proportionnelle à la taille de la zone (14 px pour 340 px, comme le prototype). */
@@ -26,12 +26,17 @@ export interface LiveQuiz {
   abortStroke: () => void;
   /** Surligne le trait attendu (bouton « Montrer le trait suivant »). */
   showNextStroke: () => void;
+  /** Change la tolérance sans recréer l'instance ni perdre la progression. */
+  setLeniency: (leniency: number) => void;
+  /** Montre ou masque le contour gris sans recréer l'instance. */
+  setShowOutline: (show: boolean) => void;
   destroy: () => void;
 }
 
 // Internes de hanzi-writer 3.7.3 utilisés ici, et seulement ici.
 interface QuizInternals {
   _userStroke?: { points: unknown[] };
+  _options?: { leniency?: number };
   endUserStroke: () => void;
 }
 interface WriterInternals {
@@ -40,17 +45,49 @@ interface WriterInternals {
 }
 const internals = (w: HanziWriter) => w as unknown as WriterInternals;
 
-function stopWriter(writer: HanziWriter, el: HTMLElement) {
-  writer.cancelQuiz();
-  internals(writer)._renderState?.cancelAll();
-  el.replaceChildren();
+type DocListener = [type: string, listener: EventListenerOrEventListenerObject];
+
+/**
+ * Crée un writer dans un nœud qui n'appartient qu'à lui, à l'intérieur de `host`.
+ * hanzi-writer ajoute dans son constructeur (synchrone) des écouteurs `mouseup`/`touchend` sur
+ * `document` qu'il ne retire jamais : on les relève au passage pour pouvoir les retirer à la destruction.
+ */
+function mountWriter(host: HTMLElement, char: string, options: ConstructorParameters<typeof HanziWriter>[1]) {
+  const root = document.createElement('div');
+  root.style.cssText = 'position:absolute;inset:0';
+  host.appendChild(root);
+  const listeners: DocListener[] = [];
+  const original = document.addEventListener;
+  document.addEventListener = function (this: Document, type: string, listener: EventListenerOrEventListenerObject | null, opts?: boolean | AddEventListenerOptions) {
+    if (listener) listeners.push([type, listener]);
+    return original.call(this, type, listener as EventListenerOrEventListenerObject, opts);
+  } as typeof document.addEventListener;
+  let writer: HanziWriter;
+  try {
+    writer = new HanziWriter(root, options);
+  } finally {
+    document.addEventListener = original;
+  }
+  void writer.setCharacter(char);
+  let released = false;
+  /** Arrête quiz et animations de CE writer, retire ses écouteurs globaux et son nœud ; jamais rien d'autre. */
+  const release = () => {
+    writer.cancelQuiz();
+    internals(writer)._renderState?.cancelAll();
+    if (released) return;
+    released = true;
+    for (const [type, listener] of listeners) document.removeEventListener(type, listener);
+    listeners.length = 0;
+    root.remove();
+  };
+  return { writer, root, release };
 }
 
 /** Correction en direct dans `el`. L'instance est neuve à chaque appel ; `destroy` la libère entièrement. */
 export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   let destroyed = false;
   let current = 0;
-  const writer = HanziWriter.create(el, o.char, {
+  const { writer, root, release } = mountWriter(el, o.char, {
     width: o.size,
     height: o.size,
     padding: paddingFor(o.size),
@@ -83,44 +120,53 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   };
   const onVisibility = () => abortStroke();
 
-  el.addEventListener('touchstart', onTouchStartCapture, { capture: true });
+  root.addEventListener('touchstart', onTouchStartCapture, { capture: true });
   window.addEventListener('touchcancel', abortStroke, { capture: true });
   window.addEventListener('pointercancel', abortStroke, { capture: true });
   window.addEventListener('blur', abortStroke);
   window.addEventListener('pagehide', abortStroke);
   document.addEventListener('visibilitychange', onVisibility);
 
-  void writer
-    .quiz({
-      leniency: o.leniency,
-      onCorrectStroke: (d) => {
-        current = d.strokeNum + 1;
-        o.onCorrect({ nextIndex: current, totalMistakes: d.totalMistakes });
-      },
-      onMistake: (d) =>
-        o.onMistake({ strokeIndex: d.strokeNum, totalMistakes: d.totalMistakes, mistakesOnStroke: d.mistakesOnStroke }),
-      onComplete: (d) => o.onComplete({ totalMistakes: d.totalMistakes }),
-    })
-    .then(() => {
-      // Détruit avant la fin du chargement : ne laisse pas de quiz actif derrière soi.
-      if (destroyed) stopWriter(writer, el);
-    });
+  // hanzi-writer ne lit ces options qu'au démarrage du quiz (asynchrone) : on peut encore les modifier d'ici là.
+  const quizOptions: Partial<QuizOptions> = {
+    leniency: o.leniency,
+    onCorrectStroke: (d) => {
+      current = d.strokeNum + 1;
+      o.onCorrect({ nextIndex: current, totalMistakes: d.totalMistakes });
+    },
+    onMistake: (d) =>
+      o.onMistake({ strokeIndex: d.strokeNum, totalMistakes: d.totalMistakes, mistakesOnStroke: d.mistakesOnStroke }),
+    onComplete: (d) => o.onComplete({ totalMistakes: d.totalMistakes }),
+  };
+  void writer.quiz(quizOptions).then(() => {
+    // Détruit avant le démarrage du quiz : on n'arrête que CE writer (l'hôte peut déjà servir à un autre).
+    if (destroyed) release();
+  });
 
   return {
     abortStroke,
     showNextStroke: () => {
       if (!destroyed && current < o.data.strokes.length) void writer.highlightStroke(current);
     },
+    setLeniency: (leniency) => {
+      quizOptions.leniency = leniency;
+      const quizOpts = internals(writer)._quiz?._options;
+      if (quizOpts) quizOpts.leniency = leniency;
+    },
+    setShowOutline: (show) => {
+      if (destroyed) return;
+      void (show ? writer.showOutline() : writer.hideOutline());
+    },
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
-      el.removeEventListener('touchstart', onTouchStartCapture, { capture: true });
+      root.removeEventListener('touchstart', onTouchStartCapture, { capture: true });
       window.removeEventListener('touchcancel', abortStroke, { capture: true });
       window.removeEventListener('pointercancel', abortStroke, { capture: true });
       window.removeEventListener('blur', abortStroke);
       window.removeEventListener('pagehide', abortStroke);
       document.removeEventListener('visibilitychange', onVisibility);
-      stopWriter(writer, el);
+      release();
     },
   };
 }
@@ -138,7 +184,7 @@ export function createModelView(
   o: { size: number; color: string },
 ): ModelView {
   let destroyed = false;
-  const writer = HanziWriter.create(el, char, {
+  const { writer, release } = mountWriter(el, char, {
     width: o.size,
     height: o.size,
     padding: paddingFor(o.size),
@@ -156,7 +202,7 @@ export function createModelView(
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
-      stopWriter(writer, el);
+      release();
     },
   };
 }

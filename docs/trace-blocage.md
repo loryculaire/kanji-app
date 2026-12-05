@@ -49,8 +49,10 @@ système annule des touchers à chaque geste de bord d'écran, notification ou a
    capture sur la zone, avec un seul doigt à l'écran, abandonne d'abord tout trait resté ouvert.
    Ainsi, même si iOS n'envoie aucun `touchcancel`, un nouveau geste n'est jamais avalé. Vérifié
    séparément : avec ce seul filet (sans écouter `touchcancel`), le test du geste annulé passe.
-3. Instance hanzi-writer **neuve** par kanji, par changement de réglage et par « Recommencer » ;
-   détruite au démontage (quiz annulé, animations arrêtées, SVG retiré). « Recommencer » est
+3. Instance hanzi-writer **neuve** par kanji et par « Recommencer » (tolérance et contour modifiés
+   sur place) ; chaque instance vit dans son propre nœud. À la destruction : quiz annulé, animations
+   arrêtées, nœud retiré, et écouteurs `mouseup`/`touchend` de hanzi-writer retirés de `document`
+   (relevés pendant le constructeur, puisque la bibliothèque ne les retire jamais). « Recommencer » est
    toujours disponible, même en plein trait ou après la fin, et fait la même chose qu'un changement
    d'onglet du prototype.
 4. Aucun minuteur ne survit : le délai avant `onDone` est annulé au démontage et par « Recommencer ».

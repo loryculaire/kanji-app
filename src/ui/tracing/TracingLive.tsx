@@ -39,7 +39,17 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
   const [padding, setPadding] = useState(0);
   const total = data.strokes.length;
 
-  // Une instance hanzi-writer neuve par kanji, par réglage et par « Recommencer » ; détruite au démontage.
+  // Valeurs lues à la création de l'instance ; leurs changements ultérieurs sont appliqués sans la recréer.
+  const dataRef = useRef(data);
+  const settings = useRef({ leniency, showOutline });
+  // Les effets de layout passent avant l'effet de création ci-dessous : il lit donc les valeurs à jour.
+  useLayoutEffect(() => {
+    dataRef.current = data;
+    settings.current = { leniency, showOutline };
+  });
+
+  // Une instance hanzi-writer neuve par kanji et par « Recommencer » ; détruite au démontage.
+  // Volontairement indépendant de l'identité de `data` : un parent qui recalcule l'objet ne remet rien à zéro.
   useEffect(() => {
     const host = hostRef.current!;
     const size = host.clientWidth;
@@ -49,10 +59,10 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
     setPadding(paddingFor(size));
     const quiz = createLiveQuiz(host, {
       char,
-      data,
+      data: dataRef.current,
       size,
-      leniency,
-      showOutline,
+      leniency: settings.current.leniency,
+      showOutline: settings.current.showOutline,
       onCorrect: ({ nextIndex }) => setProgress((p) => ({ ...p, index: nextIndex })),
       onMistake: ({ strokeIndex, totalMistakes, mistakesOnStroke }) =>
         setProgress((p) => ({ ...p, mistakes: totalMistakes, hintFor: mistakesOnStroke >= 3 ? strokeIndex : p.hintFor })),
@@ -68,7 +78,15 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
       quiz.destroy();
       quizRef.current = null;
     };
-  }, [char, data, leniency, showOutline, attempt]);
+  }, [char, attempt]);
+
+  useEffect(() => {
+    quizRef.current?.setLeniency(leniency);
+  }, [leniency]);
+
+  useEffect(() => {
+    quizRef.current?.setShowOutline(showOutline);
+  }, [showOutline]);
 
   const showHint = () => {
     if (progress.done) return;
