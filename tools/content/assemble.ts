@@ -6,10 +6,11 @@ import type {
   SoloWord,
   WordEntry,
 } from '../../src/domain/types';
-import { kanjiOf, parseDeckCsv } from './csv';
+import { kanjiOf, parseDeck } from './csv';
 
 interface RawKanji {
   jlpt_new: number | null;
+  jlpt_old?: number | null;
   meanings?: string[];
   readings_on?: string[];
   readings_kun?: string[];
@@ -22,12 +23,21 @@ export interface AssembleInput {
   fr: Record<number, FrFile>;
   /** Indique si les données de tracé existent pour un kanji (tout est présent par défaut). */
   hasStrokes?: (kanji: string) => boolean;
+  /** Niveaux imposés par kanji, prioritaires sur la source. */
+  levelOverrides?: Record<string, number>;
 }
 
 export interface Report {
   missingFr: string[];
   missingStrokes: string[];
-  blockedWords: string[];
+  /** Mots dont un kanji est d'un niveau JLPT non chargé. */
+  blockedByLevel: string[];
+  /** Mots dont un kanji n'a aucun niveau, même après repli. */
+  blockedNoLevel: string[];
+  /** Identifiants du fichier français absents du contenu. */
+  unknownFr: string[];
+  /** Lignes CSV écartées (forme ou lecture vide). */
+  skippedRows: number;
   kanaOnly: number;
   solo: number;
 }
@@ -39,12 +49,22 @@ export function toKatakana(s: string): string {
   return s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 }
 
+/** jlpt_new, sinon repli sans ambiguïté sur jlpt_old (4 -> 5, 3 -> 4) ; la surcharge prime. */
+export function levelOf(c: string, k: RawKanji | undefined, overrides: Record<string, number> = {}): number | null {
+  if (overrides[c] !== undefined) return overrides[c];
+  if (!k) return null;
+  if (k.jlpt_new != null) return k.jlpt_new;
+  if (k.jlpt_old === 4) return 5;
+  if (k.jlpt_old === 3) return 4;
+  return null;
+}
+
 export function assemble(input: AssembleInput): { levels: LevelContent[]; report: Report; todo: Todo } {
   const hasStrokes = input.hasStrokes ?? (() => true);
   // Du plus facile (5) au plus difficile (1) : un mot prend le niveau de la première liste où il apparaît.
   const levels = [...input.levels].sort((a, b) => b - a);
   const frOf = (l: number): FrFile => input.fr[l] ?? { kanji: {}, words: {} };
-  const report: Report = { missingFr: [], missingStrokes: [], blockedWords: [], kanaOnly: 0, solo: 0 };
+  const report: Report = { missingFr: [], missingStrokes: [], blockedByLevel: [], blockedNoLevel: [], unknownFr: [], skippedRows: 0, kanaOnly: 0, solo: 0 };
   const todo: Todo = {};
   const content = new Map<number, LevelContent>();
   for (const l of levels) {
@@ -54,13 +74,17 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
 
   // Kanji : par niveau, puis par point de code, pour un ordre stable.
   const raw = input.kanjiData as Record<string, RawKanji>;
+  const overrides = input.levelOverrides ?? {};
+  const levelByChar = new Map<string, number | null>();
+  for (const c of new Set([...Object.keys(raw), ...Object.keys(overrides)]))
+    levelByChar.set(c, levelOf(c, raw[c], overrides));
   const kanjiById = new Map<string, KanjiEntry>();
   for (const l of levels) {
     const chars = Object.keys(raw)
-      .filter((c) => raw[c].jlpt_new === l)
+      .filter((c) => levelByChar.get(c) === l)
       .sort((a, b) => a.codePointAt(0)! - b.codePointAt(0)!);
     for (const c of chars) {
-      const k = raw[c];
+      const k = raw[c] ?? {};
       const fr = frOf(l).kanji[c] ?? [];
       const entry: KanjiEntry = {
         id: c,
@@ -83,7 +107,9 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
   for (const l of levels) {
     const deck = input.decks[l];
     if (deck === undefined) continue;
-    for (const row of parseDeckCsv(deck, l)) {
+    const parsed = parseDeck(deck);
+    report.skippedRows += parsed.skipped;
+    for (const row of parsed.rows) {
       const id = `${row.written}|${row.kana}`;
       if (seen.has(id)) continue;
       seen.add(id);
@@ -93,7 +119,8 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
         continue;
       }
       if (!kanji.every((c) => kanjiById.has(c))) {
-        report.blockedWords.push(id);
+        const noLevel = kanji.some((c) => !kanjiById.has(c) && levelByChar.get(c) == null);
+        (noLevel ? report.blockedNoLevel : report.blockedByLevel).push(id);
         continue;
       }
       const fr = frOf(l).words[id] ?? [];
@@ -108,6 +135,14 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
       const word: WordEntry = { id, written: row.written, kana: row.kana, level: l, fr, kanji };
       content.get(l)!.words.push(word);
     }
+  }
+
+  const known = new Set<string>(kanjiById.keys());
+  for (const l of levels) for (const id of Object.keys(todo[l].words)) known.add(id);
+  for (const l of levels) {
+    const f = frOf(l);
+    for (const id of [...Object.keys(f.kanji), ...Object.keys(f.words)])
+      if (!known.has(id)) report.unknownFr.push(`N${l} ${id}`);
   }
 
   return { levels: levels.map((l) => content.get(l)!), report, todo };

@@ -10,8 +10,8 @@ const fx = (n: string) => readFileSync(join(__dirname, 'fixtures', n), 'utf8');
 const kanjiData = JSON.parse(fx('kanji.json'));
 const decks = { 5: fx('n5.csv'), 4: fx('n4.csv') };
 const fr5: FrFile = {
-  kanji: { 日: ['jour'], 本: ['livre'], 食: ['manger'], 明: ['clair'] },
-  words: { '本|ほん': ['livre'], '食べる|たべる': ['manger'], '明日|あした': ['demain'], '明日|あす': ['demain'] },
+  kanji: { 日: ['jour'], 本: ['livre'], 食: ['manger'], 明: ['clair'], 分: ['part'] },
+  words: { '本|ほん': ['livre'], '食べる|たべる': ['manger'], '明日|あした': ['demain'], '明日|あす': ['demain'], '分かる|わかる': ['comprendre'], '旧|x': ['inconnu'] },
 };
 const fr4: FrFile = { kanji: { 映: ['refléter'] }, words: { '映画|えいが': ['film'] } };
 const run = () =>
@@ -70,8 +70,37 @@ describe('assemble', () => {
   });
   it('bloque un mot dont un kanji est d un niveau non chargé', () => {
     expect(words.some((w) => w.written === '遊ぶ')).toBe(false);
-    expect(report.blockedWords).toContain('遊ぶ|あそぶ');
+    expect(report.blockedByLevel).toContain('遊ぶ|あそぶ');
     expect(l4.words.some((w) => w.written === '時々')).toBe(false);
+  });
+  it('replie jlpt_old 4 sur le niveau 5 et rend les mots utilisables', () => {
+    expect(l5.kanji.some((k) => k.id === '分')).toBe(true);
+    expect(l5.words.find((w) => w.id === '分かる|わかる')!.kanji).toEqual(['分']);
+  });
+  it('sans niveau (même après repli) : mot dans blockedNoLevel', () => {
+    expect([...report.blockedNoLevel].sort()).toEqual(['亜鉛|あえん', '旧式|きゅうしき', '時々|ときどき']);
+    expect(report.blockedByLevel).toEqual(['遊ぶ|あそぶ']);
+    expect(words.some((w) => w.written === '旧式')).toBe(false);
+  });
+  it('la surcharge prime sur la source', () => {
+    const o = assemble({
+      kanjiData,
+      decks,
+      levels: [5, 4],
+      fr: { 5: fr5, 4: fr4 },
+      levelOverrides: { 遊: 4, 日: 4, 旧: 5 },
+    });
+    const ids = (lv: number) => o.levels.find((l) => l.level === lv)!.kanji.map((k) => k.id);
+    expect(ids(4)).toContain('遊');
+    expect(ids(4)).toContain('日');
+    expect(ids(5)).not.toContain('日');
+    expect(ids(5)).toContain('旧');
+    expect(o.report.blockedByLevel).not.toContain('遊ぶ|あそぶ');
+    expect(o.report.blockedNoLevel).toContain('亜鉛|あえん');
+  });
+  it('signale le français inconnu et les lignes écartées', () => {
+    expect(report.unknownFr).toEqual(['N5 旧|x']);
+    expect(report.skippedRows).toBe(1);
   });
   it('distingue 明日|あした et 明日|あす', () => {
     expect(words.filter((w) => w.written === '明日').map((w) => w.id).sort()).toEqual(['明日|あした', '明日|あす']);

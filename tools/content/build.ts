@@ -37,6 +37,11 @@ for (const l of levels) {
   fr[l].words ??= {};
 }
 
+const overridesPath = join(root, 'content', 'level-overrides.json');
+const levelOverrides: Record<string, number> = existsSync(overridesPath)
+  ? (readJson(overridesPath).kanji ?? {})
+  : {};
+
 const strokeDir = join(root, 'node_modules', 'hanzi-writer-data-jp');
 const strokeCache = new Map<string, StrokeData | undefined>();
 function strokesOf(c: string): StrokeData | undefined {
@@ -52,6 +57,7 @@ const { levels: built, report, todo } = assemble({
   decks,
   levels,
   fr,
+  levelOverrides,
   hasStrokes: (c) => strokesOf(c) !== undefined,
 });
 const frErrors = levels.flatMap((l) => validateFr(fr[l]).map((e) => `N${l} ${e}`));
@@ -61,19 +67,26 @@ for (const l of built) {
 }
 console.log(
   `mots d'un seul kanji : ${report.solo} ; en kana seuls : ${report.kanaOnly} ; ` +
-    `bloqués par un kanji d'un niveau non chargé : ${report.blockedWords.length}`,
+    `bloqués par un kanji d'un niveau JLPT non chargé : ${report.blockedByLevel.length} ; ` +
+    `bloqués par un kanji sans niveau : ${report.blockedNoLevel.length}`,
 );
+console.log(`lignes CSV écartées (lecture vide) : ${report.skippedRows}`);
+console.log(`entrées françaises à identifiant inconnu : ${report.unknownFr.length}`);
+if (report.blockedNoLevel.length)
+  console.log(`  sans niveau : ${report.blockedNoLevel.join(' ')}`);
+if (report.unknownFr.length) console.log(`  inconnues : ${report.unknownFr.join(' ')}`);
 console.log(`tracés manquants : ${report.missingStrokes.length} ${report.missingStrokes.join(' ')}`.trim());
 console.log(`français manquant : ${report.missingFr.length}`);
 console.log(`erreurs de français : ${frErrors.length}`);
 
-const failed = report.missingFr.length + report.missingStrokes.length + frErrors.length > 0;
+const failed = report.missingFr.length + report.missingStrokes.length + frErrors.length + report.unknownFr.length > 0;
 if (failed && !draftDir) {
   const show = (title: string, list: string[]) =>
     list.length && console.error(`\n${title} (${list.length}) :\n  ${list.join('\n  ')}`);
   show('Français manquant', report.missingFr);
   show('Tracés manquants', report.missingStrokes);
   show('Français invalide', frErrors);
+  show('Français à identifiant inconnu', report.unknownFr);
   console.error('\nConstruction refusée : rien n\'a été écrit.');
   process.exit(1);
 }

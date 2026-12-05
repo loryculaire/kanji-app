@@ -5,3 +5,5 @@ expression,reading,meaning,tags,guid
 明日,あした,tomorrow,JLPT_N5,d
 明日,あす,tomorrow (formal),JLPT_N5,e
 遊ぶ,あそぶ,to play,JLPT_N5,f
+分かる,わかる,to understand,JLPT_N5,j
+,,empty,JLPT_N5,k

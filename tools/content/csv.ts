@@ -40,21 +40,32 @@ function cleanForm(s: string): string {
     .trim();
 }
 
-export function parseDeckCsv(
-  text: string,
-  _level: Level,
-): { written: string; kana: string; en: string }[] {
+export function parseDeck(text: string): {
+  rows: { written: string; kana: string; en: string }[];
+  skipped: number;
+} {
   const [header, ...rows] = parseCsv(text);
   const col = (name: string) => header.indexOf(name);
   const [ie, ir, im] = [col('expression'), col('reading'), col('meaning')];
   const out: { written: string; kana: string; en: string }[] = [];
+  let skipped = 0;
   for (const r of rows) {
     const written = cleanForm(r[ie] ?? '');
     const kana = cleanForm(r[ir] ?? '');
-    if (!written || !kana) continue;
+    if (!written || !kana) {
+      skipped++;
+      continue;
+    }
     out.push({ written, kana, en: (r[im] ?? '').trim() });
   }
-  return out;
+  return { rows: out, skipped };
+}
+
+export function parseDeckCsv(
+  text: string,
+  _level: Level,
+): { written: string; kana: string; en: string }[] {
+  return parseDeck(text).rows;
 }
 
 /** Kanji d'une forme écrite (U+4E00–U+9FFF, sans doublons) ; « 々 » n'en est pas un. */

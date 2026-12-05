@@ -21,21 +21,25 @@ L'app est servie sous `/kanji-app/`.
 Outil en ligne de commande, indépendant de l'interface (`tools/content/`).
 
 - `npm run content:fetch` : télécharge les sources aux commits figés dans `content/sources.lock.json`, vers `content/sources/` (ignoré par git).
-- `npm run content:build -- --levels 5,4` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Sort en code 1, sans rien écrire, s'il manque du français (`content/fr/level-N.json`, absent = vide) ou un tracé, ou si le français est invalide (entrée vide, plus de 3 sens, sens de plus de 6 mots).
+- `npm run content:build -- --levels 5,4` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Sort en code 1, sans rien écrire, s'il manque du français (`content/fr/level-N.json`, absent = vide) ou un tracé, si le français est invalide (entrée vide, plus de 3 sens, sens de plus de 6 mots) ou s'il contient un identifiant absent du contenu.
 - `--draft <dossier>` : écrit dans ce dossier, tolère le français manquant et produit `todo-level-N.json` (sens anglais d'origine, par identifiant).
+
+Niveau d'un kanji : `jlpt_new` de la source ; à défaut, repli sans ambiguïté sur l'ancien classement (`jlpt_old` 4 → N5, 3 → N4) ; `content/level-overrides.json` (`{ "kanji": { "<caractère>": <niveau> } }`, vide par défaut) prime sur le reste.
+Un mot est écarté s'il est écrit en kana seuls, ou « bloqué » : par un kanji d'un niveau JLPT non chargé (`blockedByLevel`), ou par un kanji sans aucun niveau, même après repli (`blockedNoLevel`, à traiter via les surcharges).
+
+### Chiffres pour `--levels 5,4`
+
+| | N5 | N4 | Total |
+|---|---|---|---|
+| Kanji | 80 | 166 | 246 |
+| Mots (hors mots d'un seul kanji) | 211 | 127 | 338 |
+
+Mots d'un seul kanji, rattachés à leur kanji : 125. Mots en kana seuls, exclus : 277. Mots bloqués par un kanji d'un niveau non chargé : 605. Mots bloqués par un kanji sans niveau : 29 (kanji concernés : 飴椅鍵可丈醤鹸誰碗無箸貼噛嘘痩坊匂挨拶噌凄喉叱濡頃). Tracés manquants : 0. Lignes CSV écartées pour lecture vide : 2.
 
 ### Ajouter un niveau
 
-Le niveau est un paramètre : `--levels 5,4,3` suffit à charger N3 (kanji, mots, tracés), puis il faut rédiger `content/fr/level-3.json`.
-Preuve de bout en bout, `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3` (aucun fichier du dépôt modifié) :
+Le niveau est un paramètre : `--levels 5,4,3` charge N3 (kanji, mots, tracés), puis il faut rédiger `content/fr/level-3.json`.
 
-| Niveau | Kanji | Mots |
-|---|---|---|
-| N5 | 79 | 316 |
-| N4 | 166 | 314 |
-| N3 | 367 | 842 |
-
-Mots d'un seul kanji rattachés à leur kanji : 307 ; mots en kana seuls exclus : 519 ; mots bloqués par un kanji d'un niveau non chargé : 1212 ; tracés manquants : 0.
-Avec N5 et N4 seuls : 245 kanji, 331 mots, 124 mots d'un seul kanji, 277 en kana seuls, 642 bloqués.
+Preuve N3 (mesure à part, `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3`, aucun fichier du dépôt modifié) : avec N3 chargé, N5 = 80 kanji et 320 mots, N4 = 166 kanji et 317 mots, N3 = 367 kanji et 848 mots ; 310 mots d'un seul kanji, 519 en kana seuls, 1070 bloqués par niveau, 126 sans niveau ; 0 tracé manquant. Ces chiffres diffèrent de ceux de N5+N4 seuls, car charger N3 débloque des mots.
 
 La spécification est dans `docs/spec.md`.

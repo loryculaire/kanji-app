@@ -6,5 +6,7 @@
   "映": { "jlpt_new": 4, "meanings": ["Reflect", "Projection"], "readings_on": ["えい"], "readings_kun": ["うつ.る"] },
   "画": { "jlpt_new": 4, "meanings": ["Picture"], "readings_on": ["が", "かく"], "readings_kun": [] },
   "遊": { "jlpt_new": 3, "meanings": ["Play"], "readings_on": ["ゆう"], "readings_kun": ["あそ.ぶ"] },
+  "分": { "jlpt_new": null, "jlpt_old": 4, "meanings": ["Part"], "readings_on": ["ぶん"], "readings_kun": ["わ.かる"] },
+  "旧": { "jlpt_new": null, "jlpt_old": 2, "meanings": ["Old"], "readings_on": ["きゅう"], "readings_kun": [] },
   "亜": { "jlpt_new": null, "meanings": ["Asia"], "readings_on": ["あ"], "readings_kun": [] }
 }
