@@ -1,0 +1,4696 @@
+{
+ "level": 5,
+ "kanji": [
+  {
+   "id": "一",
+   "level": 5,
+   "fr": [
+    "un"
+   ],
+   "on": [
+    "イチ",
+    "イツ"
+   ],
+   "kun": [
+    "ひと-",
+    "ひと.つ"
+   ],
+   "solo": [
+    {
+     "kana": "いち",
+     "fr": [
+      "un"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "七",
+   "level": 5,
+   "fr": [
+    "sept"
+   ],
+   "on": [
+    "シチ"
+   ],
+   "kun": [
+    "なな",
+    "なな.つ",
+    "なの"
+   ],
+   "solo": [
+    {
+     "kana": "しち",
+     "fr": [
+      "sept"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "万",
+   "level": 5,
+   "fr": [
+    "dix mille"
+   ],
+   "on": [
+    "マン",
+    "バン"
+   ],
+   "kun": [
+    "よろず"
+   ],
+   "solo": [
+    {
+     "kana": "まん",
+     "fr": [
+      "dix mille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "三",
+   "level": 5,
+   "fr": [
+    "trois"
+   ],
+   "on": [
+    "サン",
+    "ゾウ"
+   ],
+   "kun": [
+    "み",
+    "み.つ",
+    "みっ.つ"
+   ],
+   "solo": [
+    {
+     "kana": "さん",
+     "fr": [
+      "trois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "上",
+   "level": 5,
+   "fr": [
+    "dessus",
+    "haut",
+    "monter"
+   ],
+   "on": [
+    "ジョウ",
+    "ショウ",
+    "シャン"
+   ],
+   "kun": [
+    "うえ",
+    "-うえ",
+    "うわ-",
+    "かみ",
+    "あ.げる",
+    "-あ.げる",
+    "あ.がる",
+    "-あ.がる",
+    "あ.がり",
+    "-あ.がり",
+    "のぼ.る",
+    "のぼ.り",
+    "のぼ.せる",
+    "のぼ.す",
+    "たてまつ.る"
+   ],
+   "solo": [
+    {
+     "kana": "うえ",
+     "fr": [
+      "dessus",
+      "en haut",
+      "sur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "下",
+   "level": 5,
+   "fr": [
+    "dessous",
+    "bas",
+    "descendre"
+   ],
+   "on": [
+    "カ",
+    "ゲ"
+   ],
+   "kun": [
+    "した",
+    "しも",
+    "もと",
+    "さ.げる",
+    "さ.がる",
+    "くだ.る",
+    "くだ.り",
+    "くだ.す",
+    "-くだ.す",
+    "くだ.さる",
+    "お.ろす",
+    "お.りる"
+   ],
+   "solo": [
+    {
+     "kana": "した",
+     "fr": [
+      "dessous",
+      "en bas",
+      "sous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "中",
+   "level": 5,
+   "fr": [
+    "milieu",
+    "intérieur",
+    "centre"
+   ],
+   "on": [
+    "チュウ"
+   ],
+   "kun": [
+    "なか",
+    "うち",
+    "あた.る"
+   ],
+   "solo": [
+    {
+     "kana": "じゅう",
+     "fr": [
+      "tout au long de",
+      "dans tout (suffixe)"
+     ]
+    },
+    {
+     "kana": "ちゅう",
+     "fr": [
+      "en cours de",
+      "pendant"
+     ]
+    },
+    {
+     "kana": "なか",
+     "fr": [
+      "intérieur",
+      "dedans",
+      "parmi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "九",
+   "level": 5,
+   "fr": [
+    "neuf"
+   ],
+   "on": [
+    "キュウ",
+    "ク"
+   ],
+   "kun": [
+    "ここの",
+    "ここの.つ"
+   ],
+   "solo": [
+    {
+     "kana": "きゅう",
+     "fr": [
+      "neuf"
+     ]
+    },
+    {
+     "kana": "く",
+     "fr": [
+      "neuf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "二",
+   "level": 5,
+   "fr": [
+    "deux"
+   ],
+   "on": [
+    "ニ",
+    "ジ"
+   ],
+   "kun": [
+    "ふた",
+    "ふた.つ",
+    "ふたたび"
+   ],
+   "solo": [
+    {
+     "kana": "に",
+     "fr": [
+      "deux"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "五",
+   "level": 5,
+   "fr": [
+    "cinq"
+   ],
+   "on": [
+    "ゴ"
+   ],
+   "kun": [
+    "いつ",
+    "いつ.つ"
+   ],
+   "solo": [
+    {
+     "kana": "ご",
+     "fr": [
+      "cinq"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "人",
+   "level": 5,
+   "fr": [
+    "personne",
+    "être humain"
+   ],
+   "on": [
+    "ジン",
+    "ニン"
+   ],
+   "kun": [
+    "ひと",
+    "-り",
+    "-と"
+   ],
+   "solo": [
+    {
+     "kana": "じん",
+     "fr": [
+      "personne (de tel pays)",
+      "suffixe de nationalité"
+     ]
+    },
+    {
+     "kana": "にん",
+     "fr": [
+      "compteur de personnes"
+     ]
+    },
+    {
+     "kana": "ひと",
+     "fr": [
+      "personne",
+      "gens"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "今",
+   "level": 5,
+   "fr": [
+    "maintenant",
+    "présent"
+   ],
+   "on": [
+    "コン",
+    "キン"
+   ],
+   "kun": [
+    "いま"
+   ],
+   "solo": [
+    {
+     "kana": "いま",
+     "fr": [
+      "maintenant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "休",
+   "level": 5,
+   "fr": [
+    "se reposer",
+    "repos",
+    "congé"
+   ],
+   "on": [
+    "キュウ"
+   ],
+   "kun": [
+    "やす.む",
+    "やす.まる",
+    "やす.める"
+   ],
+   "solo": []
+  },
+  {
+   "id": "何",
+   "level": 5,
+   "fr": [
+    "quoi",
+    "quel"
+   ],
+   "on": [
+    "カ"
+   ],
+   "kun": [
+    "なに",
+    "なん",
+    "なに-",
+    "なん-"
+   ],
+   "solo": [
+    {
+     "kana": "なん",
+     "fr": [
+      "quoi",
+      "combien (+ compteur)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "先",
+   "level": 5,
+   "fr": [
+    "avant",
+    "devant",
+    "pointe"
+   ],
+   "on": [
+    "セン"
+   ],
+   "kun": [
+    "さき",
+    "ま.ず"
+   ],
+   "solo": [
+    {
+     "kana": "さき",
+     "fr": [
+      "bout, pointe",
+      "devant",
+      "avenir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "入",
+   "level": 5,
+   "fr": [
+    "entrer",
+    "insérer"
+   ],
+   "on": [
+    "ニュウ",
+    "ジュ"
+   ],
+   "kun": [
+    "い.る",
+    "-い.る",
+    "-い.り",
+    "い.れる",
+    "-い.れ",
+    "はい.る"
+   ],
+   "solo": []
+  },
+  {
+   "id": "八",
+   "level": 5,
+   "fr": [
+    "huit"
+   ],
+   "on": [
+    "ハチ"
+   ],
+   "kun": [
+    "や",
+    "や.つ",
+    "やっ.つ",
+    "よう"
+   ],
+   "solo": [
+    {
+     "kana": "はち",
+     "fr": [
+      "huit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "六",
+   "level": 5,
+   "fr": [
+    "six"
+   ],
+   "on": [
+    "ロク",
+    "リク"
+   ],
+   "kun": [
+    "む",
+    "む.つ",
+    "むっ.つ",
+    "むい"
+   ],
+   "solo": [
+    {
+     "kana": "ろく",
+     "fr": [
+      "six"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "円",
+   "level": 5,
+   "fr": [
+    "cercle",
+    "rond",
+    "yen"
+   ],
+   "on": [
+    "エン"
+   ],
+   "kun": [
+    "まる.い",
+    "まる",
+    "まど",
+    "まど.か",
+    "まろ.やか"
+   ],
+   "solo": [
+    {
+     "kana": "えん",
+     "fr": [
+      "yen",
+      "cercle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "出",
+   "level": 5,
+   "fr": [
+    "sortir",
+    "sortie"
+   ],
+   "on": [
+    "シュツ",
+    "スイ"
+   ],
+   "kun": [
+    "で.る",
+    "-で",
+    "だ.す",
+    "-だ.す",
+    "い.でる",
+    "い.だす"
+   ],
+   "solo": []
+  },
+  {
+   "id": "分",
+   "level": 5,
+   "fr": [
+    "diviser",
+    "minute",
+    "comprendre"
+   ],
+   "on": [
+    "ブン",
+    "フン",
+    "ブ"
+   ],
+   "kun": [
+    "わ.ける",
+    "わ.け",
+    "わ.かれる",
+    "わ.かる",
+    "わ.かつ"
+   ],
+   "solo": [
+    {
+     "kana": "ふん",
+     "fr": [
+      "minute"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "前",
+   "level": 5,
+   "fr": [
+    "devant",
+    "avant"
+   ],
+   "on": [
+    "ゼン"
+   ],
+   "kun": [
+    "まえ",
+    "-まえ"
+   ],
+   "solo": [
+    {
+     "kana": "まえ",
+     "fr": [
+      "devant",
+      "avant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "北",
+   "level": 5,
+   "fr": [
+    "nord"
+   ],
+   "on": [
+    "ホク"
+   ],
+   "kun": [
+    "きた"
+   ],
+   "solo": [
+    {
+     "kana": "きた",
+     "fr": [
+      "nord"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "十",
+   "level": 5,
+   "fr": [
+    "dix"
+   ],
+   "on": [
+    "ジュウ",
+    "ジッ",
+    "ジュッ"
+   ],
+   "kun": [
+    "とお",
+    "と"
+   ],
+   "solo": [
+    {
+     "kana": "じゅう",
+     "fr": [
+      "dix"
+     ]
+    },
+    {
+     "kana": "とお",
+     "fr": [
+      "dix"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "千",
+   "level": 5,
+   "fr": [
+    "mille"
+   ],
+   "on": [
+    "セン"
+   ],
+   "kun": [
+    "ち"
+   ],
+   "solo": [
+    {
+     "kana": "せん",
+     "fr": [
+      "mille"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "午",
+   "level": 5,
+   "fr": [
+    "midi",
+    "cheval (zodiaque)"
+   ],
+   "on": [
+    "ゴ"
+   ],
+   "kun": [
+    "うま"
+   ],
+   "solo": []
+  },
+  {
+   "id": "半",
+   "level": 5,
+   "fr": [
+    "moitié",
+    "demi"
+   ],
+   "on": [
+    "ハン"
+   ],
+   "kun": [
+    "なか.ば"
+   ],
+   "solo": [
+    {
+     "kana": "はん",
+     "fr": [
+      "demi",
+      "et demie (heure)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "南",
+   "level": 5,
+   "fr": [
+    "sud"
+   ],
+   "on": [
+    "ナン",
+    "ナ"
+   ],
+   "kun": [
+    "みなみ"
+   ],
+   "solo": [
+    {
+     "kana": "みなみ",
+     "fr": [
+      "sud"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "友",
+   "level": 5,
+   "fr": [
+    "ami"
+   ],
+   "on": [
+    "ユウ"
+   ],
+   "kun": [
+    "とも"
+   ],
+   "solo": []
+  },
+  {
+   "id": "右",
+   "level": 5,
+   "fr": [
+    "droite"
+   ],
+   "on": [
+    "ウ",
+    "ユウ"
+   ],
+   "kun": [
+    "みぎ"
+   ],
+   "solo": [
+    {
+     "kana": "みぎ",
+     "fr": [
+      "droite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "名",
+   "level": 5,
+   "fr": [
+    "nom",
+    "renommée",
+    "célèbre"
+   ],
+   "on": [
+    "メイ",
+    "ミョウ"
+   ],
+   "kun": [
+    "な",
+    "-な"
+   ],
+   "solo": []
+  },
+  {
+   "id": "四",
+   "level": 5,
+   "fr": [
+    "quatre"
+   ],
+   "on": [
+    "シ"
+   ],
+   "kun": [
+    "よ",
+    "よ.つ",
+    "よっ.つ",
+    "よん"
+   ],
+   "solo": [
+    {
+     "kana": "し",
+     "fr": [
+      "quatre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "国",
+   "level": 5,
+   "fr": [
+    "pays"
+   ],
+   "on": [
+    "コク"
+   ],
+   "kun": [
+    "くに"
+   ],
+   "solo": [
+    {
+     "kana": "くに",
+     "fr": [
+      "pays",
+      "pays natal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "土",
+   "level": 5,
+   "fr": [
+    "terre",
+    "sol"
+   ],
+   "on": [
+    "ド",
+    "ト"
+   ],
+   "kun": [
+    "つち"
+   ],
+   "solo": []
+  },
+  {
+   "id": "外",
+   "level": 5,
+   "fr": [
+    "dehors",
+    "extérieur",
+    "étranger"
+   ],
+   "on": [
+    "ガイ",
+    "ゲ"
+   ],
+   "kun": [
+    "そと",
+    "ほか",
+    "はず.す",
+    "はず.れる",
+    "と-"
+   ],
+   "solo": [
+    {
+     "kana": "そと",
+     "fr": [
+      "dehors",
+      "extérieur"
+     ]
+    },
+    {
+     "kana": "ほか",
+     "fr": [
+      "autre",
+      "reste",
+      "ailleurs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "大",
+   "level": 5,
+   "fr": [
+    "grand"
+   ],
+   "on": [
+    "ダイ",
+    "タイ"
+   ],
+   "kun": [
+    "おお-",
+    "おお.きい",
+    "-おお.いに"
+   ],
+   "solo": []
+  },
+  {
+   "id": "天",
+   "level": 5,
+   "fr": [
+    "ciel",
+    "céleste"
+   ],
+   "on": [
+    "テン"
+   ],
+   "kun": [
+    "あまつ",
+    "あめ",
+    "あま-"
+   ],
+   "solo": []
+  },
+  {
+   "id": "女",
+   "level": 5,
+   "fr": [
+    "femme",
+    "féminin"
+   ],
+   "on": [
+    "ジョ",
+    "ニョ",
+    "ニョウ"
+   ],
+   "kun": [
+    "おんな",
+    "め"
+   ],
+   "solo": [
+    {
+     "kana": "おんな",
+     "fr": [
+      "femme"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "子",
+   "level": 5,
+   "fr": [
+    "enfant"
+   ],
+   "on": [
+    "シ",
+    "ス",
+    "ツ"
+   ],
+   "kun": [
+    "こ",
+    "-こ",
+    "ね"
+   ],
+   "solo": [
+    {
+     "kana": "こ",
+     "fr": [
+      "enfant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "学",
+   "level": 5,
+   "fr": [
+    "étude",
+    "apprendre",
+    "science"
+   ],
+   "on": [
+    "ガク"
+   ],
+   "kun": [
+    "まな.ぶ"
+   ],
+   "solo": []
+  },
+  {
+   "id": "小",
+   "level": 5,
+   "fr": [
+    "petit"
+   ],
+   "on": [
+    "ショウ"
+   ],
+   "kun": [
+    "ちい.さい",
+    "こ-",
+    "お-",
+    "さ-"
+   ],
+   "solo": []
+  },
+  {
+   "id": "山",
+   "level": 5,
+   "fr": [
+    "montagne"
+   ],
+   "on": [
+    "サン",
+    "セン"
+   ],
+   "kun": [
+    "やま"
+   ],
+   "solo": [
+    {
+     "kana": "やま",
+     "fr": [
+      "montagne"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "川",
+   "level": 5,
+   "fr": [
+    "rivière"
+   ],
+   "on": [
+    "セン"
+   ],
+   "kun": [
+    "かわ"
+   ],
+   "solo": [
+    {
+     "kana": "かわ",
+     "fr": [
+      "rivière",
+      "fleuve"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "左",
+   "level": 5,
+   "fr": [
+    "gauche"
+   ],
+   "on": [
+    "サ",
+    "シャ"
+   ],
+   "kun": [
+    "ひだり"
+   ],
+   "solo": [
+    {
+     "kana": "ひだり",
+     "fr": [
+      "gauche"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "年",
+   "level": 5,
+   "fr": [
+    "année",
+    "an",
+    "âge"
+   ],
+   "on": [
+    "ネン"
+   ],
+   "kun": [
+    "とし"
+   ],
+   "solo": [
+    {
+     "kana": "とし",
+     "fr": [
+      "année",
+      "âge"
+     ]
+    },
+    {
+     "kana": "ねん",
+     "fr": [
+      "année (dans une date)",
+      "an (durée)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "後",
+   "level": 5,
+   "fr": [
+    "après",
+    "derrière",
+    "plus tard"
+   ],
+   "on": [
+    "ゴ",
+    "コウ"
+   ],
+   "kun": [
+    "のち",
+    "うし.ろ",
+    "うしろ",
+    "あと",
+    "おく.れる"
+   ],
+   "solo": [
+    {
+     "kana": "あと",
+     "fr": [
+      "après",
+      "plus tard",
+      "reste"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "日",
+   "level": 5,
+   "fr": [
+    "jour",
+    "soleil",
+    "Japon"
+   ],
+   "on": [
+    "ニチ",
+    "ジツ"
+   ],
+   "kun": [
+    "ひ",
+    "-び",
+    "-か"
+   ],
+   "solo": [
+    {
+     "kana": "にち",
+     "fr": [
+      "jour (dans une date)",
+      "jour (durée)"
+     ]
+    },
+    {
+     "kana": "ひ",
+     "fr": [
+      "jour",
+      "soleil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "時",
+   "level": 5,
+   "fr": [
+    "temps",
+    "heure",
+    "moment"
+   ],
+   "on": [
+    "ジ"
+   ],
+   "kun": [
+    "とき",
+    "-どき"
+   ],
+   "solo": [
+    {
+     "kana": "じ",
+     "fr": [
+      "heure (dans l'heure qu'il est)"
+     ]
+    },
+    {
+     "kana": "とき",
+     "fr": [
+      "moment",
+      "quand, lorsque"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "書",
+   "level": 5,
+   "fr": [
+    "écrire",
+    "écrit",
+    "calligraphie"
+   ],
+   "on": [
+    "ショ"
+   ],
+   "kun": [
+    "か.く",
+    "-が.き",
+    "-がき"
+   ],
+   "solo": []
+  },
+  {
+   "id": "月",
+   "level": 5,
+   "fr": [
+    "lune",
+    "mois"
+   ],
+   "on": [
+    "ゲツ",
+    "ガツ"
+   ],
+   "kun": [
+    "つき"
+   ],
+   "solo": [
+    {
+     "kana": "がつ",
+     "fr": [
+      "mois (dans une date)"
+     ]
+    },
+    {
+     "kana": "つき",
+     "fr": [
+      "lune",
+      "mois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "木",
+   "level": 5,
+   "fr": [
+    "arbre",
+    "bois"
+   ],
+   "on": [
+    "ボク",
+    "モク"
+   ],
+   "kun": [
+    "き",
+    "こ-"
+   ],
+   "solo": [
+    {
+     "kana": "き",
+     "fr": [
+      "arbre",
+      "bois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "本",
+   "level": 5,
+   "fr": [
+    "livre",
+    "origine",
+    "principal"
+   ],
+   "on": [
+    "ホン"
+   ],
+   "kun": [
+    "もと"
+   ],
+   "solo": [
+    {
+     "kana": "ほん",
+     "fr": [
+      "livre"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "来",
+   "level": 5,
+   "fr": [
+    "venir",
+    "prochain"
+   ],
+   "on": [
+    "ライ",
+    "タイ"
+   ],
+   "kun": [
+    "く.る",
+    "きた.る",
+    "きた.す",
+    "き.たす",
+    "き.たる",
+    "き",
+    "こ"
+   ],
+   "solo": []
+  },
+  {
+   "id": "東",
+   "level": 5,
+   "fr": [
+    "est (point cardinal)",
+    "orient"
+   ],
+   "on": [
+    "トウ"
+   ],
+   "kun": [
+    "ひがし"
+   ],
+   "solo": [
+    {
+     "kana": "ひがし",
+     "fr": [
+      "est (point cardinal)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "校",
+   "level": 5,
+   "fr": [
+    "école"
+   ],
+   "on": [
+    "コウ",
+    "キョウ"
+   ],
+   "kun": [],
+   "solo": []
+  },
+  {
+   "id": "母",
+   "level": 5,
+   "fr": [
+    "mère"
+   ],
+   "on": [
+    "ボ"
+   ],
+   "kun": [
+    "はは",
+    "も"
+   ],
+   "solo": [
+    {
+     "kana": "はは",
+     "fr": [
+      "ma mère",
+      "mère"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "毎",
+   "level": 5,
+   "fr": [
+    "chaque"
+   ],
+   "on": [
+    "マイ"
+   ],
+   "kun": [
+    "ごと",
+    "-ごと.に"
+   ],
+   "solo": []
+  },
+  {
+   "id": "気",
+   "level": 5,
+   "fr": [
+    "esprit",
+    "air",
+    "humeur"
+   ],
+   "on": [
+    "キ",
+    "ケ"
+   ],
+   "kun": [
+    "いき"
+   ],
+   "solo": [
+    {
+     "kana": "き",
+     "fr": [
+      "esprit",
+      "humeur",
+      "attention"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "水",
+   "level": 5,
+   "fr": [
+    "eau"
+   ],
+   "on": [
+    "スイ"
+   ],
+   "kun": [
+    "みず",
+    "みず-"
+   ],
+   "solo": [
+    {
+     "kana": "みず",
+     "fr": [
+      "eau",
+      "eau froide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "火",
+   "level": 5,
+   "fr": [
+    "feu"
+   ],
+   "on": [
+    "カ"
+   ],
+   "kun": [
+    "ひ",
+    "-び",
+    "ほ-"
+   ],
+   "solo": [
+    {
+     "kana": "ひ",
+     "fr": [
+      "feu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "父",
+   "level": 5,
+   "fr": [
+    "père"
+   ],
+   "on": [
+    "フ"
+   ],
+   "kun": [
+    "ちち"
+   ],
+   "solo": [
+    {
+     "kana": "ちち",
+     "fr": [
+      "mon père",
+      "père"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "生",
+   "level": 5,
+   "fr": [
+    "vie",
+    "naître",
+    "cru"
+   ],
+   "on": [
+    "セイ",
+    "ショウ"
+   ],
+   "kun": [
+    "い.きる",
+    "い.かす",
+    "い.ける",
+    "う.まれる",
+    "うま.れる",
+    "う.まれ",
+    "うまれ",
+    "う.む",
+    "お.う",
+    "は.える",
+    "は.やす",
+    "き",
+    "なま",
+    "なま-",
+    "な.る",
+    "な.す",
+    "む.す",
+    "-う"
+   ],
+   "solo": []
+  },
+  {
+   "id": "男",
+   "level": 5,
+   "fr": [
+    "homme",
+    "masculin"
+   ],
+   "on": [
+    "ダン",
+    "ナン"
+   ],
+   "kun": [
+    "おとこ",
+    "お"
+   ],
+   "solo": [
+    {
+     "kana": "おとこ",
+     "fr": [
+      "homme"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "白",
+   "level": 5,
+   "fr": [
+    "blanc"
+   ],
+   "on": [
+    "ハク",
+    "ビャク"
+   ],
+   "kun": [
+    "しろ",
+    "しら-",
+    "しろ.い"
+   ],
+   "solo": [
+    {
+     "kana": "しろ",
+     "fr": [
+      "blanc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "百",
+   "level": 5,
+   "fr": [
+    "cent"
+   ],
+   "on": [
+    "ヒャク",
+    "ビャク"
+   ],
+   "kun": [
+    "もも"
+   ],
+   "solo": [
+    {
+     "kana": "ひゃく",
+     "fr": [
+      "cent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "聞",
+   "level": 5,
+   "fr": [
+    "entendre",
+    "écouter",
+    "demander"
+   ],
+   "on": [
+    "ブン",
+    "モン"
+   ],
+   "kun": [
+    "き.く",
+    "き.こえる"
+   ],
+   "solo": []
+  },
+  {
+   "id": "行",
+   "level": 5,
+   "fr": [
+    "aller",
+    "accomplir",
+    "ligne"
+   ],
+   "on": [
+    "コウ",
+    "ギョウ",
+    "アン"
+   ],
+   "kun": [
+    "い.く",
+    "ゆ.く",
+    "-ゆ.き",
+    "-ゆき",
+    "-い.き",
+    "-いき",
+    "おこな.う",
+    "おこ.なう"
+   ],
+   "solo": []
+  },
+  {
+   "id": "西",
+   "level": 5,
+   "fr": [
+    "ouest"
+   ],
+   "on": [
+    "セイ",
+    "サイ",
+    "ス"
+   ],
+   "kun": [
+    "にし"
+   ],
+   "solo": [
+    {
+     "kana": "にし",
+     "fr": [
+      "ouest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "見",
+   "level": 5,
+   "fr": [
+    "voir",
+    "regarder",
+    "opinion"
+   ],
+   "on": [
+    "ケン"
+   ],
+   "kun": [
+    "み.る",
+    "み.える",
+    "み.せる"
+   ],
+   "solo": []
+  },
+  {
+   "id": "話",
+   "level": 5,
+   "fr": [
+    "parler",
+    "conversation",
+    "histoire"
+   ],
+   "on": [
+    "ワ"
+   ],
+   "kun": [
+    "はな.す",
+    "はなし"
+   ],
+   "solo": [
+    {
+     "kana": "はなし",
+     "fr": [
+      "conversation",
+      "histoire",
+      "propos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "語",
+   "level": 5,
+   "fr": [
+    "langue",
+    "mot",
+    "raconter"
+   ],
+   "on": [
+    "ゴ"
+   ],
+   "kun": [
+    "かた.る",
+    "かた.らう"
+   ],
+   "solo": [
+    {
+     "kana": "ご",
+     "fr": [
+      "langue (suffixe)",
+      "mot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "読",
+   "level": 5,
+   "fr": [
+    "lire"
+   ],
+   "on": [
+    "ドク",
+    "トク",
+    "トウ"
+   ],
+   "kun": [
+    "よ.む",
+    "-よ.み"
+   ],
+   "solo": []
+  },
+  {
+   "id": "車",
+   "level": 5,
+   "fr": [
+    "voiture",
+    "véhicule",
+    "roue"
+   ],
+   "on": [
+    "シャ"
+   ],
+   "kun": [
+    "くるま"
+   ],
+   "solo": [
+    {
+     "kana": "くるま",
+     "fr": [
+      "voiture",
+      "véhicule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "金",
+   "level": 5,
+   "fr": [
+    "or",
+    "argent (monnaie)",
+    "métal"
+   ],
+   "on": [
+    "キン",
+    "コン",
+    "ゴン"
+   ],
+   "kun": [
+    "かね",
+    "かな-",
+    "-がね"
+   ],
+   "solo": []
+  },
+  {
+   "id": "長",
+   "level": 5,
+   "fr": [
+    "long",
+    "chef",
+    "aîné"
+   ],
+   "on": [
+    "チョウ"
+   ],
+   "kun": [
+    "なが.い",
+    "おさ"
+   ],
+   "solo": []
+  },
+  {
+   "id": "間",
+   "level": 5,
+   "fr": [
+    "intervalle",
+    "espace",
+    "entre"
+   ],
+   "on": [
+    "カン",
+    "ケン"
+   ],
+   "kun": [
+    "あいだ",
+    "ま",
+    "あい"
+   ],
+   "solo": [
+    {
+     "kana": "あいだ",
+     "fr": [
+      "intervalle",
+      "entre",
+      "pendant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "雨",
+   "level": 5,
+   "fr": [
+    "pluie"
+   ],
+   "on": [
+    "ウ"
+   ],
+   "kun": [
+    "あめ",
+    "あま-",
+    "-さめ"
+   ],
+   "solo": [
+    {
+     "kana": "あめ",
+     "fr": [
+      "pluie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "電",
+   "level": 5,
+   "fr": [
+    "électricité"
+   ],
+   "on": [
+    "デン"
+   ],
+   "kun": [],
+   "solo": []
+  },
+  {
+   "id": "食",
+   "level": 5,
+   "fr": [
+    "manger",
+    "nourriture",
+    "repas"
+   ],
+   "on": [
+    "ショク",
+    "ジキ"
+   ],
+   "kun": [
+    "く.う",
+    "く.らう",
+    "た.べる",
+    "は.む"
+   ],
+   "solo": []
+  },
+  {
+   "id": "高",
+   "level": 5,
+   "fr": [
+    "haut",
+    "élevé",
+    "cher"
+   ],
+   "on": [
+    "コウ"
+   ],
+   "kun": [
+    "たか.い",
+    "たか",
+    "-だか",
+    "たか.まる",
+    "たか.める"
+   ],
+   "solo": []
+  }
+ ],
+ "words": [
+  {
+   "id": "会う|あう",
+   "written": "会う",
+   "kana": "あう",
+   "level": 5,
+   "fr": [
+    "rencontrer",
+    "voir (qqn)"
+   ],
+   "kanji": [
+    "会"
+   ]
+  },
+  {
+   "id": "青い|あおい",
+   "written": "青い",
+   "kana": "あおい",
+   "level": 5,
+   "fr": [
+    "bleu",
+    "vert (feu, végétation)",
+    "pâle"
+   ],
+   "kanji": [
+    "青"
+   ]
+  },
+  {
+   "id": "赤い|あかい",
+   "written": "赤い",
+   "kana": "あかい",
+   "level": 5,
+   "fr": [
+    "rouge"
+   ],
+   "kanji": [
+    "赤"
+   ]
+  },
+  {
+   "id": "明るい|あかるい",
+   "written": "明るい",
+   "kana": "あかるい",
+   "level": 5,
+   "fr": [
+    "lumineux",
+    "clair",
+    "gai"
+   ],
+   "kanji": [
+    "明"
+   ]
+  },
+  {
+   "id": "開く|あく",
+   "written": "開く",
+   "kana": "あく",
+   "level": 5,
+   "fr": [
+    "s'ouvrir"
+   ],
+   "kanji": [
+    "開"
+   ]
+  },
+  {
+   "id": "開ける|あける",
+   "written": "開ける",
+   "kana": "あける",
+   "level": 5,
+   "fr": [
+    "ouvrir (qqch)"
+   ],
+   "kanji": [
+    "開"
+   ]
+  },
+  {
+   "id": "上げる|あげる",
+   "written": "上げる",
+   "kana": "あげる",
+   "level": 5,
+   "fr": [
+    "lever",
+    "élever",
+    "donner"
+   ],
+   "kanji": [
+    "上"
+   ]
+  },
+  {
+   "id": "明後日|あさって",
+   "written": "明後日",
+   "kana": "あさって",
+   "level": 5,
+   "fr": [
+    "après-demain"
+   ],
+   "kanji": [
+    "明",
+    "後",
+    "日"
+   ]
+  },
+  {
+   "id": "明日|あした",
+   "written": "明日",
+   "kana": "あした",
+   "level": 5,
+   "fr": [
+    "demain"
+   ],
+   "kanji": [
+    "明",
+    "日"
+   ]
+  },
+  {
+   "id": "新しい|あたらしい",
+   "written": "新しい",
+   "kana": "あたらしい",
+   "level": 5,
+   "fr": [
+    "nouveau",
+    "neuf",
+    "frais"
+   ],
+   "kanji": [
+    "新"
+   ]
+  },
+  {
+   "id": "有る|ある",
+   "written": "有る",
+   "kana": "ある",
+   "level": 5,
+   "fr": [
+    "y avoir",
+    "exister (choses)",
+    "avoir"
+   ],
+   "kanji": [
+    "有"
+   ]
+  },
+  {
+   "id": "歩く|あるく",
+   "written": "歩く",
+   "kana": "あるく",
+   "level": 5,
+   "fr": [
+    "marcher"
+   ],
+   "kanji": [
+    "歩"
+   ]
+  },
+  {
+   "id": "言う|いう",
+   "written": "言う",
+   "kana": "いう",
+   "level": 5,
+   "fr": [
+    "dire"
+   ],
+   "kanji": [
+    "言"
+   ]
+  },
+  {
+   "id": "行く|いく",
+   "written": "行く",
+   "kana": "いく",
+   "level": 5,
+   "fr": [
+    "aller"
+   ],
+   "kanji": [
+    "行"
+   ]
+  },
+  {
+   "id": "医者|いしゃ",
+   "written": "医者",
+   "kana": "いしゃ",
+   "level": 5,
+   "fr": [
+    "médecin"
+   ],
+   "kanji": [
+    "医",
+    "者"
+   ]
+  },
+  {
+   "id": "一日|いちにち",
+   "written": "一日",
+   "kana": "いちにち",
+   "level": 5,
+   "fr": [
+    "une journée",
+    "toute la journée"
+   ],
+   "kanji": [
+    "一",
+    "日"
+   ]
+  },
+  {
+   "id": "五日|いつか",
+   "written": "五日",
+   "kana": "いつか",
+   "level": 5,
+   "fr": [
+    "le 5 du mois",
+    "cinq jours"
+   ],
+   "kanji": [
+    "五",
+    "日"
+   ]
+  },
+  {
+   "id": "五つ|いつつ",
+   "written": "五つ",
+   "kana": "いつつ",
+   "level": 5,
+   "fr": [
+    "cinq (choses)"
+   ],
+   "kanji": [
+    "五"
+   ]
+  },
+  {
+   "id": "意味|いみ",
+   "written": "意味",
+   "kana": "いみ",
+   "level": 5,
+   "fr": [
+    "sens",
+    "signification"
+   ],
+   "kanji": [
+    "意",
+    "味"
+   ]
+  },
+  {
+   "id": "入口|いりぐち",
+   "written": "入口",
+   "kana": "いりぐち",
+   "level": 5,
+   "fr": [
+    "entrée"
+   ],
+   "kanji": [
+    "入",
+    "口"
+   ]
+  },
+  {
+   "id": "入れる|いれる",
+   "written": "入れる",
+   "kana": "いれる",
+   "level": 5,
+   "fr": [
+    "mettre dans",
+    "insérer",
+    "faire entrer"
+   ],
+   "kanji": [
+    "入"
+   ]
+  },
+  {
+   "id": "色々|いろいろ",
+   "written": "色々",
+   "kana": "いろいろ",
+   "level": 5,
+   "fr": [
+    "divers",
+    "toutes sortes de"
+   ],
+   "kanji": [
+    "色"
+   ]
+  },
+  {
+   "id": "後ろ|うしろ",
+   "written": "後ろ",
+   "kana": "うしろ",
+   "level": 5,
+   "fr": [
+    "derrière",
+    "arrière"
+   ],
+   "kanji": [
+    "後"
+   ]
+  },
+  {
+   "id": "歌う|うたう",
+   "written": "歌う",
+   "kana": "うたう",
+   "level": 5,
+   "fr": [
+    "chanter"
+   ],
+   "kanji": [
+    "歌"
+   ]
+  },
+  {
+   "id": "生まれる|うまれる",
+   "written": "生まれる",
+   "kana": "うまれる",
+   "level": 5,
+   "fr": [
+    "naître"
+   ],
+   "kanji": [
+    "生"
+   ]
+  },
+  {
+   "id": "売る|うる",
+   "written": "売る",
+   "kana": "うる",
+   "level": 5,
+   "fr": [
+    "vendre"
+   ],
+   "kanji": [
+    "売"
+   ]
+  },
+  {
+   "id": "上着|うわぎ",
+   "written": "上着",
+   "kana": "うわぎ",
+   "level": 5,
+   "fr": [
+    "veste",
+    "manteau"
+   ],
+   "kanji": [
+    "上",
+    "着"
+   ]
+  },
+  {
+   "id": "映画|えいが",
+   "written": "映画",
+   "kana": "えいが",
+   "level": 5,
+   "fr": [
+    "film",
+    "cinéma"
+   ],
+   "kanji": [
+    "映",
+    "画"
+   ]
+  },
+  {
+   "id": "映画館|えいがかん",
+   "written": "映画館",
+   "kana": "えいがかん",
+   "level": 5,
+   "fr": [
+    "cinéma (salle)"
+   ],
+   "kanji": [
+    "映",
+    "画",
+    "館"
+   ]
+  },
+  {
+   "id": "英語|えいご",
+   "written": "英語",
+   "kana": "えいご",
+   "level": 5,
+   "fr": [
+    "anglais (langue)"
+   ],
+   "kanji": [
+    "英",
+    "語"
+   ]
+  },
+  {
+   "id": "多い|おおい",
+   "written": "多い",
+   "kana": "おおい",
+   "level": 5,
+   "fr": [
+    "nombreux",
+    "beaucoup"
+   ],
+   "kanji": [
+    "多"
+   ]
+  },
+  {
+   "id": "大きい|おおきい",
+   "written": "大きい",
+   "kana": "おおきい",
+   "level": 5,
+   "fr": [
+    "grand",
+    "gros"
+   ],
+   "kanji": [
+    "大"
+   ]
+  },
+  {
+   "id": "大きな|おおきな",
+   "written": "大きな",
+   "kana": "おおきな",
+   "level": 5,
+   "fr": [
+    "grand",
+    "gros"
+   ],
+   "kanji": [
+    "大"
+   ]
+  },
+  {
+   "id": "お母さん|おかあさん",
+   "written": "お母さん",
+   "kana": "おかあさん",
+   "level": 5,
+   "fr": [
+    "mère",
+    "maman"
+   ],
+   "kanji": [
+    "母"
+   ]
+  },
+  {
+   "id": "お金|おかね",
+   "written": "お金",
+   "kana": "おかね",
+   "level": 5,
+   "fr": [
+    "argent"
+   ],
+   "kanji": [
+    "金"
+   ]
+  },
+  {
+   "id": "起きる|おきる",
+   "written": "起きる",
+   "kana": "おきる",
+   "level": 5,
+   "fr": [
+    "se lever",
+    "se réveiller",
+    "se produire"
+   ],
+   "kanji": [
+    "起"
+   ]
+  },
+  {
+   "id": "教える|おしえる",
+   "written": "教える",
+   "kana": "おしえる",
+   "level": 5,
+   "fr": [
+    "enseigner",
+    "apprendre (à qqn)",
+    "indiquer"
+   ],
+   "kanji": [
+    "教"
+   ]
+  },
+  {
+   "id": "お茶|おちゃ",
+   "written": "お茶",
+   "kana": "おちゃ",
+   "level": 5,
+   "fr": [
+    "thé",
+    "thé vert"
+   ],
+   "kanji": [
+    "茶"
+   ]
+  },
+  {
+   "id": "お父さん|おとうさん",
+   "written": "お父さん",
+   "kana": "おとうさん",
+   "level": 5,
+   "fr": [
+    "père",
+    "papa"
+   ],
+   "kanji": [
+    "父"
+   ]
+  },
+  {
+   "id": "男の子|おとこのこ",
+   "written": "男の子",
+   "kana": "おとこのこ",
+   "level": 5,
+   "fr": [
+    "garçon"
+   ],
+   "kanji": [
+    "男",
+    "子"
+   ]
+  },
+  {
+   "id": "大人|おとな",
+   "written": "大人",
+   "kana": "おとな",
+   "level": 5,
+   "fr": [
+    "adulte"
+   ],
+   "kanji": [
+    "大",
+    "人"
+   ]
+  },
+  {
+   "id": "同じ|おなじ",
+   "written": "同じ",
+   "kana": "おなじ",
+   "level": 5,
+   "fr": [
+    "même",
+    "identique",
+    "pareil"
+   ],
+   "kanji": [
+    "同"
+   ]
+  },
+  {
+   "id": "お兄さん|おにいさん",
+   "written": "お兄さん",
+   "kana": "おにいさん",
+   "level": 5,
+   "fr": [
+    "grand frère",
+    "frère aîné"
+   ],
+   "kanji": [
+    "兄"
+   ]
+  },
+  {
+   "id": "お姉さん|おねえさん",
+   "written": "お姉さん",
+   "kana": "おねえさん",
+   "level": 5,
+   "fr": [
+    "grande sœur",
+    "sœur aînée"
+   ],
+   "kanji": [
+    "姉"
+   ]
+  },
+  {
+   "id": "重い|おもい",
+   "written": "重い",
+   "kana": "おもい",
+   "level": 5,
+   "fr": [
+    "lourd",
+    "grave"
+   ],
+   "kanji": [
+    "重"
+   ]
+  },
+  {
+   "id": "終る|おわる",
+   "written": "終る",
+   "kana": "おわる",
+   "level": 5,
+   "fr": [
+    "se terminer",
+    "finir"
+   ],
+   "kanji": [
+    "終"
+   ]
+  },
+  {
+   "id": "音楽|おんがく",
+   "written": "音楽",
+   "kana": "おんがく",
+   "level": 5,
+   "fr": [
+    "musique"
+   ],
+   "kanji": [
+    "音",
+    "楽"
+   ]
+  },
+  {
+   "id": "女の子|おんなのこ",
+   "written": "女の子",
+   "kana": "おんなのこ",
+   "level": 5,
+   "fr": [
+    "fille",
+    "petite fille"
+   ],
+   "kanji": [
+    "女",
+    "子"
+   ]
+  },
+  {
+   "id": "外国|がいこく",
+   "written": "外国",
+   "kana": "がいこく",
+   "level": 5,
+   "fr": [
+    "pays étranger",
+    "étranger"
+   ],
+   "kanji": [
+    "外",
+    "国"
+   ]
+  },
+  {
+   "id": "外国人|がいこくじん",
+   "written": "外国人",
+   "kana": "がいこくじん",
+   "level": 5,
+   "fr": [
+    "étranger (personne)"
+   ],
+   "kanji": [
+    "外",
+    "国",
+    "人"
+   ]
+  },
+  {
+   "id": "会社|かいしゃ",
+   "written": "会社",
+   "kana": "かいしゃ",
+   "level": 5,
+   "fr": [
+    "entreprise",
+    "société"
+   ],
+   "kanji": [
+    "会",
+    "社"
+   ]
+  },
+  {
+   "id": "買い物|かいもの",
+   "written": "買い物",
+   "kana": "かいもの",
+   "level": 5,
+   "fr": [
+    "courses",
+    "achats"
+   ],
+   "kanji": [
+    "買",
+    "物"
+   ]
+  },
+  {
+   "id": "買う|かう",
+   "written": "買う",
+   "kana": "かう",
+   "level": 5,
+   "fr": [
+    "acheter"
+   ],
+   "kanji": [
+    "買"
+   ]
+  },
+  {
+   "id": "帰る|かえる",
+   "written": "帰る",
+   "kana": "かえる",
+   "level": 5,
+   "fr": [
+    "rentrer",
+    "retourner chez soi"
+   ],
+   "kanji": [
+    "帰"
+   ]
+  },
+  {
+   "id": "書く|かく",
+   "written": "書く",
+   "kana": "かく",
+   "level": 5,
+   "fr": [
+    "écrire"
+   ],
+   "kanji": [
+    "書"
+   ]
+  },
+  {
+   "id": "学生|がくせい",
+   "written": "学生",
+   "kana": "がくせい",
+   "level": 5,
+   "fr": [
+    "étudiant",
+    "élève"
+   ],
+   "kanji": [
+    "学",
+    "生"
+   ]
+  },
+  {
+   "id": "か月|かげつ",
+   "written": "か月",
+   "kana": "かげつ",
+   "level": 5,
+   "fr": [
+    "mois (durée)"
+   ],
+   "kanji": [
+    "月"
+   ]
+  },
+  {
+   "id": "貸す|かす",
+   "written": "貸す",
+   "kana": "かす",
+   "level": 5,
+   "fr": [
+    "prêter",
+    "louer (à qqn)"
+   ],
+   "kanji": [
+    "貸"
+   ]
+  },
+  {
+   "id": "家族|かぞく",
+   "written": "家族",
+   "kana": "かぞく",
+   "level": 5,
+   "fr": [
+    "famille"
+   ],
+   "kanji": [
+    "家",
+    "族"
+   ]
+  },
+  {
+   "id": "学校|がっこう",
+   "written": "学校",
+   "kana": "がっこう",
+   "level": 5,
+   "fr": [
+    "école"
+   ],
+   "kanji": [
+    "学",
+    "校"
+   ]
+  },
+  {
+   "id": "火曜日|かようび",
+   "written": "火曜日",
+   "kana": "かようび",
+   "level": 5,
+   "fr": [
+    "mardi"
+   ],
+   "kanji": [
+    "火",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "借りる|かりる",
+   "written": "借りる",
+   "kana": "かりる",
+   "level": 5,
+   "fr": [
+    "emprunter",
+    "louer (à qqn)"
+   ],
+   "kanji": [
+    "借"
+   ]
+  },
+  {
+   "id": "漢字|かんじ",
+   "written": "漢字",
+   "kana": "かんじ",
+   "level": 5,
+   "fr": [
+    "kanji",
+    "caractère chinois"
+   ],
+   "kanji": [
+    "漢",
+    "字"
+   ]
+  },
+  {
+   "id": "聞く|きく",
+   "written": "聞く",
+   "kana": "きく",
+   "level": 5,
+   "fr": [
+    "écouter",
+    "entendre",
+    "demander"
+   ],
+   "kanji": [
+    "聞"
+   ]
+  },
+  {
+   "id": "切手|きって",
+   "written": "切手",
+   "kana": "きって",
+   "level": 5,
+   "fr": [
+    "timbre"
+   ],
+   "kanji": [
+    "切",
+    "手"
+   ]
+  },
+  {
+   "id": "牛肉|ぎゅうにく",
+   "written": "牛肉",
+   "kana": "ぎゅうにく",
+   "level": 5,
+   "fr": [
+    "bœuf (viande)"
+   ],
+   "kanji": [
+    "牛",
+    "肉"
+   ]
+  },
+  {
+   "id": "今日|きょう",
+   "written": "今日",
+   "kana": "きょう",
+   "level": 5,
+   "fr": [
+    "aujourd'hui"
+   ],
+   "kanji": [
+    "今",
+    "日"
+   ]
+  },
+  {
+   "id": "教室|きょうしつ",
+   "written": "教室",
+   "kana": "きょうしつ",
+   "level": 5,
+   "fr": [
+    "salle de classe"
+   ],
+   "kanji": [
+    "教",
+    "室"
+   ]
+  },
+  {
+   "id": "兄弟|きょうだい",
+   "written": "兄弟",
+   "kana": "きょうだい",
+   "level": 5,
+   "fr": [
+    "frères et sœurs",
+    "frères"
+   ],
+   "kanji": [
+    "兄",
+    "弟"
+   ]
+  },
+  {
+   "id": "去年|きょねん",
+   "written": "去年",
+   "kana": "きょねん",
+   "level": 5,
+   "fr": [
+    "l'année dernière"
+   ],
+   "kanji": [
+    "去",
+    "年"
+   ]
+  },
+  {
+   "id": "切る|きる",
+   "written": "切る",
+   "kana": "きる",
+   "level": 5,
+   "fr": [
+    "couper",
+    "raccrocher (téléphone)"
+   ],
+   "kanji": [
+    "切"
+   ]
+  },
+  {
+   "id": "着る|きる",
+   "written": "着る",
+   "kana": "きる",
+   "level": 5,
+   "fr": [
+    "porter (un vêtement)",
+    "mettre (haut du corps)"
+   ],
+   "kanji": [
+    "着"
+   ]
+  },
+  {
+   "id": "銀行|ぎんこう",
+   "written": "銀行",
+   "kana": "ぎんこう",
+   "level": 5,
+   "fr": [
+    "banque"
+   ],
+   "kanji": [
+    "銀",
+    "行"
+   ]
+  },
+  {
+   "id": "金曜日|きんようび",
+   "written": "金曜日",
+   "kana": "きんようび",
+   "level": 5,
+   "fr": [
+    "vendredi"
+   ],
+   "kanji": [
+    "金",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "下さい|ください",
+   "written": "下さい",
+   "kana": "ください",
+   "level": 5,
+   "fr": [
+    "donnez-moi",
+    "veuillez (après forme en te)"
+   ],
+   "kanji": [
+    "下"
+   ]
+  },
+  {
+   "id": "来る|くる",
+   "written": "来る",
+   "kana": "くる",
+   "level": 5,
+   "fr": [
+    "venir"
+   ],
+   "kanji": [
+    "来"
+   ]
+  },
+  {
+   "id": "黒い|くろい",
+   "written": "黒い",
+   "kana": "くろい",
+   "level": 5,
+   "fr": [
+    "noir",
+    "sombre"
+   ],
+   "kanji": [
+    "黒"
+   ]
+  },
+  {
+   "id": "今朝|けさ",
+   "written": "今朝",
+   "kana": "けさ",
+   "level": 5,
+   "fr": [
+    "ce matin"
+   ],
+   "kanji": [
+    "今",
+    "朝"
+   ]
+  },
+  {
+   "id": "月曜日|げつようび",
+   "written": "月曜日",
+   "kana": "げつようび",
+   "level": 5,
+   "fr": [
+    "lundi"
+   ],
+   "kanji": [
+    "月",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "元気|げんき",
+   "written": "元気",
+   "kana": "げんき",
+   "level": 5,
+   "fr": [
+    "en forme",
+    "énergique",
+    "santé"
+   ],
+   "kanji": [
+    "元",
+    "気"
+   ]
+  },
+  {
+   "id": "午後|ごご",
+   "written": "午後",
+   "kana": "ごご",
+   "level": 5,
+   "fr": [
+    "après-midi"
+   ],
+   "kanji": [
+    "午",
+    "後"
+   ]
+  },
+  {
+   "id": "九日|ここのか",
+   "written": "九日",
+   "kana": "ここのか",
+   "level": 5,
+   "fr": [
+    "le 9 du mois",
+    "neuf jours"
+   ],
+   "kanji": [
+    "九",
+    "日"
+   ]
+  },
+  {
+   "id": "九つ|ここのつ",
+   "written": "九つ",
+   "kana": "ここのつ",
+   "level": 5,
+   "fr": [
+    "neuf (choses)"
+   ],
+   "kanji": [
+    "九"
+   ]
+  },
+  {
+   "id": "午前|ごぜん",
+   "written": "午前",
+   "kana": "ごぜん",
+   "level": 5,
+   "fr": [
+    "matin",
+    "avant midi"
+   ],
+   "kanji": [
+    "午",
+    "前"
+   ]
+  },
+  {
+   "id": "答える|こたえる",
+   "written": "答える",
+   "kana": "こたえる",
+   "level": 5,
+   "fr": [
+    "répondre"
+   ],
+   "kanji": [
+    "答"
+   ]
+  },
+  {
+   "id": "今年|ことし",
+   "written": "今年",
+   "kana": "ことし",
+   "level": 5,
+   "fr": [
+    "cette année"
+   ],
+   "kanji": [
+    "今",
+    "年"
+   ]
+  },
+  {
+   "id": "今月|こんげつ",
+   "written": "今月",
+   "kana": "こんげつ",
+   "level": 5,
+   "fr": [
+    "ce mois-ci"
+   ],
+   "kanji": [
+    "今",
+    "月"
+   ]
+  },
+  {
+   "id": "今週|こんしゅう",
+   "written": "今週",
+   "kana": "こんしゅう",
+   "level": 5,
+   "fr": [
+    "cette semaine"
+   ],
+   "kanji": [
+    "今",
+    "週"
+   ]
+  },
+  {
+   "id": "作文|さくぶん",
+   "written": "作文",
+   "kana": "さくぶん",
+   "level": 5,
+   "fr": [
+    "rédaction",
+    "composition"
+   ],
+   "kanji": [
+    "作",
+    "文"
+   ]
+  },
+  {
+   "id": "さ来年|さらいねん",
+   "written": "さ来年",
+   "kana": "さらいねん",
+   "level": 5,
+   "fr": [
+    "dans deux ans"
+   ],
+   "kanji": [
+    "来",
+    "年"
+   ]
+  },
+  {
+   "id": "時間|じかん",
+   "written": "時間",
+   "kana": "じかん",
+   "level": 5,
+   "fr": [
+    "temps",
+    "heure (durée)"
+   ],
+   "kanji": [
+    "時",
+    "間"
+   ]
+  },
+  {
+   "id": "仕事|しごと",
+   "written": "仕事",
+   "kana": "しごと",
+   "level": 5,
+   "fr": [
+    "travail",
+    "emploi"
+   ],
+   "kanji": [
+    "仕",
+    "事"
+   ]
+  },
+  {
+   "id": "質問|しつもん",
+   "written": "質問",
+   "kana": "しつもん",
+   "level": 5,
+   "fr": [
+    "question"
+   ],
+   "kanji": [
+    "質",
+    "問"
+   ]
+  },
+  {
+   "id": "自転車|じてんしゃ",
+   "written": "自転車",
+   "kana": "じてんしゃ",
+   "level": 5,
+   "fr": [
+    "vélo",
+    "bicyclette"
+   ],
+   "kanji": [
+    "自",
+    "転",
+    "車"
+   ]
+  },
+  {
+   "id": "自動車|じどうしゃ",
+   "written": "自動車",
+   "kana": "じどうしゃ",
+   "level": 5,
+   "fr": [
+    "automobile",
+    "voiture"
+   ],
+   "kanji": [
+    "自",
+    "動",
+    "車"
+   ]
+  },
+  {
+   "id": "死ぬ|しぬ",
+   "written": "死ぬ",
+   "kana": "しぬ",
+   "level": 5,
+   "fr": [
+    "mourir"
+   ],
+   "kanji": [
+    "死"
+   ]
+  },
+  {
+   "id": "自分|じぶん",
+   "written": "自分",
+   "kana": "じぶん",
+   "level": 5,
+   "fr": [
+    "soi-même",
+    "moi-même"
+   ],
+   "kanji": [
+    "自",
+    "分"
+   ]
+  },
+  {
+   "id": "写真|しゃしん",
+   "written": "写真",
+   "kana": "しゃしん",
+   "level": 5,
+   "fr": [
+    "photo",
+    "photographie"
+   ],
+   "kanji": [
+    "写",
+    "真"
+   ]
+  },
+  {
+   "id": "週間|しゅうかん",
+   "written": "週間",
+   "kana": "しゅうかん",
+   "level": 5,
+   "fr": [
+    "semaine (durée)"
+   ],
+   "kanji": [
+    "週",
+    "間"
+   ]
+  },
+  {
+   "id": "上手|じょうず",
+   "written": "上手",
+   "kana": "じょうず",
+   "level": 5,
+   "fr": [
+    "doué",
+    "habile"
+   ],
+   "kanji": [
+    "上",
+    "手"
+   ]
+  },
+  {
+   "id": "食堂|しょくどう",
+   "written": "食堂",
+   "kana": "しょくどう",
+   "level": 5,
+   "fr": [
+    "cantine",
+    "réfectoire",
+    "petit restaurant"
+   ],
+   "kanji": [
+    "食",
+    "堂"
+   ]
+  },
+  {
+   "id": "知る|しる",
+   "written": "知る",
+   "kana": "しる",
+   "level": 5,
+   "fr": [
+    "savoir",
+    "connaître"
+   ],
+   "kanji": [
+    "知"
+   ]
+  },
+  {
+   "id": "白い|しろい",
+   "written": "白い",
+   "kana": "しろい",
+   "level": 5,
+   "fr": [
+    "blanc"
+   ],
+   "kanji": [
+    "白"
+   ]
+  },
+  {
+   "id": "新聞|しんぶん",
+   "written": "新聞",
+   "kana": "しんぶん",
+   "level": 5,
+   "fr": [
+    "journal"
+   ],
+   "kanji": [
+    "新",
+    "聞"
+   ]
+  },
+  {
+   "id": "水曜日|すいようび",
+   "written": "水曜日",
+   "kana": "すいようび",
+   "level": 5,
+   "fr": [
+    "mercredi"
+   ],
+   "kanji": [
+    "水",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "少ない|すくない",
+   "written": "少ない",
+   "kana": "すくない",
+   "level": 5,
+   "fr": [
+    "peu nombreux",
+    "rare"
+   ],
+   "kanji": [
+    "少"
+   ]
+  },
+  {
+   "id": "少し|すこし",
+   "written": "少し",
+   "kana": "すこし",
+   "level": 5,
+   "fr": [
+    "un peu"
+   ],
+   "kanji": [
+    "少"
+   ]
+  },
+  {
+   "id": "住む|すむ",
+   "written": "住む",
+   "kana": "すむ",
+   "level": 5,
+   "fr": [
+    "habiter",
+    "vivre (quelque part)"
+   ],
+   "kanji": [
+    "住"
+   ]
+  },
+  {
+   "id": "先月|せんげつ",
+   "written": "先月",
+   "kana": "せんげつ",
+   "level": 5,
+   "fr": [
+    "le mois dernier"
+   ],
+   "kanji": [
+    "先",
+    "月"
+   ]
+  },
+  {
+   "id": "先週|せんしゅう",
+   "written": "先週",
+   "kana": "せんしゅう",
+   "level": 5,
+   "fr": [
+    "la semaine dernière"
+   ],
+   "kanji": [
+    "先",
+    "週"
+   ]
+  },
+  {
+   "id": "先生|せんせい",
+   "written": "先生",
+   "kana": "せんせい",
+   "level": 5,
+   "fr": [
+    "professeur",
+    "maître",
+    "docteur"
+   ],
+   "kanji": [
+    "先",
+    "生"
+   ]
+  },
+  {
+   "id": "大学|だいがく",
+   "written": "大学",
+   "kana": "だいがく",
+   "level": 5,
+   "fr": [
+    "université"
+   ],
+   "kanji": [
+    "大",
+    "学"
+   ]
+  },
+  {
+   "id": "大使館|たいしかん",
+   "written": "大使館",
+   "kana": "たいしかん",
+   "level": 5,
+   "fr": [
+    "ambassade"
+   ],
+   "kanji": [
+    "大",
+    "使",
+    "館"
+   ]
+  },
+  {
+   "id": "大切|たいせつ",
+   "written": "大切",
+   "kana": "たいせつ",
+   "level": 5,
+   "fr": [
+    "important",
+    "précieux"
+   ],
+   "kanji": [
+    "大",
+    "切"
+   ]
+  },
+  {
+   "id": "高い|たかい",
+   "written": "高い",
+   "kana": "たかい",
+   "level": 5,
+   "fr": [
+    "haut",
+    "cher",
+    "grand (taille)"
+   ],
+   "kanji": [
+    "高"
+   ]
+  },
+  {
+   "id": "出す|だす",
+   "written": "出す",
+   "kana": "だす",
+   "level": 5,
+   "fr": [
+    "sortir (qqch)",
+    "remettre",
+    "envoyer"
+   ],
+   "kanji": [
+    "出"
+   ]
+  },
+  {
+   "id": "立つ|たつ",
+   "written": "立つ",
+   "kana": "たつ",
+   "level": 5,
+   "fr": [
+    "se lever",
+    "être debout"
+   ],
+   "kanji": [
+    "立"
+   ]
+  },
+  {
+   "id": "建物|たてもの",
+   "written": "建物",
+   "kana": "たてもの",
+   "level": 5,
+   "fr": [
+    "bâtiment"
+   ],
+   "kanji": [
+    "建",
+    "物"
+   ]
+  },
+  {
+   "id": "楽しい|たのしい",
+   "written": "楽しい",
+   "kana": "たのしい",
+   "level": 5,
+   "fr": [
+    "agréable",
+    "amusant"
+   ],
+   "kanji": [
+    "楽"
+   ]
+  },
+  {
+   "id": "多分|たぶん",
+   "written": "多分",
+   "kana": "たぶん",
+   "level": 5,
+   "fr": [
+    "peut-être",
+    "probablement"
+   ],
+   "kanji": [
+    "多",
+    "分"
+   ]
+  },
+  {
+   "id": "食べ物|たべもの",
+   "written": "食べ物",
+   "kana": "たべもの",
+   "level": 5,
+   "fr": [
+    "nourriture",
+    "aliment"
+   ],
+   "kanji": [
+    "食",
+    "物"
+   ]
+  },
+  {
+   "id": "食べる|たべる",
+   "written": "食べる",
+   "kana": "たべる",
+   "level": 5,
+   "fr": [
+    "manger"
+   ],
+   "kanji": [
+    "食"
+   ]
+  },
+  {
+   "id": "小さい|ちいさい",
+   "written": "小さい",
+   "kana": "ちいさい",
+   "level": 5,
+   "fr": [
+    "petit"
+   ],
+   "kanji": [
+    "小"
+   ]
+  },
+  {
+   "id": "小さな|ちいさな",
+   "written": "小さな",
+   "kana": "ちいさな",
+   "level": 5,
+   "fr": [
+    "petit"
+   ],
+   "kanji": [
+    "小"
+   ]
+  },
+  {
+   "id": "近い|ちかい",
+   "written": "近い",
+   "kana": "ちかい",
+   "level": 5,
+   "fr": [
+    "proche",
+    "près"
+   ],
+   "kanji": [
+    "近"
+   ]
+  },
+  {
+   "id": "近く|ちかく",
+   "written": "近く",
+   "kana": "ちかく",
+   "level": 5,
+   "fr": [
+    "près de",
+    "environs",
+    "voisinage"
+   ],
+   "kanji": [
+    "近"
+   ]
+  },
+  {
+   "id": "地図|ちず",
+   "written": "地図",
+   "kana": "ちず",
+   "level": 5,
+   "fr": [
+    "carte",
+    "plan"
+   ],
+   "kanji": [
+    "地",
+    "図"
+   ]
+  },
+  {
+   "id": "茶色|ちゃいろ",
+   "written": "茶色",
+   "kana": "ちゃいろ",
+   "level": 5,
+   "fr": [
+    "marron",
+    "brun"
+   ],
+   "kanji": [
+    "茶",
+    "色"
+   ]
+  },
+  {
+   "id": "一日|ついたち",
+   "written": "一日",
+   "kana": "ついたち",
+   "level": 5,
+   "fr": [
+    "le 1er du mois"
+   ],
+   "kanji": [
+    "一",
+    "日"
+   ]
+  },
+  {
+   "id": "使う|つかう",
+   "written": "使う",
+   "kana": "つかう",
+   "level": 5,
+   "fr": [
+    "utiliser",
+    "se servir de"
+   ],
+   "kanji": [
+    "使"
+   ]
+  },
+  {
+   "id": "着く|つく",
+   "written": "着く",
+   "kana": "つく",
+   "level": 5,
+   "fr": [
+    "arriver"
+   ],
+   "kanji": [
+    "着"
+   ]
+  },
+  {
+   "id": "作る|つくる",
+   "written": "作る",
+   "kana": "つくる",
+   "level": 5,
+   "fr": [
+    "faire",
+    "fabriquer",
+    "préparer"
+   ],
+   "kanji": [
+    "作"
+   ]
+  },
+  {
+   "id": "強い|つよい",
+   "written": "強い",
+   "kana": "つよい",
+   "level": 5,
+   "fr": [
+    "fort",
+    "puissant"
+   ],
+   "kanji": [
+    "強"
+   ]
+  },
+  {
+   "id": "出かける|でかける",
+   "written": "出かける",
+   "kana": "でかける",
+   "level": 5,
+   "fr": [
+    "sortir",
+    "partir"
+   ],
+   "kanji": [
+    "出"
+   ]
+  },
+  {
+   "id": "手紙|てがみ",
+   "written": "手紙",
+   "kana": "てがみ",
+   "level": 5,
+   "fr": [
+    "lettre (courrier)"
+   ],
+   "kanji": [
+    "手",
+    "紙"
+   ]
+  },
+  {
+   "id": "出口|でぐち",
+   "written": "出口",
+   "kana": "でぐち",
+   "level": 5,
+   "fr": [
+    "sortie"
+   ],
+   "kanji": [
+    "出",
+    "口"
+   ]
+  },
+  {
+   "id": "出る|でる",
+   "written": "出る",
+   "kana": "でる",
+   "level": 5,
+   "fr": [
+    "sortir",
+    "partir",
+    "apparaître"
+   ],
+   "kanji": [
+    "出"
+   ]
+  },
+  {
+   "id": "天気|てんき",
+   "written": "天気",
+   "kana": "てんき",
+   "level": 5,
+   "fr": [
+    "temps (météo)",
+    "beau temps"
+   ],
+   "kanji": [
+    "天",
+    "気"
+   ]
+  },
+  {
+   "id": "電気|でんき",
+   "written": "電気",
+   "kana": "でんき",
+   "level": 5,
+   "fr": [
+    "électricité",
+    "lumière (électrique)"
+   ],
+   "kanji": [
+    "電",
+    "気"
+   ]
+  },
+  {
+   "id": "電車|でんしゃ",
+   "written": "電車",
+   "kana": "でんしゃ",
+   "level": 5,
+   "fr": [
+    "train"
+   ],
+   "kanji": [
+    "電",
+    "車"
+   ]
+  },
+  {
+   "id": "電話|でんわ",
+   "written": "電話",
+   "kana": "でんわ",
+   "level": 5,
+   "fr": [
+    "téléphone",
+    "appel téléphonique"
+   ],
+   "kanji": [
+    "電",
+    "話"
+   ]
+  },
+  {
+   "id": "動物|どうぶつ",
+   "written": "動物",
+   "kana": "どうぶつ",
+   "level": 5,
+   "fr": [
+    "animal"
+   ],
+   "kanji": [
+    "動",
+    "物"
+   ]
+  },
+  {
+   "id": "十日|とおか",
+   "written": "十日",
+   "kana": "とおか",
+   "level": 5,
+   "fr": [
+    "le 10 du mois",
+    "dix jours"
+   ],
+   "kanji": [
+    "十",
+    "日"
+   ]
+  },
+  {
+   "id": "時々|ときどき",
+   "written": "時々",
+   "kana": "ときどき",
+   "level": 5,
+   "fr": [
+    "parfois",
+    "de temps en temps"
+   ],
+   "kanji": [
+    "時"
+   ]
+  },
+  {
+   "id": "時計|とけい",
+   "written": "時計",
+   "kana": "とけい",
+   "level": 5,
+   "fr": [
+    "montre",
+    "horloge"
+   ],
+   "kanji": [
+    "時",
+    "計"
+   ]
+  },
+  {
+   "id": "図書館|としょかん",
+   "written": "図書館",
+   "kana": "としょかん",
+   "level": 5,
+   "fr": [
+    "bibliothèque"
+   ],
+   "kanji": [
+    "図",
+    "書",
+    "館"
+   ]
+  },
+  {
+   "id": "止まる|とまる",
+   "written": "止まる",
+   "kana": "とまる",
+   "level": 5,
+   "fr": [
+    "s'arrêter"
+   ],
+   "kanji": [
+    "止"
+   ]
+  },
+  {
+   "id": "土曜日|どようび",
+   "written": "土曜日",
+   "kana": "どようび",
+   "level": 5,
+   "fr": [
+    "samedi"
+   ],
+   "kanji": [
+    "土",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "長い|ながい",
+   "written": "長い",
+   "kana": "ながい",
+   "level": 5,
+   "fr": [
+    "long"
+   ],
+   "kanji": [
+    "長"
+   ]
+  },
+  {
+   "id": "夏休み|なつやすみ",
+   "written": "夏休み",
+   "kana": "なつやすみ",
+   "level": 5,
+   "fr": [
+    "vacances d'été"
+   ],
+   "kanji": [
+    "夏",
+    "休"
+   ]
+  },
+  {
+   "id": "七つ|ななつ",
+   "written": "七つ",
+   "kana": "ななつ",
+   "level": 5,
+   "fr": [
+    "sept (choses)"
+   ],
+   "kanji": [
+    "七"
+   ]
+  },
+  {
+   "id": "七日|なのか",
+   "written": "七日",
+   "kana": "なのか",
+   "level": 5,
+   "fr": [
+    "le 7 du mois",
+    "sept jours"
+   ],
+   "kanji": [
+    "七",
+    "日"
+   ]
+  },
+  {
+   "id": "名前|なまえ",
+   "written": "名前",
+   "kana": "なまえ",
+   "level": 5,
+   "fr": [
+    "nom",
+    "prénom"
+   ],
+   "kanji": [
+    "名",
+    "前"
+   ]
+  },
+  {
+   "id": "習う|ならう",
+   "written": "習う",
+   "kana": "ならう",
+   "level": 5,
+   "fr": [
+    "apprendre",
+    "prendre des cours"
+   ],
+   "kanji": [
+    "習"
+   ]
+  },
+  {
+   "id": "日曜日|にちようび",
+   "written": "日曜日",
+   "kana": "にちようび",
+   "level": 5,
+   "fr": [
+    "dimanche"
+   ],
+   "kanji": [
+    "日",
+    "曜"
+   ]
+  },
+  {
+   "id": "飲み物|のみもの",
+   "written": "飲み物",
+   "kana": "のみもの",
+   "level": 5,
+   "fr": [
+    "boisson"
+   ],
+   "kanji": [
+    "飲",
+    "物"
+   ]
+  },
+  {
+   "id": "飲む|のむ",
+   "written": "飲む",
+   "kana": "のむ",
+   "level": 5,
+   "fr": [
+    "boire",
+    "prendre (un médicament)"
+   ],
+   "kanji": [
+    "飲"
+   ]
+  },
+  {
+   "id": "入る|はいる",
+   "written": "入る",
+   "kana": "はいる",
+   "level": 5,
+   "fr": [
+    "entrer",
+    "contenir"
+   ],
+   "kanji": [
+    "入"
+   ]
+  },
+  {
+   "id": "始まる|はじまる",
+   "written": "始まる",
+   "kana": "はじまる",
+   "level": 5,
+   "fr": [
+    "commencer",
+    "débuter"
+   ],
+   "kanji": [
+    "始"
+   ]
+  },
+  {
+   "id": "走る|はしる",
+   "written": "走る",
+   "kana": "はしる",
+   "level": 5,
+   "fr": [
+    "courir"
+   ],
+   "kanji": [
+    "走"
+   ]
+  },
+  {
+   "id": "二十日|はつか",
+   "written": "二十日",
+   "kana": "はつか",
+   "level": 5,
+   "fr": [
+    "le 20 du mois",
+    "vingt jours"
+   ],
+   "kanji": [
+    "二",
+    "十",
+    "日"
+   ]
+  },
+  {
+   "id": "話す|はなす",
+   "written": "話す",
+   "kana": "はなす",
+   "level": 5,
+   "fr": [
+    "parler",
+    "raconter"
+   ],
+   "kanji": [
+    "話"
+   ]
+  },
+  {
+   "id": "早い|はやい",
+   "written": "早い",
+   "kana": "はやい",
+   "level": 5,
+   "fr": [
+    "tôt",
+    "rapide"
+   ],
+   "kanji": [
+    "早"
+   ]
+  },
+  {
+   "id": "半分|はんぶん",
+   "written": "半分",
+   "kana": "はんぶん",
+   "level": 5,
+   "fr": [
+    "moitié"
+   ],
+   "kanji": [
+    "半",
+    "分"
+   ]
+  },
+  {
+   "id": "一つ|ひとつ",
+   "written": "一つ",
+   "kana": "ひとつ",
+   "level": 5,
+   "fr": [
+    "un (objet)",
+    "une chose"
+   ],
+   "kanji": [
+    "一"
+   ]
+  },
+  {
+   "id": "一月|ひとつき",
+   "written": "一月",
+   "kana": "ひとつき",
+   "level": 5,
+   "fr": [
+    "un mois (durée)"
+   ],
+   "kanji": [
+    "一",
+    "月"
+   ]
+  },
+  {
+   "id": "一人|ひとり",
+   "written": "一人",
+   "kana": "ひとり",
+   "level": 5,
+   "fr": [
+    "une personne",
+    "seul"
+   ],
+   "kanji": [
+    "一",
+    "人"
+   ]
+  },
+  {
+   "id": "病院|びょういん",
+   "written": "病院",
+   "kana": "びょういん",
+   "level": 5,
+   "fr": [
+    "hôpital"
+   ],
+   "kanji": [
+    "病",
+    "院"
+   ]
+  },
+  {
+   "id": "病気|びょうき",
+   "written": "病気",
+   "kana": "びょうき",
+   "level": 5,
+   "fr": [
+    "maladie",
+    "malade"
+   ],
+   "kanji": [
+    "病",
+    "気"
+   ]
+  },
+  {
+   "id": "広い|ひろい",
+   "written": "広い",
+   "kana": "ひろい",
+   "level": 5,
+   "fr": [
+    "large",
+    "spacieux",
+    "vaste"
+   ],
+   "kanji": [
+    "広"
+   ]
+  },
+  {
+   "id": "二つ|ふたつ",
+   "written": "二つ",
+   "kana": "ふたつ",
+   "level": 5,
+   "fr": [
+    "deux (choses)"
+   ],
+   "kanji": [
+    "二"
+   ]
+  },
+  {
+   "id": "二人|ふたり",
+   "written": "二人",
+   "kana": "ふたり",
+   "level": 5,
+   "fr": [
+    "deux personnes"
+   ],
+   "kanji": [
+    "二",
+    "人"
+   ]
+  },
+  {
+   "id": "二日|ふつか",
+   "written": "二日",
+   "kana": "ふつか",
+   "level": 5,
+   "fr": [
+    "le 2 du mois",
+    "deux jours"
+   ],
+   "kanji": [
+    "二",
+    "日"
+   ]
+  },
+  {
+   "id": "古い|ふるい",
+   "written": "古い",
+   "kana": "ふるい",
+   "level": 5,
+   "fr": [
+    "vieux",
+    "ancien"
+   ],
+   "kanji": [
+    "古"
+   ]
+  },
+  {
+   "id": "下手|へた",
+   "written": "下手",
+   "kana": "へた",
+   "level": 5,
+   "fr": [
+    "maladroit",
+    "peu doué"
+   ],
+   "kanji": [
+    "下",
+    "手"
+   ]
+  },
+  {
+   "id": "勉強|べんきょう",
+   "written": "勉強",
+   "kana": "べんきょう",
+   "level": 5,
+   "fr": [
+    "études",
+    "travail scolaire"
+   ],
+   "kanji": [
+    "勉",
+    "強"
+   ]
+  },
+  {
+   "id": "毎朝|まいあさ",
+   "written": "毎朝",
+   "kana": "まいあさ",
+   "level": 5,
+   "fr": [
+    "chaque matin"
+   ],
+   "kanji": [
+    "毎",
+    "朝"
+   ]
+  },
+  {
+   "id": "毎月|まいげつ",
+   "written": "毎月",
+   "kana": "まいげつ",
+   "level": 5,
+   "fr": [
+    "chaque mois"
+   ],
+   "kanji": [
+    "毎",
+    "月"
+   ]
+  },
+  {
+   "id": "毎週|まいしゅう",
+   "written": "毎週",
+   "kana": "まいしゅう",
+   "level": 5,
+   "fr": [
+    "chaque semaine"
+   ],
+   "kanji": [
+    "毎",
+    "週"
+   ]
+  },
+  {
+   "id": "毎日|まいにち",
+   "written": "毎日",
+   "kana": "まいにち",
+   "level": 5,
+   "fr": [
+    "chaque jour",
+    "tous les jours"
+   ],
+   "kanji": [
+    "毎",
+    "日"
+   ]
+  },
+  {
+   "id": "毎年|まいねん",
+   "written": "毎年",
+   "kana": "まいねん",
+   "level": 5,
+   "fr": [
+    "chaque année"
+   ],
+   "kanji": [
+    "毎",
+    "年"
+   ]
+  },
+  {
+   "id": "待つ|まつ",
+   "written": "待つ",
+   "kana": "まつ",
+   "level": 5,
+   "fr": [
+    "attendre"
+   ],
+   "kanji": [
+    "待"
+   ]
+  },
+  {
+   "id": "見せる|みせる",
+   "written": "見せる",
+   "kana": "みせる",
+   "level": 5,
+   "fr": [
+    "montrer"
+   ],
+   "kanji": [
+    "見"
+   ]
+  },
+  {
+   "id": "三日|みっか",
+   "written": "三日",
+   "kana": "みっか",
+   "level": 5,
+   "fr": [
+    "le 3 du mois",
+    "trois jours"
+   ],
+   "kanji": [
+    "三",
+    "日"
+   ]
+  },
+  {
+   "id": "三つ|みっつ",
+   "written": "三つ",
+   "kana": "みっつ",
+   "level": 5,
+   "fr": [
+    "trois (choses)"
+   ],
+   "kanji": [
+    "三"
+   ]
+  },
+  {
+   "id": "見る|みる",
+   "written": "見る",
+   "kana": "みる",
+   "level": 5,
+   "fr": [
+    "voir",
+    "regarder"
+   ],
+   "kanji": [
+    "見"
+   ]
+  },
+  {
+   "id": "六日|むいか",
+   "written": "六日",
+   "kana": "むいか",
+   "level": 5,
+   "fr": [
+    "le 6 du mois",
+    "six jours"
+   ],
+   "kanji": [
+    "六",
+    "日"
+   ]
+  },
+  {
+   "id": "六つ|むっつ",
+   "written": "六つ",
+   "kana": "むっつ",
+   "level": 5,
+   "fr": [
+    "six (choses)"
+   ],
+   "kanji": [
+    "六"
+   ]
+  },
+  {
+   "id": "木曜日|もくようび",
+   "written": "木曜日",
+   "kana": "もくようび",
+   "level": 5,
+   "fr": [
+    "jeudi"
+   ],
+   "kanji": [
+    "木",
+    "曜",
+    "日"
+   ]
+  },
+  {
+   "id": "持つ|もつ",
+   "written": "持つ",
+   "kana": "もつ",
+   "level": 5,
+   "fr": [
+    "tenir",
+    "porter",
+    "posséder"
+   ],
+   "kanji": [
+    "持"
+   ]
+  },
+  {
+   "id": "問題|もんだい",
+   "written": "問題",
+   "kana": "もんだい",
+   "level": 5,
+   "fr": [
+    "problème",
+    "question (d'examen)"
+   ],
+   "kanji": [
+    "問",
+    "題"
+   ]
+  },
+  {
+   "id": "八百屋|やおや",
+   "written": "八百屋",
+   "kana": "やおや",
+   "level": 5,
+   "fr": [
+    "marchand de légumes",
+    "primeur"
+   ],
+   "kanji": [
+    "八",
+    "百",
+    "屋"
+   ]
+  },
+  {
+   "id": "安い|やすい",
+   "written": "安い",
+   "kana": "やすい",
+   "level": 5,
+   "fr": [
+    "bon marché",
+    "pas cher"
+   ],
+   "kanji": [
+    "安"
+   ]
+  },
+  {
+   "id": "休み|やすみ",
+   "written": "休み",
+   "kana": "やすみ",
+   "level": 5,
+   "fr": [
+    "vacances",
+    "congé",
+    "repos"
+   ],
+   "kanji": [
+    "休"
+   ]
+  },
+  {
+   "id": "休む|やすむ",
+   "written": "休む",
+   "kana": "やすむ",
+   "level": 5,
+   "fr": [
+    "se reposer",
+    "prendre congé",
+    "être absent"
+   ],
+   "kanji": [
+    "休"
+   ]
+  },
+  {
+   "id": "八つ|やっつ",
+   "written": "八つ",
+   "kana": "やっつ",
+   "level": 5,
+   "fr": [
+    "huit (choses)"
+   ],
+   "kanji": [
+    "八"
+   ]
+  },
+  {
+   "id": "夕方|ゆうがた",
+   "written": "夕方",
+   "kana": "ゆうがた",
+   "level": 5,
+   "fr": [
+    "fin d'après-midi",
+    "soir"
+   ],
+   "kanji": [
+    "夕",
+    "方"
+   ]
+  },
+  {
+   "id": "夕飯|ゆうはん",
+   "written": "夕飯",
+   "kana": "ゆうはん",
+   "level": 5,
+   "fr": [
+    "dîner",
+    "repas du soir"
+   ],
+   "kanji": [
+    "夕",
+    "飯"
+   ]
+  },
+  {
+   "id": "有名|ゆうめい",
+   "written": "有名",
+   "kana": "ゆうめい",
+   "level": 5,
+   "fr": [
+    "célèbre",
+    "connu"
+   ],
+   "kanji": [
+    "有",
+    "名"
+   ]
+  },
+  {
+   "id": "八日|ようか",
+   "written": "八日",
+   "kana": "ようか",
+   "level": 5,
+   "fr": [
+    "le 8 du mois",
+    "huit jours"
+   ],
+   "kanji": [
+    "八",
+    "日"
+   ]
+  },
+  {
+   "id": "洋服|ようふく",
+   "written": "洋服",
+   "kana": "ようふく",
+   "level": 5,
+   "fr": [
+    "vêtements occidentaux",
+    "vêtements"
+   ],
+   "kanji": [
+    "洋",
+    "服"
+   ]
+  },
+  {
+   "id": "四日|よっか",
+   "written": "四日",
+   "kana": "よっか",
+   "level": 5,
+   "fr": [
+    "le 4 du mois",
+    "quatre jours"
+   ],
+   "kanji": [
+    "四",
+    "日"
+   ]
+  },
+  {
+   "id": "四つ|よっつ",
+   "written": "四つ",
+   "kana": "よっつ",
+   "level": 5,
+   "fr": [
+    "quatre (choses)"
+   ],
+   "kanji": [
+    "四"
+   ]
+  },
+  {
+   "id": "読む|よむ",
+   "written": "読む",
+   "kana": "よむ",
+   "level": 5,
+   "fr": [
+    "lire"
+   ],
+   "kanji": [
+    "読"
+   ]
+  },
+  {
+   "id": "来月|らいげつ",
+   "written": "来月",
+   "kana": "らいげつ",
+   "level": 5,
+   "fr": [
+    "le mois prochain"
+   ],
+   "kanji": [
+    "来",
+    "月"
+   ]
+  },
+  {
+   "id": "来週|らいしゅう",
+   "written": "来週",
+   "kana": "らいしゅう",
+   "level": 5,
+   "fr": [
+    "la semaine prochaine"
+   ],
+   "kanji": [
+    "来",
+    "週"
+   ]
+  },
+  {
+   "id": "来年|らいねん",
+   "written": "来年",
+   "kana": "らいねん",
+   "level": 5,
+   "fr": [
+    "l'année prochaine"
+   ],
+   "kanji": [
+    "来",
+    "年"
+   ]
+  },
+  {
+   "id": "料理|りょうり",
+   "written": "料理",
+   "kana": "りょうり",
+   "level": 5,
+   "fr": [
+    "cuisine",
+    "plat",
+    "cuisiner"
+   ],
+   "kanji": [
+    "料",
+    "理"
+   ]
+  },
+  {
+   "id": "旅行|りょこう",
+   "written": "旅行",
+   "kana": "りょこう",
+   "level": 5,
+   "fr": [
+    "voyage"
+   ],
+   "kanji": [
+    "旅",
+    "行"
+   ]
+  },
+  {
+   "id": "分かる|わかる",
+   "written": "分かる",
+   "kana": "わかる",
+   "level": 5,
+   "fr": [
+    "comprendre",
+    "savoir"
+   ],
+   "kanji": [
+    "分"
+   ]
+  },
+  {
+   "id": "悪い|わるい",
+   "written": "悪い",
+   "kana": "わるい",
+   "level": 5,
+   "fr": [
+    "mauvais",
+    "méchant"
+   ],
+   "kanji": [
+    "悪"
+   ]
+  }
+ ]
+}
