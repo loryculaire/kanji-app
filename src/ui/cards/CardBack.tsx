@@ -65,7 +65,6 @@ function KanjiBack({ kanji, pool }: { kanji: KanjiEntry; pool: WordEntry[] }) {
 }
 
 function WordBack({ word, content }: { word: WordEntry; content: ContentIndex }) {
-  const parts = word.kanji.map((k) => `${k} ${content.kanji.get(k)?.fr[0] ?? ''}`.trim());
   return (
     <section className="card-back" data-testid="verso">
       <p className="back-main" lang="ja">
@@ -76,7 +75,16 @@ function WordBack({ word, content }: { word: WordEntry; content: ContentIndex })
       </p>
       <p className="back-fr">{list(word.fr)}</p>
       <p className="back-decomp" data-testid="decomposition">
-        {parts.join(' + ')}
+        {word.kanji.map((k, i) => {
+          const fr = content.kanji.get(k)?.fr[0];
+          return (
+            <span key={k}>
+              {i > 0 && ' + '}
+              <span lang="ja">{k}</span>
+              {fr && ` ${fr}`}
+            </span>
+          );
+        })}
       </p>
     </section>
   );

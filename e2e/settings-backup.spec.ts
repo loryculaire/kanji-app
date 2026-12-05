@@ -157,8 +157,38 @@ test('« Sauvegarder » (téléchargement) produit app-kanji-AAAA-MM-JJ.json rel
   expect(file.selections[0]).toMatchObject({ name: 'Cours', kanji: ['日', '本'] });
   expect(file.states).toHaveLength(3);
   expect(file.settings).toMatchObject({ newPerDay: 20 });
+  // Après un téléchargement, l'app ne sait pas si le fichier est enregistré : elle le demande.
+  await expect(page.getByRole('status')).toContainText('a été téléchargé');
+  await expect(page.getByTestId('question-fichier')).toContainText('Le fichier est-il bien enregistré ?');
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeVisible();
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByTestId('question-fichier')).toBeHidden();
   await expect(page.getByText('Dernière sauvegarde : jamais')).toBeHidden();
-  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
+});
+
+test('téléchargement, puis « Non » à « Le fichier est-il bien enregistré ? » : rien n’est marqué, copie et nouvel essai proposés', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => undefined } });
+  });
+  await ouvrirAccueil(page);
+  await semerJournal(page, [NOW - 15 * JOUR, NOW - JOUR]);
+  await page.reload();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
+  await ouvrirSauvegarde(page);
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sauvegarder' }).click()]);
+  await page.getByRole('button', { name: 'Non', exact: true }).click();
+  await expect(page.getByTestId('question-fichier')).toBeHidden();
+  const statut = page.getByRole('status');
+  await expect(statut).toContainText('pas marquée comme faite');
+  await expect(statut).toContainText('Copier le contenu');
+  await expect(statut).toContainText('Réessaie « Sauvegarder »');
+  await expect(page.getByRole('button', { name: 'Copier le contenu' })).toBeEnabled();
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeVisible();
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
 });
 
 test('« Sauvegarder » par la feuille de partage quand elle accepte des fichiers', async ({ page }) => {
@@ -177,7 +207,10 @@ test('« Sauvegarder » par la feuille de partage quand elle accepte des fichier
   await creerSelection(page, 'Cours', ['日']);
   await ouvrirSauvegarde(page);
   await page.getByRole('button', { name: 'Sauvegarder' }).click();
+  // Partage abouti par la feuille de partage : marqué directement, sans question.
   await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await expect(page.getByTestId('question-fichier')).toHaveCount(0);
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeHidden();
   const partage = await page.evaluate(() => (window as unknown as { __partage: unknown[] }).__partage);
   expect(partage).toHaveLength(1);
   const [f] = partage as { name: string; type: string; text: string }[];
@@ -186,7 +219,7 @@ test('« Sauvegarder » par la feuille de partage quand elle accepte des fichier
   expect(JSON.parse(f.text).selections).toHaveLength(1);
 });
 
-test('partage refusé (NotAllowedError) : repli automatique sur le téléchargement, le rappel disparaît', async ({ page }) => {
+test('partage refusé (NotAllowedError) : repli sur le téléchargement, question, le rappel disparaît après « Oui, je l’ai »', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
     Object.defineProperty(navigator, 'share', {
@@ -208,11 +241,17 @@ test('partage refusé (NotAllowedError) : repli automatique sur le téléchargem
   expect(download.suggestedFilename()).toBe('app-kanji-2026-03-02.json');
   await expect(page.getByRole('status')).toContainText('téléchargé à la place');
   await page.getByRole('link', { name: 'Retour' }).click();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
+  await ouvrirSauvegarde(page);
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sauvegarder' }).click()]);
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
+  await page.getByRole('link', { name: 'Retour' }).click();
   await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
   await expect(page.getByTestId('rappel-sauvegarde')).toBeHidden();
 });
 
-test('« Télécharger le fichier » est toujours là et marque la sauvegarde', async ({ page }) => {
+test('« Télécharger le fichier » est toujours là ; la sauvegarde est marquée après « Oui, je l’ai »', async ({ page }) => {
   await ouvrirAccueil(page);
   await ouvrirSauvegarde(page);
   const bouton = page.getByRole('button', { name: 'Télécharger le fichier' });
@@ -220,7 +259,9 @@ test('« Télécharger le fichier » est toujours là et marque la sauvegarde', 
   await expect(bouton).toBeEnabled();
   const [download] = await Promise.all([page.waitForEvent('download'), bouton.click()]);
   expect(download.suggestedFilename()).toBe('app-kanji-2026-03-02.json');
-  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeVisible();
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
   await expect(page.getByText('Dernière sauvegarde : jamais')).toBeHidden();
 });
 
@@ -284,7 +325,8 @@ test('rappel de sauvegarde : visible après 15 jours de révisions, disparaît a
   await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
   await ouvrirSauvegarde(page);
   await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sauvegarder' }).click()]);
-  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
   await page.getByRole('link', { name: 'Retour' }).click();
   await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
   await expect(page.getByTestId('rappel-sauvegarde')).toBeHidden();
@@ -388,8 +430,24 @@ test('à propos : sources et licences', async ({ page }) => {
   await expect(main).toContainText('1ad6673');
   await expect(main).toContainText('0.0.1');
   // Liens externes : hors de l'app, cible tactile suffisante, aucun chargement automatique.
+  // Bibliothèques incluses dans l'app et leurs licences.
+  const bibliotheques = page.getByTestId('bibliotheques');
+  for (const texte of ['React', 'Dexie.js', 'Apache-2.0', 'ts-fsrs', 'Hanzi Writer', 'Workbox', 'MIT', 'Meta Platforms', 'David Fahlander']) {
+    await expect(bibliotheques).toContainText(texte);
+  }
+  await expect(main).toContainText('Les données ont été modifiées : pour chaque kanji chargé');
+  // Textes de licence fournis avec l'app : liens locaux, ouverts dans l'app, cible tactile suffisante.
+  const locaux = main.locator('a[href^="/kanji-app/licences/"]');
+  expect(await locaux.count()).toBe(4);
+  for (const lien of await locaux.all()) {
+    await expect(lien).not.toHaveAttribute('target', /.+/);
+    expect((await lien.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    const reponse = await page.request.get(new URL((await lien.getAttribute('href'))!, page.url()).href);
+    expect(reponse.status()).toBe(200);
+  }
+  await expect(main.locator('a[href*="raw.githubusercontent.com"]')).toHaveCount(0);
   const liens = main.locator('a[href^="http"]');
-  expect(await liens.count()).toBeGreaterThanOrEqual(10);
+  expect(await liens.count()).toBeGreaterThanOrEqual(9);
   for (const lien of await liens.all()) {
     await expect(lien).toHaveAttribute('target', '_blank');
     await expect(lien).toHaveAttribute('rel', /noopener/);
@@ -443,4 +501,107 @@ test('aide à l’installation masquée en mode standalone (navigator.standalone
   await ouvrirAccueil(page);
   await ouvrirReglages(page);
   await expect(page.getByTestId('aide-installation')).toBeHidden();
+});
+
+test('accueil dans le navigateur : encadré d’installation discret, masquable pour la visite en cours', async ({ page }) => {
+  await ouvrirAccueil(page);
+  const encadre = page.getByTestId('encadre-installation');
+  await expect(encadre).toContainText('Installe l’app sur l’écran d’accueil');
+  await expect(encadre).toContainText('effacées');
+  await expect(encadre).toContainText('ne suivront pas dans l’app installée');
+  // Étapes repliées, dépliées sur demande.
+  const etape = encadre.getByText('touche « Sur l’écran d’accueil »');
+  await expect(etape).toBeHidden();
+  await encadre.getByText('Comment faire').click();
+  await expect(etape).toBeVisible();
+  await expect(encadre).toContainText('Installer l’application');
+
+  await encadre.getByRole('button', { name: 'Masquer' }).click();
+  await expect(encadre).toBeHidden();
+  // Masqué pour la visite : il ne revient pas en passant par un autre écran…
+  await ouvrirReglages(page);
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
+  await expect(encadre).toBeHidden();
+  // … mais revient au prochain lancement.
+  await page.reload();
+  await expect(encadre).toBeVisible();
+});
+
+test('accueil de l’app installée (standalone) : pas d’encadré d’installation', async ({ page }) => {
+  await page.addInitScript(() => {
+    const orig = window.matchMedia.bind(window);
+    window.matchMedia = (q: string) =>
+      q.includes('display-mode: standalone') ? ({ ...orig(q), matches: true, media: q }) as MediaQueryList : orig(q);
+  });
+  await ouvrirAccueil(page);
+  await expect(page.getByRole('link', { name: 'Nouvelle sélection' })).toBeVisible();
+  await expect(page.getByTestId('encadre-installation')).toHaveCount(0);
+});
+
+test('accueil de l’app installée sur iPhone (navigator.standalone) : pas d’encadré d’installation', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
+  });
+  await ouvrirAccueil(page);
+  await expect(page.getByRole('link', { name: 'Nouvelle sélection' })).toBeVisible();
+  await expect(page.getByTestId('encadre-installation')).toHaveCount(0);
+});
+
+/** Compte les appels à navigator.storage.persist() de la page (remis à zéro à chaque chargement). */
+async function suivrePersist(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __persist: number };
+    w.__persist = 0;
+    Object.defineProperty(navigator.storage, 'persist', {
+      configurable: true,
+      value: async () => {
+        w.__persist++;
+        return true;
+      },
+    });
+  });
+}
+const appelsPersist = (page: Page) => page.evaluate(() => (window as unknown as { __persist: number }).__persist);
+
+test('stockage persistant : demandé à chaque démarrage dès qu’il y a des données, pas sur une app vide', async ({ page }) => {
+  await suivrePersist(page);
+  await ouvrirAccueil(page);
+  await expect(page.getByTestId('ligne-tout')).toBeVisible();
+  expect(await appelsPersist(page)).toBe(0);
+  await creerSelection(page, 'Cours', ['日']);
+  await expect.poll(() => appelsPersist(page)).toBeGreaterThanOrEqual(1);
+  await page.reload();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Cours' })).toBeVisible();
+  await expect.poll(() => appelsPersist(page)).toBe(1);
+  await page.reload();
+  await expect.poll(() => appelsPersist(page)).toBe(1);
+});
+
+test('stockage persistant : demandé après une restauration', async ({ page }, testInfo) => {
+  await suivrePersist(page);
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await ouvrirSauvegarde(page);
+  const chemin = testInfo.outputPath('sauvegarde.json');
+  await fichierSauvegarde(page, chemin);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Sauvegarde' })).toBeVisible();
+  const avant = await appelsPersist(page);
+  await choisirFichier(page, chemin);
+  await page.getByRole('button', { name: 'Remplacer mes données' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde restaurée');
+  await expect.poll(() => appelsPersist(page)).toBe(avant + 1);
+});
+
+test('« Restaurer » accepte aussi un fichier texte (.txt, contenu collé après « Copier le contenu »)', async ({ page }, testInfo) => {
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await ouvrirSauvegarde(page);
+  const accept = (await page.locator('input[type=file]').getAttribute('accept'))!.split(',');
+  expect(accept).toEqual(expect.arrayContaining(['.json', 'application/json', '.txt', 'text/plain']));
+  const chemin = testInfo.outputPath('sauvegarde.json');
+  await fichierSauvegarde(page, chemin);
+  await page.locator('input[type=file]').setInputFiles({ name: 'app-kanji.txt', mimeType: 'text/plain', buffer: readFileSync(chemin) });
+  await expect(page.getByTestId('confirmation-restauration')).toContainText('1 sélection');
 });

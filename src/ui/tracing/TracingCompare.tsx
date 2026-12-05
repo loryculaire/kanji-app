@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { StrokeData } from '../../domain/types';
 import { createModelView, type ModelView } from './hanziAdapter';
+import { strokesLabel } from './labels';
 import './tracing.css';
 
 interface Item {
@@ -15,8 +16,6 @@ interface Props {
   items: Item[];
   mode: 'side' | 'over';
 }
-
-const strokesLabel = (n: number) => `${n} trait${n > 1 ? 's' : ''}`;
 
 function Model({ char, data, color, register }: { char: string; data: StrokeData; color: string; register: (v: ModelView | null) => void }) {
   const hostRef = useRef<HTMLDivElement>(null);

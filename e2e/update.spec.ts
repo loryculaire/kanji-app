@@ -192,3 +192,44 @@ test('hors de l’accueil, la version 2 attend ; elle tourne au lancement suivan
   expect(await scriptCourant(suivant)).toBe(v2.script);
   expect(await compter(suivant, 'states')).toBe(3);
 });
+
+test('deux onglets : la v2 s’applique dans celui à l’accueil ; celui en séance ne se recharge qu’au retour à l’accueil', async ({
+  context,
+}) => {
+  const accueil = await installerV1(context);
+  const seance = suivre(await context.newPage());
+  await seance.goto(server.url);
+  await expect(seance.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
+  await expect.poll(() => seance.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await lancerSeance(seance, 'Cours', 'Lecture');
+  await expect(seance.getByTestId('recto')).toBeVisible();
+  await seance.evaluate(() => {
+    (window as unknown as { __marque: boolean }).__marque = true;
+  });
+
+  server.serve(v2.dir);
+  await premierPlan(accueil);
+  await expect.poll(() => scriptCourant(accueil), { timeout: 15_000 }).toBe(v2.script);
+
+  // L'onglet en séance est passé sous la v2 du service worker, sans se recharger : la carte reste là.
+  await expect
+    .poll(() => seance.evaluate(async () => {
+      const r = await navigator.serviceWorker.getRegistration();
+      return !!r?.active && !r.waiting && navigator.serviceWorker.controller?.scriptURL === r.active.scriptURL;
+    }), { timeout: 15_000 })
+    .toBe(true);
+  await premierPlan(seance);
+  await expect(seance.getByTestId('recto')).toBeVisible();
+  expect(await seance.evaluate(() => (window as unknown as { __marque?: boolean }).__marque)).toBe(true);
+  expect(await scriptCourant(seance)).toBe(v1.script);
+  await seance.getByRole('button', { name: 'Montrer', exact: true }).click();
+  await seance.getByTestId('notes').getByRole('button', { name: /^Correct/ }).click();
+  await expect.poll(async () => (await journal(seance)).length).toBe(1);
+  expect(await seance.evaluate(() => (window as unknown as { __marque?: boolean }).__marque)).toBe(true);
+
+  // Retour à l'accueil : rechargement en v2, réponse conservée.
+  await seance.getByRole('link', { name: /^(Arrêter|Accueil)$/ }).click();
+  await expect.poll(() => scriptCourant(seance), { timeout: 15_000 }).toBe(v2.script);
+  await expect(seance.getByRole('listitem').filter({ hasText: 'Cours' })).toBeVisible();
+  expect(await journal(seance)).toHaveLength(1);
+});

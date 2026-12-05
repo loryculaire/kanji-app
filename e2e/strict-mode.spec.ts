@@ -41,7 +41,8 @@ test('StrictMode (dev) : la zone garde son SVG après démontage et remontage da
   await lancerSeance(page, 'Cours', 'Écriture');
   const zone = page.getByTestId('zone-trace');
   await expect(page.getByTestId('etat-trace')).toHaveText('Trait 1 / 4');
-  await page.waitForTimeout(300);
+  // Le quiz de l'instance montée en dernier a démarré : celui de l'instance démontée est déjà résolu.
+  await expect(zone.locator('[data-quiz="pret"]')).toHaveCount(1);
   await expect(zone.locator('svg')).toHaveCount(1);
   await drawStroke(page, strokeData('日').medians[0]);
   await expect(page.getByTestId('etat-trace')).toHaveText('Trait 2 / 4');
@@ -56,7 +57,7 @@ test('StrictMode (dev) : passage au kanji suivant d’un mot, une seule zone qui
   for (const m of strokeData('映').medians) await drawStroke(page, m);
   await expect(page.getByTestId('progression-mot')).toHaveText('Kanji 2/2');
   await expect(page.getByTestId('etat-trace')).toHaveText('Trait 1 / 8');
-  await page.waitForTimeout(300);
+  await expect(page.getByTestId('zone-trace').locator('[data-quiz="pret"]')).toHaveCount(1);
   await expect(page.getByTestId('zone-trace').locator('svg')).toHaveCount(1);
   await drawStroke(page, strokeData('画').medians[0]);
   await expect(page.getByTestId('etat-trace')).toHaveText('Trait 2 / 8');

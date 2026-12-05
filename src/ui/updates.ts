@@ -1,15 +1,14 @@
 import { registerSW } from 'virtual:pwa-register';
-
-/** Seul écran où une nouvelle version peut s'appliquer : l'accueil (route vide), sans saisie en cours. */
-export function isHomeRoute(hash: string): boolean {
-  return hash === '' || hash === '#';
-}
+import { isHomeRoute, reloadOnHome } from './reloadOnHome';
 
 /**
  * Mises à jour de l'app. Une nouvelle version est téléchargée en arrière-plan puis attend (pas de
  * skipWaiting ni de clientsClaim, voir vite.config.ts). Elle est appliquée (activation puis rechargement)
  * seulement quand l'accueil est affiché : jamais pendant une séance, l'éditeur, les réglages ou la
  * sauvegarde. Les données sont dans IndexedDB, l'accueil n'a rien en cours : rien n'est perdu.
+ *
+ * L'activation touche tous les onglets de l'app : le rechargement qui suit n'a lieu, dans chacun, qu'à
+ * l'accueil (un second onglet en pleine séance attend d'y revenir, voir reloadOnHome).
  *
  * Une app installée ramenée de l'arrière-plan ne navigue pas, donc le navigateur ne cherche pas de
  * nouvelle version de lui-même : on la cherche au démarrage et à chaque retour au premier plan.
@@ -31,6 +30,7 @@ export function startUpdates(): void {
 
   const updateSW = registerSW({
     immediate: true,
+    onNeedReload: reloadOnHome(),
     onNeedRefresh() {
       waiting = true;
       apply();

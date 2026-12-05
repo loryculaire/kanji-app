@@ -91,3 +91,15 @@ export async function requestPersistence(): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Demande le stockage persistant dès que la base contient des données (sélection ou état de carte).
+ * Appelée à chaque démarrage et après une restauration : le navigateur refuse souvent tant que l'app
+ * n'est pas installée, la demande est donc refaite. Silencieuse ; renvoie la réponse du navigateur.
+ */
+export async function persistIfData(): Promise<boolean> {
+  const db = getDb();
+  const [selections, states] = await Promise.all([db.selections.count(), db.states.count()]);
+  if (selections + states === 0) return false;
+  return requestPersistence();
+}

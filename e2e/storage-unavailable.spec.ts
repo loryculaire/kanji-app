@@ -124,8 +124,69 @@ test('écran de secours : « Sauvegarder mes données » remet un fichier de sau
   const fichier = JSON.parse(readFileSync((await download.path())!, 'utf8'));
   expect(fichier.app).toBe('app-kanji');
   expect(fichier.selections.map((x: { name: string }) => x.name).sort()).toEqual(['Abîmée', 'Cours']);
-  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  // Téléchargé : l'app ne sait pas si le fichier est enregistré, elle le demande.
+  await expect(page.getByTestId('question-fichier')).toContainText('Le fichier est-il bien enregistré ?');
+  expect(await derniereSauvegarde(page)).toBeNull();
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
+  await expect.poll(() => derniereSauvegarde(page)).not.toBeNull();
 });
+
+test('écran de secours : « Non » après le téléchargement ne marque rien et propose « Copier le contenu »', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __copie: string };
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (t: string) => void (w.__copie = t) },
+    });
+  });
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await abimerUneSelection(page);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Un problème est survenu' })).toBeVisible();
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sauvegarder mes données' }).click()]);
+  await page.getByRole('button', { name: 'Non', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('pas faite');
+  await page.getByRole('button', { name: 'Copier le contenu' }).click();
+  await expect(page.getByRole('status')).toContainText('Contenu copié');
+  const copie = await page.evaluate(() => (window as unknown as { __copie: string }).__copie);
+  expect(JSON.parse(copie).app).toBe('app-kanji');
+  expect(await derniereSauvegarde(page)).toBeNull();
+});
+
+test('écran de secours : partage abouti, sauvegarde marquée sans question', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: async () => undefined });
+  });
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await abimerUneSelection(page);
+  await page.reload();
+  await page.getByRole('button', { name: 'Sauvegarder mes données' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await expect(page.getByTestId('question-fichier')).toHaveCount(0);
+  await expect.poll(() => derniereSauvegarde(page)).not.toBeNull();
+});
+
+/** Date de dernière sauvegarde en base (null : jamais). */
+async function derniereSauvegarde(page: Page): Promise<number | null> {
+  return page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((res, rej) => {
+      const r = indexedDB.open('app-kanji');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    const row = await new Promise<{ value: number } | undefined>((res, rej) => {
+      const r = db.transaction('kv').objectStore('kv').get('lastBackupAt');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    db.close();
+    return row?.value ?? null;
+  });
+}
 
 test('base qui ne répond jamais (ouverture bloquée) : après un délai, écran d’explication et « Recharger »', async ({
   page,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { deliverFile } from './backupDelivery';
+import { afterDelivery, deliverFile } from './backupDelivery';
 
 const file = new File(['{}'], 'app-kanji-2026-03-02.json', { type: 'application/json' });
 
@@ -40,5 +40,18 @@ describe('deliverFile', () => {
     expect(await deliverFile(file, {}, download)).toEqual({ outcome: 'downloaded', fellBack: false });
     expect(share).not.toHaveBeenCalled();
     expect(download).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('afterDelivery : ce que l’app peut conclure de la remise', () => {
+  it('partage abouti par la feuille de partage : sauvegarde marquée faite', () => {
+    expect(afterDelivery({ outcome: 'shared', fellBack: false })).toBe('marquer');
+  });
+  it('téléchargement (repli ou direct) : impossible de savoir si le fichier est enregistré, on demande', () => {
+    expect(afterDelivery({ outcome: 'downloaded', fellBack: true })).toBe('demander');
+    expect(afterDelivery({ outcome: 'downloaded', fellBack: false })).toBe('demander');
+  });
+  it('partage annulé : rien', () => {
+    expect(afterDelivery({ outcome: 'cancelled', fellBack: false })).toBe('rien');
   });
 });

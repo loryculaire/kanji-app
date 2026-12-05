@@ -43,7 +43,16 @@ export function elementOf(card: CardId): { elementId: ElementId; exercise: Exerc
   return { elementId: card.slice(0, i), exercise: card.slice(i + 1) as Exercise };
 }
 
-/** Vrai si un autre mot du pool a la même lecture. */
+/**
+ * Vrai si la même forme écrite a une autre lecture parmi `words` (明日 : あした et あす) : au recto de
+ * « Kanji → kana », la forme seule ne dit pas quelle lecture est attendue, le sens la désigne.
+ */
+export function hasOtherReading(word: WordEntry, words: Iterable<WordEntry>): boolean {
+  for (const w of words) if (w.id !== word.id && w.written === word.written) return true;
+  return false;
+}
+
+/** Vrai si un autre mot du pool a la même lecture (homophone : le sens désigne le mot attendu). */
 export function needsMeaningHint(word: WordEntry, pool: WordEntry[]): boolean {
   return pool.some((w) => w.id !== word.id && w.kana === word.kana);
 }

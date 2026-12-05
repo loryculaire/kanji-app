@@ -4,6 +4,7 @@ import { shouldRemindBackup } from '../../domain/backupReminder';
 import { buildCalendarQueue } from '../../domain/queue';
 import { lastBackupAt, reviewBounds } from '../../storage/repo';
 import type { AppData } from '../useAppData';
+import { InstallBox } from './InstallHelp';
 
 function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
   const { due, fresh } = buildCalendarQueue({
@@ -84,6 +85,7 @@ export function Home({ data }: { data: AppData }) {
       <a className="btn btn-primary" href="#selection-nouvelle">
         Nouvelle sélection
       </a>
+      <InstallBox />
       <p className="home-links">
         <a href="#reglages">Réglages</a> · <a href="#sauvegarde">Sauvegarde</a>
       </p>

@@ -1,13 +1,13 @@
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { shouldRemindBackup } from '../domain/backupReminder';
 import { emptyCard } from '../domain/scheduler';
-import type { CardState } from '../domain/queue';
+import { applyAnswer, type CardState } from '../domain/queue';
 import type { Selection } from '../domain/types';
 import { DEFAULT_SETTINGS, getDb, resetDb, type ReviewLog, type Settings } from './db';
 import {
   allStates, deleteSelection, getSettings, introducedOn, lastBackupAt, listSelections,
-  requestPersistence, reviewBounds, saveSelection, saveSettings, saveState,
+  persistIfData, requestPersistence, reviewBounds, saveSelection, saveSettings, saveState,
 } from './repo';
 import { BackupFormatError, exportBackup, importBackup, markBackupDelivered, parseBackupText, validateBackup } from './backup';
 
@@ -87,6 +87,50 @@ describe('repo', () => {
   it('requestPersistence renvoie false sans API de stockage', async () => {
     expect(await requestPersistence()).toBe(false);
   });
+
+  describe('persistIfData (à chaque démarrage, et après une restauration)', () => {
+    const stubPersist = () => {
+      const persist = vi.fn().mockResolvedValue(true);
+      vi.stubGlobal('navigator', { storage: { persist } });
+      return persist;
+    };
+    afterEach(() => vi.unstubAllGlobals());
+
+    it('base vide : ne demande rien', async () => {
+      const persist = stubPersist();
+      expect(await persistIfData()).toBe(false);
+      expect(persist).not.toHaveBeenCalled();
+    });
+    it('une sélection : demande le stockage persistant', async () => {
+      const persist = stubPersist();
+      await saveSelection(sel('a'));
+      expect(await persistIfData()).toBe(true);
+      expect(persist).toHaveBeenCalledTimes(1);
+    });
+    it('des états sans sélection (sélection supprimée, ou sauvegarde restaurée) : demande aussi', async () => {
+      const persist = stubPersist();
+      await saveState(state('映#ecriture'), log('映#ecriture'));
+      await persistIfData();
+      expect(persist).toHaveBeenCalledTimes(1);
+    });
+    it('redemande à chaque appel : un refus passé ne bloque pas les démarrages suivants', async () => {
+      const persist = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+      vi.stubGlobal('navigator', { storage: { persist } });
+      await saveSelection(sel('a'));
+      expect(await persistIfData()).toBe(false);
+      expect(await persistIfData()).toBe(true);
+      expect(persist).toHaveBeenCalledTimes(2);
+    });
+    it('après une restauration sur une base vide : demande', async () => {
+      await seed();
+      const raw = JSON.parse(JSON.stringify(await exportBackup()));
+      await resetDb();
+      const persist = stubPersist();
+      await importBackup(raw);
+      await persistIfData();
+      expect(persist).toHaveBeenCalledTimes(1);
+    });
+  });
 });
 
 describe('sauvegarde', () => {
@@ -105,6 +149,39 @@ describe('sauvegarde', () => {
     expect(ser(after.states)).toEqual(ser(before.states));
     expect(ser(after.log.map(({ id: _id, ...l }) => l))).toEqual(ser(before.log.map(({ id: _id, ...l }) => l)));
     expect(after.settings).toEqual(before.settings);
+  });
+
+  it('restaurer puis répondre à une carte restaurée (déjà répondue) : même calendrier qu’avant la sauvegarde', async () => {
+    // Carte répondue deux fois au calendrier, enregistrée comme le fait la séance.
+    const t1 = new Date(T0);
+    const s1 = applyAnswer(undefined, '映#lecture', 'good', t1);
+    const t2 = new Date(+t1 + 10 * 60_000);
+    const s2 = applyAnswer(s1, '映#lecture', 'hard', t2);
+    await saveState(s2, { cardId: '映#lecture', at: +t2, rating: 'hard', free: false, studyDay: '2026-06-01' });
+    const native = (await allStates()).get('映#lecture')!;
+
+    // Aller-retour par le texte du fichier (dates relues en chaînes), sur une base vidée.
+    const text = JSON.stringify(await exportBackup());
+    await resetDb();
+    await importBackup(parseBackupText(text));
+    const restored = (await allStates()).get('映#lecture')!;
+    expect(typeof restored.fsrs.due).toBe('string');
+
+    // Réponse suivante, plusieurs jours plus tard, comme en séance : même résultat qu'avec l'état natif.
+    const t3 = new Date(+t2 + 3 * 86_400_000);
+    for (const rating of ['again', 'hard', 'good', 'easy'] as const) {
+      const fromNative = applyAnswer(native, '映#lecture', rating, t3);
+      const fromRestored = applyAnswer(restored, '映#lecture', rating, t3);
+      expect(JSON.parse(JSON.stringify(fromRestored)), rating).toEqual(JSON.parse(JSON.stringify(fromNative)));
+    }
+    // Et la réponse s'enregistre : l'état restauré reste utilisable en base.
+    const next = applyAnswer(restored, '映#lecture', 'good', t3);
+    await saveState(next, { cardId: '映#lecture', at: +t3, rating: 'good', free: false, studyDay: '2026-06-04' });
+    const saved = (await allStates()).get('映#lecture')!;
+    expect(saved.exposures).toBe(3);
+    expect(saved.introducedOn).toBe(s1.introducedOn);
+    expect(+new Date(saved.fsrs.due)).toBeGreaterThan(+t3);
+    expect(await getDb().log.count()).toBe(2);
   });
 
   it("exportBackup n'enregistre pas la date de sauvegarde ; markBackupDelivered le fait", async () => {

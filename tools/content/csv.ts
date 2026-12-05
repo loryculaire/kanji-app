@@ -1,5 +1,3 @@
-import type { Level } from '../../src/domain/types';
-
 /** Analyse CSV (guillemets, guillemets doublés, retours à la ligne entre guillemets). */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -59,13 +57,6 @@ export function parseDeck(text: string): {
     out.push({ written, kana, en: (r[im] ?? '').trim() });
   }
   return { rows: out, skipped };
-}
-
-export function parseDeckCsv(
-  text: string,
-  _level: Level,
-): { written: string; kana: string; en: string }[] {
-  return parseDeck(text).rows;
 }
 
 /** Kanji d'une forme écrite (U+4E00–U+9FFF, sans doublons) ; « 々 » n'en est pas un. */

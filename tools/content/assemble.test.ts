@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { FrFile } from '../../src/domain/types';
 import { assemble } from './assemble';
-import { kanjiOf, parseDeckCsv } from './csv';
+import { kanjiOf, parseDeck } from './csv';
 import { validateFr } from './validateFr';
 
 const fx = (n: string) => readFileSync(join(__dirname, 'fixtures', n), 'utf8');
@@ -30,17 +30,14 @@ describe('kanjiOf', () => {
   });
 });
 
-describe('parseDeckCsv', () => {
+describe('parseDeck', () => {
   it('prend la première forme et gère les guillemets', () => {
-    const rows = parseDeckCsv(
-      'expression,reading,meaning,tags,guid\n足; 脚,あし,"foot, leg",JLPT_N5,x',
-      5,
-    );
+    const { rows } = parseDeck('expression,reading,meaning,tags,guid\n足; 脚,あし,"foot, leg",JLPT_N5,x');
     expect(rows[0].written).toBe('足');
     expect(rows[0].en).toBe('foot, leg');
   });
   it('retire parenthèses et ～', () => {
-    const rows = parseDeckCsv('expression,reading,meaning,tags,guid\n～円,えん,yen,t,x\n(お)茶,ちゃ,tea,t,y', 5);
+    const { rows } = parseDeck('expression,reading,meaning,tags,guid\n～円,えん,yen,t,x\n(お)茶,ちゃ,tea,t,y');
     expect(rows.map((r) => r.written)).toEqual(['円', '茶']);
   });
 });

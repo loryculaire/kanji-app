@@ -4,8 +4,9 @@ import {
   type BackupFailure, type BackupFile,
 } from '../../storage/backup';
 import { lastBackupAt } from '../../storage/repo';
-import { deliverFile, downloadFile } from '../backupDelivery';
-import type { AppData } from '../useAppData';
+import { afterDelivery, deliverFile, downloadFile } from '../backupDelivery';
+import { SavedQuestion, StatusMessage, type Message } from '../StatusMessage';
+import { protectStorage, type AppData } from '../useAppData';
 
 export const BACKUP_MESSAGES: Record<BackupFailure, string> = {
   'pas-une-sauvegarde': "Ce fichier n'est pas une sauvegarde de l'app. Choisis un fichier « app-kanji-….json » créé par « Sauvegarder ».",
@@ -23,7 +24,6 @@ export function backupFileName(now: Date): string {
   return `app-kanji-${now.getFullYear()}-${deuxChiffres(now.getMonth() + 1)}-${deuxChiffres(now.getDate())}.json`;
 }
 
-type Message = { kind: 'ok' | 'info' | 'error'; text: string } | null;
 interface Pending {
   backup: BackupFile;
   raw: unknown;
@@ -51,6 +51,8 @@ export function Backup({ data }: { data: AppData }) {
   const [last, setLast] = useState<number | null>(null);
   const [message, setMessage] = useState<Message>(null);
   const [pending, setPending] = useState<Pending | null>(null);
+  /** Fichier téléchargé dont l'app attend la confirmation (« Le fichier est-il bien enregistré ? »). */
+  const [asking, setAsking] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const input = useRef<HTMLInputElement>(null);
@@ -64,6 +66,7 @@ export function Backup({ data }: { data: AppData }) {
     if (busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
+    setAsking(null);
     try {
       await job();
     } finally {
@@ -94,7 +97,7 @@ export function Backup({ data }: { data: AppData }) {
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [refreshPrepared]);
 
-  /** Marque la date de sauvegarde une fois la remise faite ; une erreur d'écriture devient un message. */
+  /** Marque la date de sauvegarde (partage abouti, ou fichier confirmé) ; une erreur d'écriture devient un message. */
   const finish = async (text: string) => {
     try {
       await markBackupDelivered(new Date());
@@ -129,16 +132,38 @@ export function Backup({ data }: { data: AppData }) {
         setMessage({ kind: 'error', text: "Le fichier n'a pas pu être remis. Essaie « Télécharger le fichier » ou « Copier le contenu »." });
         return;
       }
-      if (result.outcome === 'cancelled') {
+      const next = afterDelivery(result);
+      if (next === 'rien') {
         setMessage({ kind: 'info', text: "Partage annulé : la sauvegarde n'a pas été enregistrée." });
-        return;
+      } else if (next === 'marquer') {
+        await finish(`Sauvegarde remise : ${p.file.name}. Range-la où tu veux, par exemple dans iCloud Drive.`);
+      } else {
+        ask(
+          p.file.name,
+          result.fellBack
+            ? `Le partage n'a pas fonctionné : le fichier ${p.file.name} a été téléchargé à la place.`
+            : `Le fichier ${p.file.name} a été téléchargé.`,
+        );
       }
-      await finish(
-        result.fellBack
-          ? `Le partage n'a pas fonctionné : le fichier ${p.file.name} a été téléchargé à la place. Range-le où tu veux, par exemple dans iCloud Drive.`
-          : `Sauvegarde remise : ${p.file.name}. Range-la où tu veux, par exemple dans iCloud Drive.`,
-      );
     });
+
+  /** Après un téléchargement : l'app ne sait pas si le fichier est enregistré, elle le demande. */
+  const ask = (fileName: string, text: string) => {
+    setMessage({ kind: 'info', text });
+    setAsking(fileName);
+  };
+
+  const confirmSaved = (fileName: string) =>
+    run(() => finish(`Sauvegarde enregistrée : ${fileName}. Range-la où tu veux, par exemple dans iCloud Drive.`));
+
+  const notSaved = () => {
+    setAsking(null);
+    const copier = typeof navigator.clipboard?.writeText === 'function' ? ', ou « Copier le contenu » puis colle-le dans un fichier texte' : '';
+    setMessage({
+      kind: 'info',
+      text: `La sauvegarde n’est pas marquée comme faite. Réessaie « Sauvegarder » ou « Télécharger le fichier »${copier}.`,
+    });
+  };
 
   const download = () =>
     run(async () => {
@@ -154,7 +179,7 @@ export function Backup({ data }: { data: AppData }) {
         setMessage({ kind: 'error', text: "Le téléchargement n'a pas pu démarrer. Essaie « Copier le contenu »." });
         return;
       }
-      await finish(`Sauvegarde remise : ${p.file.name} a été téléchargé.`);
+      ask(p.file.name, `Le fichier ${p.file.name} a été téléchargé.`);
     });
 
   const copy = () =>
@@ -207,6 +232,8 @@ export function Backup({ data }: { data: AppData }) {
         return;
       }
       setPending(null);
+      // Données restaurées sur ce téléphone : on demande qu'elles ne soient pas purgées.
+      void protectStorage();
       await data.reload();
       await refreshLast();
       void refreshPrepared();
@@ -245,7 +272,7 @@ export function Backup({ data }: { data: AppData }) {
           ref={input}
           className="file-hidden"
           type="file"
-          accept=".json,application/json"
+          accept=".json,application/json,.txt,text/plain"
           aria-label="Fichier de sauvegarde à restaurer"
           tabIndex={-1}
           onChange={(e) => {
@@ -269,16 +296,10 @@ export function Backup({ data }: { data: AppData }) {
             </button>
           </div>
         )}
-        {message &&
-          (message.kind === 'error' ? (
-            <p role="alert" className="error">
-              {message.text}
-            </p>
-          ) : (
-            <p role="status" className={`status${message.kind === 'info' ? ' info' : ''}`}>
-              {message.text}
-            </p>
-          ))}
+        <StatusMessage message={message} />
+        {asking && (
+          <SavedQuestion fileName={asking} busy={busy} onYes={() => void confirmSaved(asking)} onNo={notSaved} />
+        )}
       </section>
       <a className="btn" href="#">
         Retour

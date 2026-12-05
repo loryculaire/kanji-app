@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import type { Exercise } from '../domain/types';
 
 export type SessionExercise = Exercise | 'all';
-const EXERCISES: readonly SessionExercise[] = ['lecture', 'rappel', 'ecriture', 'kanji-kana', 'kana-kanji', 'all'];
+/** Exercices d'une séance, dans l'ordre du lanceur. */
+export const SESSION_EXERCISES: readonly SessionExercise[] = ['lecture', 'rappel', 'ecriture', 'kanji-kana', 'kana-kanji', 'all'];
 
 export type Route =
   | { name: 'home' }
@@ -19,7 +20,7 @@ export function parseRoute(hash: string): Route {
   if (h === 'selection-nouvelle') return { name: 'editor', id: null };
   if (h.startsWith('selection-')) return { name: 'editor', id: h.slice('selection-'.length) };
   const m = /^(seance|libre)\/([^/]+)\/([^/]+)$/.exec(h);
-  if (m && (EXERCISES as readonly string[]).includes(m[3])) {
+  if (m && (SESSION_EXERCISES as readonly string[]).includes(m[3])) {
     return { name: 'session', id: m[2], exercise: m[3] as SessionExercise, free: m[1] === 'libre' };
   }
   if (h.startsWith('lancer-')) return { name: 'launch', id: h.slice('lancer-'.length) };

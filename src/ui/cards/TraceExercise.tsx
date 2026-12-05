@@ -7,6 +7,7 @@ import * as repo from '../../storage/repo';
 import { TracingCompare } from '../tracing/TracingCompare';
 import { TracingFree } from '../tracing/TracingFree';
 import { TracingLive } from '../tracing/TracingLive';
+import { errorsLabel } from '../tracing/labels';
 import { CardBack } from './CardBack';
 import type { CardProps } from './cardProps';
 import { RATING_NAMES, RatingBar } from './RatingBar';
@@ -16,8 +17,6 @@ type LiveResult = { mistakes: number; hintUsed: boolean };
 type Shot = { drawing: string; strokeCount: number };
 /** Comment la carte s'est terminée : tracé fini, modèle demandé, ou kanji sans données (réponse de tête). */
 type End = 'traced' | 'gave-up' | 'no-data';
-
-const errors = (n: number) => `${n} erreur${n > 1 ? 's' : ''}`;
 
 interface Props {
   card: CardProps;
@@ -147,7 +146,7 @@ export function TraceExercise({ card, plan, prompt, hint, showWord = false }: Pr
     suggested = suggestRatingForAll(results);
     const mistakes = results.reduce((sum, r) => sum + r.mistakes, 0);
     const hint = results.some((r) => r.hintUsed) ? ' · indice utilisé' : '';
-    summary = `Terminé : ${errors(mistakes)}${hint} · note proposée : ${RATING_NAMES[suggested]}`;
+    summary = `Terminé : ${errorsLabel(mistakes)}${hint} · note proposée : ${RATING_NAMES[suggested]}`;
   } else if (end === 'traced') {
     summary = 'Compare avec le modèle, puis note-toi.';
   }

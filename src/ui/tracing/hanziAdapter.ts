@@ -150,6 +150,8 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   void writer.quiz(quizOptions).then(() => {
     // Détruit avant le démarrage du quiz : on n'arrête que CE writer (l'hôte peut déjà servir à un autre).
     if (destroyed) release();
+    // Quiz prêt à recevoir des traits (état observable par les tests).
+    else root.dataset.quiz = 'pret';
   });
 
   return {

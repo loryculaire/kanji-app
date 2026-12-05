@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { StrokeData } from '../../domain/types';
 import { createLiveQuiz, paddingFor, type LiveQuiz } from './hanziAdapter';
+import { errorsLabel } from './labels';
 import './tracing.css';
 
 /** Délai entre la fin du kanji et `onDone`, le temps de voir le kanji se surligner. */
@@ -23,8 +24,6 @@ interface Progress {
 }
 
 const START: Progress = { index: 0, mistakes: 0, hintFor: null, hintUsed: false, done: false };
-
-const errors = (n: number) => `${n} erreur${n > 1 ? 's' : ''}`;
 
 export function TracingLive({ char, data, leniency, showOutline, onDone }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -104,8 +103,8 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
   };
 
   const status = progress.done
-    ? `Terminé${progress.mistakes ? ` · ${errors(progress.mistakes)}` : ''}`
-    : `Trait ${progress.index + 1} / ${total}${progress.mistakes ? ` · ${errors(progress.mistakes)}` : ''}`;
+    ? `Terminé${progress.mistakes ? ` · ${errorsLabel(progress.mistakes)}` : ''}`
+    : `Trait ${progress.index + 1} / ${total}${progress.mistakes ? ` · ${errorsLabel(progress.mistakes)}` : ''}`;
 
   return (
     <div className="tracing">

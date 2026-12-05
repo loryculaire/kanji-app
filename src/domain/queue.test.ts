@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { applyAnswer, applyFreeAnswer, buildCalendarQueue, pickNext, type CardState, type QueueInput } from './queue';
+import {
+  applyAnswer, applyFreeAnswer, buildCalendarQueue, emptyQueueReason, pickNext, type CardState, type QueueInput,
+} from './queue';
 import { scopeCards } from './eligibility';
 import { emptyCard, isLearning } from './scheduler';
 import { studyDay } from './day';
@@ -397,5 +399,42 @@ describe('applyAnswer / applyFreeAnswer', () => {
     const f = applyFreeAnswer(undefined, '映#ecriture', NOW);
     expect(f).toEqual({ cardId: '映#ecriture', fsrs: emptyCard(NOW), introducedOn: null, exposures: 1 });
     expect(applyFreeAnswer(f, '映#ecriture', NOW).introducedOn).toBeNull();
+  });
+});
+
+describe('emptyQueueReason : pourquoi rien n’est servi', () => {
+  it('sélection neuve, « Rappel » : les mots attendent que leurs kanji soient vus', () => {
+    const scope = scopeCards(new Set(['映', '画']), smallContent(), 'rappel');
+    expect(scope).toEqual(['映画|えいが#rappel']);
+    expect(buildCalendarQueue(input({ scope })).fresh).toEqual([]);
+    expect(emptyQueueReason(input({ scope }))).toBe('kanji-non-vus');
+  });
+
+  it('un seul kanji du mot vu : toujours en attente ; les deux vus : plus de raison (le mot est servi)', () => {
+    const scope = scopeCards(new Set(['映', '画']), smallContent(), 'kana-kanji');
+    const old = new Date(+NOW - 3 * DAY);
+    const one = mapOf([answered('映#lecture', old, ['good'])]);
+    expect(emptyQueueReason(input({ scope, states: one }))).toBe('kanji-non-vus');
+    const both = mapOf([answered('映#lecture', old, ['good']), answered('画#lecture', old, ['good'])]);
+    expect(buildCalendarQueue(input({ scope, states: both })).fresh).toEqual(['映画|えいが#kana-kanji']);
+    expect(emptyQueueReason(input({ scope, states: both }))).toBeNull();
+  });
+
+  it('quota du jour atteint : « quota », même pour des mots en attente', () => {
+    const { ids, content } = manyKanji(25);
+    const introducedToday = ids.slice(0, 20).map((id) => `${id}#lecture`);
+    const states = mapOf(introducedToday.map((c) => answered(c, NOW, ['easy'])));
+    const scope = scopeCards(new Set(ids), content, 'ecriture');
+    expect(buildCalendarQueue(input({ scope, states, content, introducedToday })).fresh).toEqual([]);
+    expect(emptyQueueReason(input({ scope, states, content, introducedToday }))).toBe('quota');
+    const words = scopeCards(new Set(['映', '画']), smallContent(), 'rappel');
+    expect(emptyQueueReason(input({ scope: words, newPerDay: 0 }))).toBe('quota');
+  });
+
+  it('tout est déjà introduit et à jour : aucune raison particulière', () => {
+    const scope = ['映#lecture'];
+    const states = mapOf([answered('映#lecture', new Date(+NOW - 3 * DAY), ['easy'])]);
+    expect(emptyQueueReason(input({ scope, states }))).toBeNull();
+    expect(emptyQueueReason(input({ scope: [] }))).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { strokesLabel } from './labels';
 import './tracing.css';
 
 type Pt = [number, number];
@@ -6,8 +7,6 @@ type Pt = [number, number];
 interface Props {
   onValidated: (drawing: string, strokeCount: number) => void;
 }
-
-const strokesLabel = (n: number) => `${n} trait${n > 1 ? 's' : ''}`;
 
 /** Tracé libre au doigt, sans correction. Une instance par kanji (le parent change sa `key`). */
 export function TracingFree({ onValidated }: Props) {

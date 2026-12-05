@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildIndex } from '../content/index';
+import { buildIndex, loadContent } from '../content/index';
 import {
   eligibleWords,
   elementOf,
   exampleWords,
+  hasOtherReading,
   needsMeaningHint,
   scopeCards,
   toutKanji,
@@ -55,6 +56,25 @@ describe('eligibility', () => {
   it('detects homophones', () => {
     expect(needsMeaningHint(kouenParc, [kouenParc, kouenConf])).toBe(true);
     expect(needsMeaningHint(kouenParc, [kouenParc, eiga])).toBe(false);
+  });
+  it('même forme écrite, autre lecture : indice de sens (明日 あした / あす)', () => {
+    const ashita = w('明日', 'あした', ['明', '日']);
+    const asu = w('明日', 'あす', ['明', '日']);
+    expect(hasOtherReading(ashita, [ashita, asu])).toBe(true);
+    expect(hasOtherReading(asu, [ashita, asu])).toBe(true);
+    // Homophones (même lecture, autre forme) : pas d'ambiguïté au recto de « Kanji → kana ».
+    expect(hasOtherReading(kouenParc, [kouenParc, kouenConf])).toBe(false);
+    expect(hasOtherReading(eiga, [eiga])).toBe(false);
+  });
+  it('contenu réel : 明日, 一日, 開く, 止める, 空く ont plusieurs lectures, pas 映画', () => {
+    const words = [...loadContent().words.values()];
+    const byForm = (written: string) => words.filter((x) => x.written === written);
+    for (const written of ['明日', '一日', '開く', '止める', '空く']) {
+      const forms = byForm(written);
+      expect(forms.length, written).toBeGreaterThan(1);
+      for (const x of forms) expect(hasOtherReading(x, words), x.id).toBe(true);
+    }
+    expect(hasOtherReading(byForm('映画')[0], words)).toBe(false);
   });
   it('gives at most 3 example words', () => {
     const pool = ['a', 'b', 'c', 'd'].map((x) => w(`映${x}`, x, ['映']));

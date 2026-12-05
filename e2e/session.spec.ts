@@ -331,3 +331,23 @@ test('périmètre vide : exercice signalé inactif, pas de relance d’une séan
     await expect(page.getByRole('link', { name: 'Accueil' })).toBeVisible();
   }
 });
+
+test('lanceur, sélection neuve : « Rappel » et « Kana → kanji » expliquent qu’il faut d’abord voir les kanji', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['映', '画']);
+  await ligne(page, 'Cours').getByRole('link').first().click();
+  await expect(page.getByRole('heading', { name: 'Cours' })).toBeVisible();
+  const explication = page.getByTestId('explication-vide');
+  await expect(page.locator('p.count')).toHaveText('0 dues · 2 nouv.');
+  await expect(explication).toHaveCount(0);
+  for (const ex of ['Rappel', 'Kana → kanji']) {
+    await page.getByRole('radio', { name: ex, exact: true }).check();
+    await expect(page.getByText('Rien à réviser pour l’instant.')).toBeVisible();
+    await expect(explication).toContainText('Les mots arrivent une fois tous leurs kanji vus');
+    await expect(explication).toContainText('« Réviser quand même »');
+    await expect(page.getByRole('button', { name: 'Commencer' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Réviser quand même' })).toBeEnabled();
+  }
+  await page.getByRole('radio', { name: 'Lecture', exact: true }).check();
+  await expect(explication).toHaveCount(0);
+});

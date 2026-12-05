@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { checkWordReading, hasKanji, hasLatin, kanjiReadingAccepts, otherReadings } from '../../domain/kana';
-import { needsMeaningHint } from '../../domain/eligibility';
+import { hasOtherReading } from '../../domain/eligibility';
 import * as repo from '../../storage/repo';
 import { KeyboardHelp } from '../KeyboardHelp';
 import { CardBack } from './CardBack';
@@ -60,7 +60,7 @@ export function CardKanjiKana(props: CardProps) {
     })();
   }, []);
 
-  // Autre lecture : on compare à toutes les lectures connues de cette forme écrite, pas seulement à la sélection.
+  // Autre lecture et indice de sens : toutes les lectures connues de cette forme écrite, pas seulement la sélection.
   const allWords = useMemo(() => [...content.words.values()], [content]);
 
   if (!word && !kanji) {
@@ -134,7 +134,13 @@ export function CardKanjiKana(props: CardProps) {
     return (
       <div className="card">
         <p className={`typed-result typed-${outcome}`} data-testid="resultat" role="status">
-          {outcome === 'juste' ? 'Juste' : `Faux : tu as tapé « ${typed} »`}
+          {outcome === 'juste' ? (
+            'Juste'
+          ) : (
+            <>
+              Faux : tu as tapé « <span lang="ja">{typed}</span> »
+            </>
+          )}
         </p>
         <CardBack element={elementId} content={content} pool={pool} />
         {others.length > 0 && (
@@ -167,7 +173,7 @@ export function CardKanjiKana(props: CardProps) {
         <span className={word ? 'front-word' : 'front-kanji'} lang="ja">
           {front}
         </span>
-        {word && needsMeaningHint(word, pool) && <span className="front-fr">{word.fr.join(', ')}</span>}
+        {word && hasOtherReading(word, allWords) && <span className="front-fr">{word.fr.join(', ')}</span>}
       </div>
       {message && (
         <p className="typed-result typed-info" data-testid="resultat" role="status">

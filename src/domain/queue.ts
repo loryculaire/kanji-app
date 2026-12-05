@@ -42,6 +42,28 @@ function byDue(states: Map<CardId, CardState>) {
   return (a: CardId, b: CardId) => dueTime(states.get(a)!) - dueTime(states.get(b)!);
 }
 
+/**
+ * Introduites aujourd'hui (la liste de l'appelant, complétée par les états : toute l'app), éléments déjà
+ * introduits un jour, et nouvelles cartes encore permises aujourd'hui.
+ */
+function introductions(i: QueueInput) {
+  const today = studyDay(i.now);
+  const introducedTodaySet = new Set(i.introducedToday);
+  const introducedElements = new Set<string>();
+  for (const [card, s] of i.states) {
+    if (!isIntroduced(s)) continue;
+    introducedElements.add(elementOf(card).elementId);
+    if (s.introducedOn === today) introducedTodaySet.add(card);
+  }
+  const quota = Math.max(0, i.newPerDay - introducedTodaySet.size);
+  return { introducedTodaySet, introducedElements, quota };
+}
+
+/** Vrai si tous les kanji du mot ont été introduits (une carte de chacun déjà répondue au calendrier). */
+function wordUnlocked(kanji: string[], introducedElements: ReadonlySet<string>): boolean {
+  return kanji.every((kid) => introducedElements.has(kid));
+}
+
 export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardId[] } {
   const { states, content } = i;
   const scope = [...new Set(i.scope)].filter((c) => inContent(c, content));
@@ -55,15 +77,7 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
     })
     .sort(byDue(states));
 
-  // Introduites aujourd'hui : la liste de l'appelant, complétée par les états (toute l'app).
-  const introducedTodaySet = new Set(i.introducedToday);
-  const introducedElements = new Set<string>();
-  for (const [card, s] of states) {
-    if (!isIntroduced(s)) continue;
-    introducedElements.add(elementOf(card).elementId);
-    if (s.introducedOn === today) introducedTodaySet.add(card);
-  }
-  const quota = Math.max(0, i.newPerDay - introducedTodaySet.size);
+  const { introducedTodaySet, introducedElements, quota } = introductions(i);
   if (quota === 0) return { due, fresh: [] };
   const startedToday = new Set([...introducedTodaySet].map((c) => elementOf(c).elementId));
 
@@ -86,7 +100,7 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
   for (const [elementId, exercises] of pending) {
     const k = content.kanji.get(elementId);
     const w = content.words.get(elementId);
-    if (w && !k && !w.kanji.every((kid) => introducedElements.has(kid))) continue;
+    if (w && !k && !wordUnlocked(w.kanji, introducedElements)) continue;
     const order: readonly Exercise[] = k ? KANJI_EXERCISES : WORD_EXERCISES;
     const first = order.find((e) => exercises.has(e));
     if (!first) continue;
@@ -101,6 +115,24 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
     (a, b) => Number(a.isWord) - Number(b.isWord) || b.level - a.level || a.order - b.order,
   );
   return { due, fresh: candidates.slice(0, quota).map((c) => c.card) };
+}
+
+/**
+ * Pourquoi une file du calendrier ne propose aucune nouvelle carte, pour l'expliquer au lanceur :
+ * - 'quota' : le quota de nouvelles cartes du jour est atteint alors qu'il reste des cartes jamais vues ;
+ * - 'kanji-non-vus' : des cartes de mots attendent que tous leurs kanji aient été vus ;
+ * - null : rien de particulier (tout est vu et à jour, ou le périmètre est vide).
+ */
+export function emptyQueueReason(i: QueueInput): 'quota' | 'kanji-non-vus' | null {
+  const scope = [...new Set(i.scope)].filter((c) => inContent(c, i.content) && !isIntroduced(i.states.get(c)));
+  if (scope.length === 0) return null;
+  const { introducedElements, quota } = introductions(i);
+  if (quota === 0) return 'quota';
+  const waiting = scope.some((c) => {
+    const w = i.content.words.get(elementOf(c).elementId);
+    return w !== undefined && !i.content.kanji.has(w.id) && !wordUnlocked(w.kanji, introducedElements);
+  });
+  return waiting ? 'kanji-non-vus' : null;
 }
 
 /**

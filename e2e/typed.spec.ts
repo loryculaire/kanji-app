@@ -77,7 +77,7 @@ async function ouvrir(page: Page, kanji: string[], autres: string[], cible?: str
   await page.getByRole('listitem').filter({ hasText: 'Cours' }).getByRole('link').first().click();
   await page.getByRole('radio', { name: 'Kanji → kana', exact: true }).check();
   await page.getByRole('button', { name: 'Commencer' }).click();
-  if (cible) await expect(page.getByTestId('recto')).toHaveText(cible);
+  if (cible) await expect(page.getByTestId('recto').locator('[lang=ja]')).toHaveText(cible);
 }
 
 /** Une lecture juste de chaque carte du périmètre 映 + 画. */
@@ -152,6 +152,18 @@ test('autre lecture : message, nouvelle saisie, aucune faute comptée', async ({
   await champ(page).fill('あした');
   await page.getByRole('button', { name: 'Valider' }).click();
   await expect(page.getByTestId('resultat')).toHaveText('Juste');
+});
+
+test('même forme, autre lecture (明日 あした / あす) : le recto montre le sens attendu', async ({ page }) => {
+  await ouvrir(page, ['明', '日'], ['明', '日', '明るい|あかるい', '明日|あす'], '明日');
+  await fermerAide(page);
+  await expect(page.getByTestId('recto')).toContainText('demain');
+});
+
+test('forme écrite à une seule lecture (映画) : pas d’indice de sens au recto', async ({ page }) => {
+  await ouvrir(page, ['映', '画'], ['映', '画'], '映画');
+  await fermerAide(page);
+  await expect(page.getByTestId('recto')).toHaveText('映画');
 });
 
 test('champ vide : « Valider » inactif ; attributs du champ', async ({ page }) => {

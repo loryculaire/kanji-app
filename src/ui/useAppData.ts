@@ -26,6 +26,11 @@ let content: ContentIndex | null = null;
 const RELECTURE_IMPOSSIBLE =
   'Les données de l’app n’ont pas pu être relues : ce qui est affiché n’est peut-être pas à jour. Recharge l’app.';
 
+/** Demande le stockage persistant s'il y a des données ; sans effet visible, échec ignoré. */
+export function protectStorage(): Promise<boolean> {
+  return repo.persistIfData().catch(() => false);
+}
+
 async function fetchAll(): Promise<Loaded> {
   const [selections, states, settings, introducedToday] = await Promise.all([
     repo.listSelections(),
@@ -72,6 +77,8 @@ export function useAppData(): { data: AppData | null; error: StorageProblem | nu
         if (!alive) return;
         setLoaded(l);
         setError(null);
+        // À chaque démarrage : une demande refusée avant l'installation peut être acceptée ensuite.
+        void protectStorage();
       },
       (e: unknown) => {
         if (!alive) return;
@@ -87,9 +94,8 @@ export function useAppData(): { data: AppData | null; error: StorageProblem | nu
 
   const saveSelection = useCallback(
     async (s: Selection) => {
-      const first = (await repo.listSelections()).length === 0;
       await repo.saveSelection(s);
-      if (first) void repo.requestPersistence();
+      void protectStorage();
       await refresh();
     },
     [refresh],

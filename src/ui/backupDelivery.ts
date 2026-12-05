@@ -45,3 +45,14 @@ export async function deliverFile(
   download(file);
   return { outcome: 'downloaded', fellBack };
 }
+
+/**
+ * Ce que l'app peut conclure d'une remise. Un partage abouti a été accepté par la feuille de partage :
+ * la sauvegarde est marquée faite. Après un téléchargement, l'app ne peut pas savoir si le fichier a
+ * vraiment été enregistré (cas connu des apps installées sur iPhone) : elle le demande à l'utilisateur.
+ */
+export function afterDelivery(d: Delivery): 'marquer' | 'demander' | 'rien' {
+  if (d.outcome === 'shared') return 'marquer';
+  if (d.outcome === 'downloaded') return 'demander';
+  return 'rien';
+}

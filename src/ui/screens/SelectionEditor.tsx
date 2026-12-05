@@ -193,7 +193,9 @@ function LevelGroup(props: {
                 checked={checked.has(k)}
                 onChange={() => props.onToggle(k)}
               />
-              <span className="kchar">{k}</span>
+              <span className="kchar" lang="ja">
+                {k}
+              </span>
               <span id={`d-${k}`} className="kdesc">
                 <span className="kstate">{STATUS_LABEL[i.status]}</span>
                 <span className="kexp" aria-label={`exposition ${i.exposure}`}>

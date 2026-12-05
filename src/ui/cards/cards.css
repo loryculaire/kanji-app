@@ -16,7 +16,6 @@
 .front-kanji { font-size: 120px; line-height: 1.1; }
 .front-word { font-size: 56px; line-height: 1.2; word-break: keep-all; }
 .front-fr { font-size: 24px; }
-.front-readings { font-size: 18px; color: #6b7384; }
 .card-show { width: 100%; min-height: 52px; }
 
 .card-back {

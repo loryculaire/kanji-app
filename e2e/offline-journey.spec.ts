@@ -143,5 +143,31 @@ test('parcours complet réseau coupé : sélection, une séance de chaque exerci
     page.getByRole('button', { name: 'Sauvegarder' }).click(),
   ]);
   expect(download.suggestedFilename()).toBe('app-kanji-2026-03-04.json');
-  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await page.getByRole('button', { name: 'Oui, je l’ai' }).click();
+  await expect(page.getByRole('status')).toContainText('Sauvegarde enregistrée');
+});
+
+test('« À propos » hors ligne : les textes de licence fournis avec l’app s’ouvrent sous /kanji-app/licences/', async ({
+  page,
+  context,
+}) => {
+  await installerCache(page);
+  await context.setOffline(true);
+  await page.goto('./#a-propos');
+  await expect(page.getByRole('heading', { name: 'À propos' })).toBeVisible();
+  const attendus: [lien: string, fichier: string, texte: string][] = [
+    ['Texte de l’Arphic Public License', 'ARPHICPL.TXT', 'ARPHIC PUBLIC LICENSE'],
+    ['Texte de la LGPL', 'LGPL.txt', 'GNU LESSER GENERAL PUBLIC LICENSE'],
+    ['Notice d’animCJK', 'COPYING.txt', 'AnimCJK project'],
+    ['Textes des licences des bibliothèques', 'bibliotheques.txt', 'Apache License'],
+  ];
+  for (const [lien, fichier, texte] of attendus) {
+    const a = page.getByRole('link', { name: lien });
+    await expect(a).toHaveAttribute('href', `/kanji-app/licences/${fichier}`);
+    await a.click();
+    await expect(page).toHaveURL(new RegExp(`/kanji-app/licences/${fichier.replace('.', '\\.')}$`));
+    await expect(page.locator('body')).toContainText(texte);
+    await page.goBack();
+    await expect(page.getByRole('heading', { name: 'À propos' })).toBeVisible();
+  }
 });
