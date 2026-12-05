@@ -4,6 +4,7 @@ import { shouldRemindBackup } from '../../domain/backupReminder';
 import { buildCalendarQueue } from '../../domain/queue';
 import { lastBackupAt, reviewBounds } from '../../storage/repo';
 import type { AppData } from '../useAppData';
+import { InfoTip } from '../InfoTip';
 import { InstallBox } from './InstallHelp';
 
 function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
@@ -29,7 +30,10 @@ export function Home({ data }: { data: AppData }) {
       try {
         const [last, bounds] = await Promise.all([lastBackupAt(), reviewBounds()]);
         const remind = shouldRemindBackup({
-          lastBackupAt: last, firstReviewAt: bounds.first, lastReviewAt: bounds.last, now: Date.now(),
+          lastBackupAt: last,
+          firstReviewAt: bounds.first,
+          lastReviewAt: bounds.last,
+          now: Date.now(),
         });
         setReminder(remind ? { last } : null);
       } catch {
@@ -47,7 +51,12 @@ export function Home({ data }: { data: AppData }) {
   const rows = useMemo(() => {
     const now = new Date();
     return [
-      { id: 'tout', name: 'Tout', label: counts(toutKanji(data.selections), data, now), editable: false },
+      {
+        id: 'tout',
+        name: 'Tout',
+        label: counts(toutKanji(data.selections), data, now),
+        editable: false,
+      },
       ...data.selections.map((s) => ({
         id: s.id,
         name: s.name,
@@ -59,7 +68,30 @@ export function Home({ data }: { data: AppData }) {
 
   return (
     <main className="screen">
-      <h1>Mes sélections</h1>
+      <h1>
+        Mes sélections
+        <InfoTip about="l’écran d’accueil">
+          Une sélection est ta liste de kanji à réviser. Touche une ligne pour lancer une séance. « Tout » réunit les
+          kanji de toutes tes sélections.
+          <br />
+          <b>dues</b> : cartes déjà vues, à revoir aujourd’hui. <b>nouv.</b> : cartes jamais vues, proposées
+          aujourd’hui.
+        </InfoTip>
+      </h1>
+      {data.selections.length === 0 && (
+        <section className="welcome" data-testid="bienvenue">
+          <h2>Bienvenue</h2>
+          <p>Cette app t’aide à retenir les kanji et leurs mots, un peu chaque jour.</p>
+          <ol>
+            <li>Crée une sélection avec les kanji que tu veux apprendre.</li>
+            <li>Touche-la pour lancer une séance et choisis un exercice.</li>
+            <li>Note chaque carte : l’app décide quand te la remontrer.</li>
+          </ol>
+          <p>
+            <a href="#aide">Comment ça marche, en détail</a>
+          </p>
+        </section>
+      )}
       {reminder && (
         <p role="status" className="reminder" data-testid="rappel-sauvegarde">
           {reminder.last === null
@@ -87,7 +119,7 @@ export function Home({ data }: { data: AppData }) {
       </a>
       <InstallBox />
       <p className="home-links">
-        <a href="#reglages">Réglages</a> · <a href="#sauvegarde">Sauvegarde</a>
+        <a href="#aide">Aide</a> · <a href="#reglages">Réglages</a> · <a href="#sauvegarde">Sauvegarde</a>
       </p>
     </main>
   );

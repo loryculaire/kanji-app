@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { exposureOf, kanjiStatus, type KanjiStatus } from '../../domain/progress';
 import { BOOKS } from '../../content/books';
+import { InfoTip } from '../InfoTip';
 import { go } from '../router';
 import type { AppData } from '../useAppData';
 import { useDragSelect } from '../useDragSelect';
@@ -146,6 +147,11 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
         <span className="st st-en-apprentissage">apprentissage</span>
         <span className="st st-acquis">acquis</span>
         <span>×N : exposition (réponses données)</span>
+        <InfoTip about="les couleurs des cases">
+          <b>jamais vu</b> : aucune réponse encore. <b>apprentissage</b> : déjà vu, pas encore solide.{' '}
+          <b>acquis</b> : revu avec succès, prochain passage dans trois semaines ou plus. « ×N » compte tes
+          réponses sur ce kanji et ses mots.
+        </InfoTip>
       </p>
       <div className="tabs" role="tablist" aria-label="Listes de kanji">
         {[{ id: 'jlpt', name: 'Niveaux JLPT' }, ...BOOKS].map((t) => (

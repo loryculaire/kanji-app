@@ -12,7 +12,8 @@ export type Route =
   | { name: 'session'; id: string; exercise: SessionExercise; free: boolean }
   | { name: 'settings' }
   | { name: 'backup' }
-  | { name: 'about' };
+  | { name: 'about' }
+  | { name: 'help' };
 
 export function parseRoute(hash: string): Route {
   const h = hash.replace(/^#/, '');
@@ -27,6 +28,7 @@ export function parseRoute(hash: string): Route {
   if (h === 'reglages') return { name: 'settings' };
   if (h === 'sauvegarde') return { name: 'backup' };
   if (h === 'a-propos') return { name: 'about' };
+  if (h === 'aide') return { name: 'help' };
   return { name: 'home' };
 }
 

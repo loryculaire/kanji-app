@@ -20,7 +20,7 @@ const ligne = (page: import('@playwright/test').Page, nom: string) =>
 
 test('première ouverture : titre, ligne « Tout », bouton « Nouvelle sélection »', async ({ page }) => {
   await ouvrirAccueil(page);
-  await expect(page.getByRole('listitem')).toHaveCount(1);
+  await expect(page.locator('.sel-list').getByRole('listitem')).toHaveCount(1);
   await expect(ligne(page, 'Tout')).toContainText('0 dues · 0 nouv.');
   await expect(page.getByRole('link', { name: 'Nouvelle sélection' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Réglages' })).toBeVisible();
@@ -79,6 +79,7 @@ test('à 390 px : textes d’au moins 11 px sur une ligne, cibles tactiles d’a
   }
 
   await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
+  await expect(page.locator('.kstate').first()).toBeVisible();
   // Éditeur : boutons, liens, champ de nom et cases.
   for (const r of await hauteurs(page, 'main a, main button, main input[type=text], label.kcell')) {
     expect(r.h).toBeGreaterThanOrEqual(44);

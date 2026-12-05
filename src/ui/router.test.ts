@@ -16,6 +16,10 @@ describe('routes de séance', () => {
     expect(parseRoute('#lab')).toEqual({ name: 'home' });
   });
 
+  it('lit l’écran d’aide', () => {
+    expect(parseRoute('#aide')).toEqual({ name: 'help' });
+  });
+
   it('lit les écrans réglages, sauvegarde et à propos', () => {
     expect(parseRoute('#reglages')).toEqual({ name: 'settings' });
     expect(parseRoute('#sauvegarde')).toEqual({ name: 'backup' });

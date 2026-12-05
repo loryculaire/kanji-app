@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { scopeCards } from '../../domain/eligibility';
 import { buildCalendarQueue, emptyQueueReason, type QueueInput } from '../../domain/queue';
+import { InfoTip } from '../InfoTip';
 import { go, sessionHash, SESSION_EXERCISES, type SessionExercise } from '../router';
 import { EXERCISE_LABELS, selectionScope } from '../scope';
 import type { AppData } from '../useAppData';
@@ -30,7 +31,31 @@ export function Launcher({ data, id }: { data: AppData; id: string }) {
     <main className="screen">
       <h1>{sel.name}</h1>
       <fieldset className="ex-choices">
-        <legend>Exercice</legend>
+        <legend>
+          Exercice
+          <InfoTip about="les exercices">
+            <ul>
+              <li>
+                <b>Lecture</b> : tu vois le kanji ou le mot, tu cherches son sens et sa lecture.
+              </li>
+              <li>
+                <b>Rappel</b> : tu vois le sens français, tu cherches le mot japonais.
+              </li>
+              <li>
+                <b>Écriture</b> : tu vois le sens d’un kanji, tu le traces au doigt.
+              </li>
+              <li>
+                <b>Kanji → kana</b> : tu tapes la lecture au clavier japonais.
+              </li>
+              <li>
+                <b>Kana → kanji</b> : tu vois la lecture d’un mot, tu traces ses kanji.
+              </li>
+              <li>
+                <b>Tous mélangés</b> : un peu de tout. « vide » : aucune carte de ce type dans la sélection.
+              </li>
+            </ul>
+          </InfoTip>
+        </legend>
         {SESSION_EXERCISES.map((e) => {
           const empty = scopeCards(sel.kanji, data.content, e).length === 0;
           return (
@@ -49,9 +74,16 @@ export function Launcher({ data, id }: { data: AppData; id: string }) {
           );
         })}
       </fieldset>
-      <p className="count">
-        {nothing ? 'Rien à réviser pour l’instant.' : `${counts.due} dues · ${counts.fresh} nouv.`}
-      </p>
+      <div className="count-row">
+        <p className="count">
+          {nothing ? 'Rien à réviser pour l’instant.' : `${counts.due} dues · ${counts.fresh} nouv.`}
+        </p>
+        <InfoTip about="les compteurs">
+          <b>dues</b> : cartes déjà vues, à revoir aujourd’hui. <b>nouv.</b> : cartes jamais vues, proposées aujourd’hui
+          (au plus {data.settings.newPerDay} par jour, voir les Réglages). Les mots n’arrivent qu’une fois tous leurs
+          kanji vus.
+        </InfoTip>
+      </div>
       {reason && (
         <p className="note launch-why" data-testid="explication-vide">
           {reason === 'kanji-non-vus'
@@ -83,6 +115,12 @@ export function Launcher({ data, id }: { data: AppData; id: string }) {
           Retour
         </a>
       </div>
+      <p className="tip-row">
+        <InfoTip about="séance ou entraînement libre" label="Quelle différence ?">
+          <b>Commencer</b> suit le calendrier : les cartes dues et les nouvelles du jour. <b>Réviser quand même</b> est
+          un entraînement libre sur toutes les cartes de la sélection : tes notes n’y changent pas le calendrier.
+        </InfoTip>
+      </p>
     </main>
   );
 }

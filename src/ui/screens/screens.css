@@ -207,3 +207,12 @@ a.btn-primary { display: block; }
 .install-box summary { padding: 12px 0; line-height: 20px; color: var(--accent); cursor: pointer; }
 .install-box h3 { font-size: 15px; margin: 8px 0 4px; }
 .install-box ol { margin: 0 0 8px; padding-left: 22px; }
+
+/* Accueil sans sélection : mot de bienvenue et premiers pas. */
+.welcome { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.welcome h2 { font-size: 17px; margin: 0 0 6px; }
+.welcome p { margin: 0 0 8px; }
+.welcome ol { margin: 0 0 8px; padding-left: 22px; }
+.welcome li { margin: 0 0 4px; }
+.welcome a { color: var(--accent); display: inline-flex; align-items: center; min-height: 44px; }
+.welcome > :last-child { margin-bottom: 0; }

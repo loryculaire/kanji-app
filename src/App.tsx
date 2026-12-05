@@ -2,6 +2,7 @@ import './ui/screens/screens.css';
 import { useRoute } from './ui/router';
 import { useAppData } from './ui/useAppData';
 import { About } from './ui/screens/About';
+import { Help } from './ui/screens/Help';
 import { Backup } from './ui/screens/Backup';
 import { Home } from './ui/screens/Home';
 import { Launcher } from './ui/screens/Launcher';
@@ -56,6 +57,8 @@ function Screen({ data, error }: Pick<ReturnType<typeof useAppData>, 'data' | 'e
       return <Backup data={data} />;
     case 'about':
       return <About />;
+    case 'help':
+      return <Help newPerDay={data.settings.newPerDay} />;
     default:
       return <Home data={data} />;
   }

@@ -3,6 +3,7 @@ import { parseLeniency, parseNewPerDay } from '../../domain/settingsInput';
 import { saveSettings } from '../../storage/repo';
 import type { Settings as SettingsValues } from '../../storage/db';
 import type { AppData } from '../useAppData';
+import { InfoTip } from '../InfoTip';
 import { readTheme, saveTheme, type ThemeChoice } from '../theme';
 import { InstallHelp } from './InstallHelp';
 
@@ -38,27 +39,33 @@ export function Settings({ data }: { data: AppData }) {
     <main className="screen">
       <h1>Réglages</h1>
       <section className="sec set-fields">
-        <label className="field">
-          Nouvelles cartes par jour
-          <input
-            type="text"
-            inputMode="numeric"
-            value={perDay}
-            aria-invalid={perDayError}
-            onFocus={() => setPerDayError(false)}
-            onChange={(e) => setPerDay(e.target.value)}
-            onBlur={() => {
-              const n = parseNewPerDay(perDay);
-              if (n === null) {
-                setPerDayError(true);
-                setPerDay(String(latest.current.newPerDay));
-              } else {
-                setPerDay(String(n));
-                if (n !== latest.current.newPerDay) void save({ newPerDay: n });
-              }
-            }}
-          />
-        </label>
+        <div className="with-tip">
+          <label className="field">
+            Nouvelles cartes par jour
+            <input
+              type="text"
+              inputMode="numeric"
+              value={perDay}
+              aria-invalid={perDayError}
+              onFocus={() => setPerDayError(false)}
+              onChange={(e) => setPerDay(e.target.value)}
+              onBlur={() => {
+                const n = parseNewPerDay(perDay);
+                if (n === null) {
+                  setPerDayError(true);
+                  setPerDay(String(latest.current.newPerDay));
+                } else {
+                  setPerDay(String(n));
+                  if (n !== latest.current.newPerDay) void save({ newPerDay: n });
+                }
+              }}
+            />
+          </label>
+          <InfoTip about="le quota quotidien">
+            Nombre maximal de cartes jamais vues que l’app te propose chaque jour. Chaque nouvelle carte crée des
+            révisions les jours suivants : monte doucement. 0 : uniquement des révisions.
+          </InfoTip>
+        </div>
         {perDayError && (
           <p role="alert" className="error">
             Valeur refusée : entre un nombre entier entre 0 et 200. L’ancienne valeur est rétablie.
@@ -89,61 +96,79 @@ export function Settings({ data }: { data: AppData }) {
           ))}
         </fieldset>
 
-        <fieldset className="set-group">
-          <legend>Variante de tracé</legend>
-          {(
-            [
-              ['live', 'Correction en direct'],
-              ['free', 'Tracé libre puis modèle'],
-            ] as const
-          ).map(([v, label]) => (
-            <label key={v} className="set-choice">
-              <input
-                type="radio"
-                name="tracingMode"
-                checked={values.tracingMode === v}
-                onChange={() => void save({ tracingMode: v })}
-              />
-              {label}
-            </label>
-          ))}
-        </fieldset>
+        <div className="with-tip">
+          <fieldset className="set-group">
+            <legend>Variante de tracé</legend>
+            {(
+              [
+                ['live', 'Correction en direct'],
+                ['free', 'Tracé libre puis modèle'],
+              ] as const
+            ).map(([v, label]) => (
+              <label key={v} className="set-choice">
+                <input
+                  type="radio"
+                  name="tracingMode"
+                  checked={values.tracingMode === v}
+                  onChange={() => void save({ tracingMode: v })}
+                />
+                {label}
+              </label>
+            ))}
+          </fieldset>
+          <InfoTip about="les deux façons de tracer">
+            <b>Correction en direct</b> : chaque trait est validé ou refusé pendant que tu écris.{' '}
+            <b>Tracé libre puis modèle</b> : tu écris tout le kanji sans aide, puis tu compares toi-même avec le modèle.
+          </InfoTip>
+        </div>
 
-        <label className="field">
-          Tolérance du tracé
-          <input
-            type="text"
-            inputMode="decimal"
-            value={leniency}
-            aria-invalid={leniencyError}
-            onFocus={() => setLeniencyError(false)}
-            onChange={(e) => setLeniency(e.target.value)}
-            onBlur={() => {
-              const n = parseLeniency(leniency);
-              if (n === null) {
-                setLeniencyError(true);
-                setLeniency(fr(latest.current.leniency));
-              } else {
-                setLeniency(fr(n));
-                if (n !== latest.current.leniency) void save({ leniency: n });
-              }
-            }}
-          />
-        </label>
+        <div className="with-tip">
+          <label className="field">
+            Tolérance du tracé
+            <input
+              type="text"
+              inputMode="decimal"
+              value={leniency}
+              aria-invalid={leniencyError}
+              onFocus={() => setLeniencyError(false)}
+              onChange={(e) => setLeniency(e.target.value)}
+              onBlur={() => {
+                const n = parseLeniency(leniency);
+                if (n === null) {
+                  setLeniencyError(true);
+                  setLeniency(fr(latest.current.leniency));
+                } else {
+                  setLeniency(fr(n));
+                  if (n !== latest.current.leniency) void save({ leniency: n });
+                }
+              }}
+            />
+          </label>
+          <InfoTip about="la marge d’erreur des traits">
+            Sévérité de la correction en direct. Plus le nombre est grand, plus un trait approximatif est accepté. 1 est
+            strict, 1,3 convient au doigt sur un téléphone, 3 accepte presque tout.
+          </InfoTip>
+        </div>
         {leniencyError && (
           <p role="alert" className="error">
-            Valeur refusée : entre un nombre supérieur à 0 et au plus 3 (par exemple 1,3). L’ancienne valeur est rétablie.
+            Valeur refusée : entre un nombre supérieur à 0 et au plus 3 (par exemple 1,3). L’ancienne valeur est
+            rétablie.
           </p>
         )}
 
-        <label className="set-choice">
-          <input
-            type="checkbox"
-            checked={values.showOutline}
-            onChange={(e) => void save({ showOutline: e.target.checked })}
-          />
-          Contour gris visible
-        </label>
+        <div className="with-tip tip-in">
+          <label className="set-choice">
+            <input
+              type="checkbox"
+              checked={values.showOutline}
+              onChange={(e) => void save({ showOutline: e.target.checked })}
+            />
+            Contour gris visible
+          </label>
+          <InfoTip about="le modèle en gris">
+            Affiche le kanji en gris clair sous ton tracé, pour le repasser. Décoché, tu traces de mémoire.
+          </InfoTip>
+        </div>
 
         <fieldset className="set-group">
           <legend>Comparaison après tracé libre</legend>

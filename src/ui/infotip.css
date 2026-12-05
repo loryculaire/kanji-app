@@ -1,0 +1,66 @@
+/* Le conteneur ne crée pas de boîte : le bouton et la note se placent dans le parent. */
+.tip { display: contents; }
+.tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -11px 0;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.tip-q {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+.tip-btn.on .tip-q { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.tip-label { text-decoration: underline; text-underline-offset: 3px; }
+.tip-note {
+  display: block;
+  margin: 6px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+}
+.tip-note b { font-weight: 700; }
+.tip-note ul { margin: 0; padding-left: 18px; }
+.tip-note li { margin: 0 0 4px; }
+.tip-note p { margin: 0 0 6px; }
+.tip-note > :last-child { margin-bottom: 0; }
+
+/* Ligne d'aide seule (sous un groupe de boutons, par exemple). */
+.tip-row { margin: 0; text-align: center; }
+
+/* Champ de réglage avec son « ? » posé en haut à droite, la note se dépliant dessous. */
+.with-tip { position: relative; }
+.with-tip > .tip > .tip-btn { position: absolute; top: -11px; right: -6px; margin: 0; }
+.with-tip.tip-in > .tip > .tip-btn { top: 8px; right: 4px; }
+/* Texte centré suivi de son « ? » ; la note prend toute la largeur dessous. */
+.count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.count-row > .count { margin: 12px 0; }
+.count-row > .tip > .tip-note { flex-basis: 100%; }
