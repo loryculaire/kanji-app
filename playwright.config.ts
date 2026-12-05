@@ -13,7 +13,8 @@ export default defineConfig({
       use: {
         ...devices['iPhone 13'],
         browserName: 'chromium',
-        launchOptions: { executablePath: '/opt/pw-browsers/chromium' },
+        // PW_CHROMIUM_PATH : chemin d'un Chromium déjà installé (facultatif).
+        launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
       },
     },
   ],
