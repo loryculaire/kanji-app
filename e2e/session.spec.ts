@@ -186,7 +186,15 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
   await lancer(page, 'Cours', 'Tous mélangés', true);
   for (let i = 0; i < 3; i++) {
     await expect(recto(page)).toBeVisible();
-    await repondre(page, 'Correct');
+    const saisie = page.getByRole('textbox', { name: 'Lecture en kana' });
+    if (await saisie.isVisible()) {
+      // « Kanji → kana » : on tape la lecture, puis on note.
+      await saisie.fill('にち');
+      await page.getByRole('button', { name: 'Valider' }).click();
+      await page.getByRole('button', { name: 'Correct' }).click();
+    } else {
+      await repondre(page, 'Correct');
+    }
   }
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
   for (const e of ['lecture', 'ecriture', 'kanji-kana']) {

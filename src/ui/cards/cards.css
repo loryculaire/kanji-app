@@ -61,3 +61,32 @@
 .rate-good { border-color: #27ae60; }
 .rate-easy { border-color: #2f5fd0; }
 .rate-suggested { box-shadow: 0 0 0 2px currentColor inset; background: #f1f4fb; }
+
+.typed-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1.5px solid #d9dde6;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 22px;
+  text-align: center;
+}
+.typed-result { margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
+.typed-juste { color: #1e8449; }
+.typed-faux { color: #c0392b; }
+.typed-info { color: #3a4254; }
+.typed-others { margin: 0; text-align: center; font-size: 15px; color: #3a4254; }
+.typed-help-link { min-height: 44px; font-size: 14px; }
+.kb-help {
+  padding: 12px 14px;
+  border: 1.5px solid #2f5fd0;
+  border-radius: 14px;
+  background: #f1f4fb;
+  font-size: 15px;
+}
+.kb-help h2 { margin: 0 0 6px; font-size: 17px; }
+.kb-help p { margin: 0 0 6px; }
+.kb-help ul { margin: 0 0 10px; padding-left: 18px; }
+.kb-help-close { min-height: 44px; }

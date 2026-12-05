@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS, getDb, type ReviewLog, type Settings } from './db';
 
 export const SETTINGS_KEY = 'settings';
 export const LAST_BACKUP_KEY = 'lastBackupAt';
+export const KEYBOARD_HELP_KEY = 'keyboardHelpSeen';
 
 export function listSelections(): Promise<Selection[]> {
   return getDb().selections.toArray();
@@ -65,6 +66,15 @@ export async function saveSettings(s: Settings): Promise<void> {
 export async function lastBackupAt(): Promise<number | null> {
   const v = (await getDb().kv.get(LAST_BACKUP_KEY))?.value;
   return typeof v === 'number' ? v : null;
+}
+
+/** Vrai si l'aide « clavier japonais » a déjà été montrée d'elle-même. */
+export async function keyboardHelpSeen(): Promise<boolean> {
+  return (await getDb().kv.get(KEYBOARD_HELP_KEY))?.value === true;
+}
+
+export async function markKeyboardHelpSeen(): Promise<void> {
+  await getDb().kv.put({ key: KEYBOARD_HELP_KEY, value: true });
 }
 
 export async function reviewBounds(): Promise<{ first: number | null; last: number | null }> {

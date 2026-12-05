@@ -7,6 +7,7 @@ import { emptyCard, intervalLabels } from '../../domain/scheduler';
 import type { CardId, Exercise, Rating } from '../../domain/types';
 import * as repo from '../../storage/repo';
 import { CardLecture } from '../cards/CardLecture';
+import { CardKanjiKana } from '../cards/CardKanjiKana';
 import { CardProvisoire } from '../cards/CardProvisoire';
 import { CardRappel } from '../cards/CardRappel';
 import type { CardProps } from '../cards/cardProps';
@@ -21,7 +22,7 @@ const CARDS: Record<Exercise, ComponentType<CardProps>> = {
   lecture: CardLecture,
   rappel: CardRappel,
   ecriture: CardProvisoire,
-  'kanji-kana': CardProvisoire,
+  'kanji-kana': CardKanjiKana,
   'kana-kanji': CardProvisoire,
 };
 
