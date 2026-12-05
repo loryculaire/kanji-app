@@ -56,13 +56,13 @@ L'encadré de l'accueil (« Comment faire ») et celui des « Réglages » (« I
 ## 4. Créer une sélection
 
 - [ ] Touche « Nouvelle sélection ».
-  - On doit voir : un champ « Nom » et la liste des kanji par niveau (N5, N4), chacun marqué « jamais vu ». Le bouton « Enregistrer » est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
+  - On doit voir : un champ « Nom » et la liste des kanji par niveau (N5, N4, N3), chacun marqué « jamais vu ». Le bouton « Enregistrer » est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
 - [ ] Coche un kanji, puis touche « Enregistrer » sans donner de nom.
   - On doit voir : le message « Donne un nom à la sélection. », rien n'est enregistré.
 - [ ] Donne le nom « Essai », puis touche « Tout cocher » dans le niveau N5, et « Enregistrer ».
-  - On doit voir : avant d'enregistrer, « 80 kanji cochés ». Puis retour à l'accueil, avec une ligne « Essai » et le compteur « 0 dues · 20 nouv. » (20 nouvelles cartes par jour, réglage par défaut). La ligne « Tout » affiche aussi « 0 dues · 20 nouv. ».
+  - On doit voir : avant d'enregistrer, « 86 kanji cochés ». Puis retour à l'accueil, avec une ligne « Essai » et le compteur « 0 dues · 20 nouv. » (20 nouvelles cartes par jour, réglage par défaut). La ligne « Tout » affiche aussi « 0 dues · 20 nouv. ».
 - [ ] Touche « Modifier » à côté de « Essai », décoche un kanji, enregistre.
-  - On doit voir : « 79 kanji cochés » avant d'enregistrer, puis, à l'accueil, toujours « 0 dues · 20 nouv. ».
+  - On doit voir : « 85 kanji cochés » avant d'enregistrer, puis, à l'accueil, toujours « 0 dues · 20 nouv. ».
 
 ## 5. Une séance de chaque exercice
 

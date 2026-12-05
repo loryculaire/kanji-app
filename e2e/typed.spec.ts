@@ -81,7 +81,7 @@ async function ouvrir(page: Page, kanji: string[], autres: string[], cible?: str
 }
 
 /** Une lecture juste de chaque carte du périmètre 映 + 画. */
-const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが' };
+const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが', 映す: 'うつす', 映る: 'うつる', 映える: 'はえる' };
 
 const champ = (page: Page) => page.getByRole('textbox', { name: 'Lecture en kana' });
 const aide = (page: Page) => page.getByRole('heading', { name: 'Activer le clavier japonais' });
@@ -109,7 +109,8 @@ test('mot juste : « Juste », seulement Difficile / Correct / Facile', async ({
 test('mot faux : bonne réponse, un seul bouton « Continuer », la carte est notée À revoir et revient', async ({
   page,
 }) => {
-  await ouvrir(page, ['映', '画'], ['映', '画'], '映画');
+  // Les autres mots de 映 sont déjà vus : seule 映画 reste à servir, elle revient donc aussitôt.
+  await ouvrir(page, ['映', '画'], ['映', '画', '映す|うつす', '映る|うつる', '映える|はえる'], '映画');
   await fermerAide(page);
   await champ(page).fill('えいか');
   await page.getByRole('button', { name: 'Valider' }).click();

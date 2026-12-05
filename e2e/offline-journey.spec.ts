@@ -82,7 +82,7 @@ test('après la première visite, tout le build est en cache, dont chaque fichie
   }
 });
 
-const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが' };
+const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが', 映す: 'うつす', 映る: 'うつる', 映える: 'はえる' };
 
 /** Une carte quelle qu'elle soit : retournée puis notée, ou tracé abandonné, ou lecture tapée. */
 async function repondreUneCarte(page: Page): Promise<void> {

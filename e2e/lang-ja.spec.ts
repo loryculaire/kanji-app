@@ -39,7 +39,7 @@ async function verifier(page: Page, ecran: string): Promise<void> {
 }
 
 /** Une lecture juste de chaque élément de la sélection 映 + 画. */
-const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが' };
+const LECTURES: Record<string, string> = { 映: 'えい', 画: 'が', 映画: 'えいが', 映す: 'うつす', 映る: 'うつる', 映える: 'はえる' };
 
 test('le contrôle détecte bien un kanji hors lang="ja"', async ({ page }) => {
   await ouvrirAccueil(page);
@@ -71,7 +71,7 @@ test('lang="ja" partout où un kanji ou un kana de carte est affiché : éditeur
   const fin = page.getByRole('heading', { name: 'Séance terminée' });
   const vus = new Set<string>();
   let fauxVu = false;
-  for (let i = 0; i < 15 && !(await fin.isVisible()); i++) {
+  for (let i = 0; i < 40 && !(await fin.isVisible()); i++) {
     await expect(saisie.or(montrer).or(jeNeSaisPas).or(fin)).toBeVisible();
     if (await fin.isVisible()) break;
     await verifier(page, `recto ${i}`);

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { FrFile } from '../../src/domain/types';
-import { assemble } from './assemble';
+import { assemble, nounReading } from './assemble';
 import { kanjiOf, parseDeck } from './csv';
 import { validateFr } from './validateFr';
 
@@ -125,5 +125,15 @@ describe('validateFr', () => {
       words: { 'x|y': ['un deux trois quatre cinq six sept'] },
     });
     expect(errors).toHaveLength(3);
+  });
+});
+
+describe('nounReading', () => {
+  it('retire する de la lecture d\'un nom écrit sans する', () => {
+    expect(nounReading('運動', 'うんどうする')).toBe('うんどう');
+  });
+  it('garde la lecture d\'un verbe écrit avec する, et les lectures sans する', () => {
+    expect(nounReading('愛する', 'あいする')).toBe('あいする');
+    expect(nounReading('運動', 'うんどう')).toBe('うんどう');
   });
 });

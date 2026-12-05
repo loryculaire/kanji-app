@@ -50,6 +50,15 @@ export interface Report {
 /** Sens anglais d'origine, par niveau, pour rédiger le français. */
 export type Todo = Record<number, { kanji: Record<string, string[]>; words: Record<string, string> }>;
 
+/**
+ * La source donne à certains noms la lecture de leur verbe en する (運動 → うんどうする).
+ * La forme écrite ne porte pas する : on le retire de la lecture.
+ */
+export function nounReading(written: string, kana: string): string {
+  if (!kana.endsWith('する') || kana.length <= 2) return kana;
+  return /[\u4e00-\u9fff々]$/.test(written) ? kana.slice(0, -2) : kana;
+}
+
 export function toKatakana(s: string): string {
   return s.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 }
@@ -116,8 +125,9 @@ export function assemble(input: AssembleInput): { levels: LevelContent[]; report
     const parsed = parseDeck(deck);
     report.skippedRows += parsed.skipped;
     for (const sourceRow of parsed.rows) {
-      const { row, corrected } = correctRow(sourceRow, byFrom);
+      const { row: fixed, corrected } = correctRow(sourceRow, byFrom);
       if (corrected) report.corrected++;
+      const row = { ...fixed, kana: nounReading(fixed.written, fixed.kana) };
       const id = `${row.written}|${row.kana}`;
       if (seen.has(id)) continue;
       seen.add(id);

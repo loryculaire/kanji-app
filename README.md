@@ -1,6 +1,6 @@
 # Kanji
 
-Application web installable (PWA) de révision de kanji japonais, entièrement en français, qui fonctionne hors ligne sur iPhone (Safari) et Android (Chrome). Elle couvre les niveaux JLPT N5 et N4 (246 kanji, 339 mots) et s'étend à N3, N2 et N1 sans changer le code.
+Application web installable (PWA) de révision de kanji japonais, entièrement en français, qui fonctionne hors ligne sur iPhone (Safari) et Android (Chrome). Elle couvre les niveaux JLPT N5, N4 et N3 (679 kanji, 1 550 mots) et s'étend à N2 et N1 sans changer le code.
 
 On compose des **sélections** de kanji, puis on révise par séances. Un calendrier de répétition espacée (FSRS) décide quelles cartes reviennent : 20 nouvelles cartes par jour par défaut, paliers d'apprentissage de 1 puis 10 minutes, rétention visée 0,9, changement de journée à 4 h. Cinq exercices :
 
@@ -43,29 +43,29 @@ Sauvegarde : écran « Sauvegarde », bouton « Sauvegarder », qui crée un fic
 Outil en ligne de commande, indépendant de l'interface (`tools/content/`).
 
 - `npm run content:fetch` : télécharge les sources aux commits figés dans `content/sources.lock.json`, vers `content/sources/` (ignoré par git).
-- `npm run content:build -- --levels 5,4` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Sort en code 1, sans rien écrire, s'il manque du français (`content/fr/level-N.json`, absent = vide) ou un tracé, si le français est invalide (entrée vide, plus de 3 sens, sens de plus de 6 mots) ou s'il contient un identifiant absent du contenu.
+- `npm run content:build -- --levels 5,4,3` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Sort en code 1, sans rien écrire, s'il manque du français (`content/fr/level-N.json`, absent = vide) ou un tracé, si le français est invalide (entrée vide, plus de 3 sens, sens de plus de 6 mots) ou s'il contient un identifiant absent du contenu.
 - `--draft <dossier>` : écrit dans ce dossier, tolère le français manquant et produit `todo-level-N.json` (sens anglais d'origine, par identifiant).
 
-Niveau d'un kanji : `jlpt_new` de la source ; à défaut, repli sans ambiguïté sur l'ancien classement (`jlpt_old` 4 → N5, 3 → N4) ; `content/level-overrides.json` (`{ "kanji": { "<caractère>": <niveau> } }`, vide par défaut) prime sur le reste.
-Corrections de source : `content/word-corrections.json` (tableau de `{ "from": "forme|lecture", "to": "forme|lecture", "note": "…" }`) réécrit les entrées mal orthographiées de la source avant le filtrage par kanji et le dédoublonnage (forme, lecture et kanji recalculés ; si la cible existe déjà, les deux entrées fusionnent au niveau le plus facile). Une correction dont le `from` n'existe dans aucun deck N1 à N5 fait échouer la construction. Corrections actuelles : 下る|さがる → 下がる, 楽む → 楽しむ, お金持ち|かねもち → お金持ち|おかねもち, 答 → 答え, 真中 → 真ん中, 終る → 終わる.
+Niveau d'un kanji : `jlpt_new` de la source ; à défaut, repli sans ambiguïté sur l'ancien classement (`jlpt_old` 4 → N5, 3 → N4) ; `content/level-overrides.json` (`{ "kanji": { "<caractère>": <niveau> } }`, 66 kanji courants sans niveau dans la source y sont classés : niveau du mot le plus facile qui les contient, N3 au plus tôt pour les kanji hors des anciens niveaux 3 et 4) prime sur le reste.
+Corrections de source : `content/word-corrections.json` (tableau de `{ "from": "forme|lecture", "to": "forme|lecture", "note": "…" }`) réécrit les entrées mal orthographiées de la source avant le filtrage par kanji et le dédoublonnage (forme, lecture et kanji recalculés ; si la cible existe déjà, les deux entrées fusionnent au niveau le plus facile). Une correction dont le `from` n'existe dans aucun deck N1 à N5 fait échouer la construction. Corrections actuelles : 下る|さがる → 下がる, 楽む → 楽しむ, お金持ち|かねもち → お金持ち|おかねもち, 答 → 答え, 真中 → 真ん中, 終る → 終わる, 曲る → 曲がる, 落る → 落ちる, 落す → 落とす, « 回る、回す » → 回る. Par ailleurs, la source donne à une vingtaine de noms la lecture de leur verbe en する (運動 → うんどうする) : la construction retire ce する quand la forme écrite ne le porte pas.
 
 Un mot est écarté s'il est écrit en kana seuls, ou « bloqué » : par un kanji d'un niveau JLPT non chargé (`blockedByLevel`), ou par un kanji sans aucun niveau, même après repli (`blockedNoLevel`, à traiter via les surcharges).
 
-### Chiffres pour `--levels 5,4`
+### Chiffres pour `--levels 5,4,3`
 
-| | N5 | N4 | Total |
-|---|---|---|---|
-| Kanji | 80 | 166 | 246 |
-| Mots (hors mots d'un seul kanji) | 211 | 128 | 339 |
+| | N5 | N4 | N3 | Total |
+|---|---|---|---|---|
+| Kanji | 86 | 176 | 417 | 679 |
+| Mots (hors mots d'un seul kanji) | 328 | 330 | 892 | 1 550 |
 
-Mots d'un seul kanji, rattachés à leur kanji : 124 (答|こたえ, corrigé en 答え, n'en est plus un). Mots en kana seuls, exclus : 277. Mots bloqués par un kanji d'un niveau non chargé : 605. Mots bloqués par un kanji sans niveau : 29 (kanji concernés : 飴椅鍵可丈醤鹸誰碗無箸貼噛嘘痩坊匂挨拶噌凄喉叱濡頃). Tracés manquants : 0. Lignes CSV écartées pour lecture vide : 2.
+Mots d'un seul kanji, rattachés à leur kanji : 338. Mots en kana seuls, exclus : 519. Mots bloqués par un kanji d'un niveau non chargé (N2, N1) : 1 075. Mots bloqués par un kanji sans niveau : 27 (kanji concernés, absents des données de tracé : 飴醤鹸噛嘘贅咳洒罹掻咥椒塵茹炒癌叩騙掴繋鼠覗吠埃濠). Tracés manquants : 0. Lignes CSV écartées pour lecture vide : 2.
 
-### Ajouter un niveau JLPT (N3, puis N2, N1)
+### Ajouter un niveau JLPT (N2, puis N1)
 
-Le niveau est un paramètre du pipeline ; l'app charge tout fichier `src/content/data/level-N.json` présent (et le `strokes-N.json` correspondant), sans modification du code. Pas à pas, par exemple pour N3 :
+Le niveau est un paramètre du pipeline ; l'app charge tout fichier `src/content/data/level-N.json` présent (et le `strokes-N.json` correspondant), sans modification du code. Pas à pas, tel que fait pour N3 :
 
 1. `npm run content:fetch` : télécharge les sources aux commits figés (un accès à raw.githubusercontent.com suffit).
-2. `npm run content:build -- --levels 5,4,3 --draft /tmp/draft` : écrit un brouillon hors du dépôt et affiche le rapport (kanji, mots, tracés manquants, français manquant). Toujours lister **tous** les niveaux déjà chargés, plus le nouveau : charger N3 débloque des mots de N5 et N4 (voir les chiffres plus bas), et ces mots ont aussi besoin de français.
+2. `npm run content:build -- --levels 5,4,3 --draft /tmp/draft` : écrit un brouillon hors du dépôt et affiche le rapport (kanji, mots, tracés manquants, français manquant). Toujours lister **tous** les niveaux déjà chargés, plus le nouveau : charger N3 débloque des mots de N5 et N4, et ces mots ont aussi besoin de français.
 3. Ouvrir `/tmp/draft/todo-level-3.json` (et `todo-level-5.json`, `todo-level-4.json`) : pour chaque identifiant, les sens anglais d'origine. Les identifiants sont le caractère pour un kanji (`映`) et `forme|lecture` pour un mot (`映画|えいが`).
 4. Rédiger `content/fr/level-3.json`, de la forme `{ "kanji": { "映": ["refléter", "projeter"] }, "words": { "映画|えいが": ["film"] } }`. Règles (vérifiées par la construction) : un à trois sens par entrée, le plus courant d'abord ; six mots au plus par sens ; aucune entrée vide ; sens courts, en minuscules, sans article superflu ; verbes à l'infinitif ; pour un mot d'un seul kanji, le sens du mot et non celui du kanji ; aucun identifiant absent du contenu. Pour les mots de N5 et N4 qui viennent d'être débloqués, ajouter leurs entrées dans `content/fr/level-5.json` et `content/fr/level-4.json`. Un fichier absent compte comme vide.
 5. `npm run content:build -- --levels 5,4,3` : écrit `src/content/data/level-N.json` et `strokes-N.json`. Il sort en code 1, sans rien écrire, tant qu'il manque du français ou un tracé : la liste des identifiants manquants est affichée, reprendre à l'étape 4.
@@ -76,13 +76,9 @@ Pour N2 puis N1, même chose avec `--levels 5,4,3,2` puis `--levels 5,4,3,2,1` (
 
 ### Corriger une traduction ou une graphie
 
-- Traduction française : modifier l'entrée dans `content/fr/level-N.json`, relancer `npm run content:build -- --levels 5,4` (ajouter les niveaux chargés), committer `content/fr` et `src/content/data`.
+- Traduction française : modifier l'entrée dans `content/fr/level-N.json`, relancer `npm run content:build -- --levels 5,4,3` (tous les niveaux chargés), committer `content/fr` et `src/content/data`.
 - Graphie ou lecture erronée de la source : ajouter `{ "from": "forme|lecture", "to": "forme|lecture", "note": "pourquoi" }` à `content/word-corrections.json`, puis reconstruire. Attention, l'identifiant d'un mot change avec sa graphie : les cartes déjà révisées sous l'ancien identifiant ne suivent pas.
 - Niveau d'un kanji sans niveau ou mal classé : `content/level-overrides.json`, par exemple `{ "kanji": { "碗": 3 } }`, puis reconstruire.
-
-### Preuve d'extensibilité (N3)
-
-Preuve N3 (mesure à part, `npm run content:build -- --levels 5,4,3 --draft /tmp/draft-n3`, aucun fichier du dépôt modifié) : avec N3 chargé, N5 = 80 kanji et 320 mots, N4 = 166 kanji et 318 mots, N3 = 367 kanji et 848 mots ; 309 mots d'un seul kanji, 519 en kana seuls, 1070 bloqués par niveau, 126 sans niveau ; 0 tracé manquant. Ces chiffres diffèrent de ceux de N5+N4 seuls, car charger N3 débloque des mots.
 
 ## Sources et licences
 

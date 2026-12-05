@@ -34,12 +34,12 @@ test('créer « Cours septembre » avec 日 本 映 画 : la ligne apparaît ave
   await expect(ligne(page, 'Tout')).toContainText('0 dues · 4 nouv.');
 });
 
-test('« Tout cocher » sur N5 coche 80 kanji, « Tout décocher » les retire', async ({ page }) => {
+test('« Tout cocher » sur N5 coche 86 kanji, « Tout décocher » les retire', async ({ page }) => {
   await ouvrirAccueil(page);
   await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
   const n5 = page.getByRole('group', { name: 'N5' });
   await n5.getByRole('button', { name: 'Tout cocher' }).click();
-  await expect(n5.getByRole('checkbox', { checked: true })).toHaveCount(80);
+  await expect(n5.getByRole('checkbox', { checked: true })).toHaveCount(86);
   await expect(page.getByRole('group', { name: 'N4' }).getByRole('checkbox', { checked: true })).toHaveCount(0);
   await n5.getByRole('button', { name: 'Tout décocher' }).click();
   await expect(n5.getByRole('checkbox', { checked: true })).toHaveCount(0);
@@ -199,8 +199,10 @@ test('deux sélections {映} et {画} : seule « Tout » compte les cartes du mo
   await creerSelection(page, 'Deux', ['画']);
   await semerCartesIntroduites(page, ['映', '画']);
   await page.reload();
-  await expect(ligne(page, 'Tout')).toContainText('0 dues · 1 nouv.');
-  await expect(ligne(page, 'Un')).toContainText('0 dues · 0 nouv.');
+  // « Un » porte les trois mots du seul kanji 映 (映す, 映る, 映える) ; « Tout » y ajoute 映画,
+  // dont les deux kanji sont dans deux sélections différentes.
+  await expect(ligne(page, 'Tout')).toContainText('0 dues · 4 nouv.');
+  await expect(ligne(page, 'Un')).toContainText('0 dues · 3 nouv.');
   await expect(ligne(page, 'Deux')).toContainText('0 dues · 0 nouv.');
 });
 

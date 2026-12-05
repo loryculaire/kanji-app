@@ -84,7 +84,7 @@ test('premier jour, tel que décrit dans docs/essais-telephone.md, puis le lende
   await expect(page.getByRole('alert')).toHaveText('Donne un nom à la sélection.');
   await page.getByLabel('Nom', { exact: true }).fill('Essai');
   await page.getByRole('group', { name: 'N5' }).getByRole('button', { name: 'Tout cocher' }).click();
-  await expect(page.getByText('80 kanji cochés')).toBeVisible();
+  await expect(page.getByText('86 kanji cochés')).toBeVisible();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(accueil(page)).toBeVisible();
   await expect(ligne(page, 'Essai')).toContainText('0 dues · 20 nouv.');
@@ -92,7 +92,7 @@ test('premier jour, tel que décrit dans docs/essais-telephone.md, puis le lende
 
   await page.getByRole('link', { name: 'Modifier Essai' }).click();
   await page.getByRole('checkbox', { name: '日', exact: true }).uncheck();
-  await expect(page.getByText('79 kanji cochés')).toBeVisible();
+  await expect(page.getByText('85 kanji cochés')).toBeVisible();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(ligne(page, 'Essai')).toContainText('0 dues · 20 nouv.');
 
