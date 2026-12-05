@@ -1,0 +1,63 @@
+.card { display: grid; gap: 14px; }
+.card-prompt { margin: 0; text-align: center; color: #6b7384; font-size: 14px; }
+.card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  padding: 12px;
+  border: 1.5px solid #d9dde6;
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+.front-kanji { font-size: 120px; line-height: 1.1; }
+.front-word { font-size: 56px; line-height: 1.2; word-break: keep-all; }
+.front-fr { font-size: 24px; }
+.front-readings { font-size: 18px; color: #6b7384; }
+.card-show { width: 100%; min-height: 52px; }
+
+.card-back {
+  padding: 12px 14px;
+  border: 1.5px solid #d9dde6;
+  border-radius: 14px;
+  background: #fff;
+}
+.card-back p { margin: 0 0 6px; text-align: center; }
+.back-main { font-size: 64px; line-height: 1.2; }
+.back-kana { font-size: 22px; }
+.back-fr { font-size: 18px; font-weight: 600; }
+.back-decomp { color: #3a4254; }
+.back-readings { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 8px 0; }
+.back-readings dt { color: #6b7384; font-size: 14px; }
+.back-readings dd { margin: 0; font-size: 18px; }
+.back-title { font-size: 14px; color: #6b7384; margin: 10px 0 4px; }
+.back-list { margin: 0; padding-left: 18px; font-size: 15px; }
+
+.rating-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: 1.5px solid #d9dde6;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2330;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rate:disabled { opacity: 0.4; cursor: default; }
+.rate-name { font-weight: 600; }
+.rate-delay { font-size: 12px; color: #6b7384; }
+.rate-again { border-color: #c0392b; }
+.rate-hard { border-color: #d68910; }
+.rate-good { border-color: #27ae60; }
+.rate-easy { border-color: #2f5fd0; }
+.rate-suggested { box-shadow: 0 0 0 2px currentColor inset; background: #f1f4fb; }

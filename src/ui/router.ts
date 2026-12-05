@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
+import type { Exercise } from '../domain/types';
+
+export type SessionExercise = Exercise | 'all';
+const EXERCISES: readonly SessionExercise[] = ['lecture', 'rappel', 'ecriture', 'kanji-kana', 'kana-kanji', 'all'];
 
 export type Route =
   | { name: 'home' }
   | { name: 'editor'; id: string | null }
   | { name: 'launch'; id: string }
+  | { name: 'session'; id: string; exercise: SessionExercise; free: boolean }
   | { name: 'lab' }
   | { name: 'soon'; page: string };
 
@@ -13,6 +18,10 @@ export function parseRoute(hash: string): Route {
   if (h === 'lab') return { name: 'lab' };
   if (h === 'selection-nouvelle') return { name: 'editor', id: null };
   if (h.startsWith('selection-')) return { name: 'editor', id: h.slice('selection-'.length) };
+  const m = /^(seance|libre)\/([^/]+)\/([^/]+)$/.exec(h);
+  if (m && (EXERCISES as readonly string[]).includes(m[3])) {
+    return { name: 'session', id: m[2], exercise: m[3] as SessionExercise, free: m[1] === 'libre' };
+  }
   if (h.startsWith('lancer-')) return { name: 'launch', id: h.slice('lancer-'.length) };
   if (h === 'reglages' || h === 'sauvegarde') return { name: 'soon', page: h };
   return { name: 'home' };
@@ -26,6 +35,11 @@ export function useRoute(): Route {
     return () => window.removeEventListener('hashchange', onChange);
   }, []);
   return parseRoute(hash);
+}
+
+/** Hash d'une séance : `seance/<sélection>/<exercice>` (calendrier) ou `libre/...` (révision libre). */
+export function sessionHash(id: string, exercise: SessionExercise, free: boolean): string {
+  return `#${free ? 'libre' : 'seance'}/${id}/${exercise}`;
 }
 
 export function go(hash: string): void {

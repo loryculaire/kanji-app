@@ -127,5 +127,6 @@ test('toucher une ligne mène à l’écran « Lancer une séance »', async ({ 
   await ouvrirAccueil(page);
   await page.getByRole('link', { name: /^Tout/ }).click();
   await expect(page).toHaveURL(/#lancer-tout$/);
-  await expect(page.getByRole('heading', { name: 'Lancer une séance' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tout' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Tous mélangés' })).toBeChecked();
 });
