@@ -15,6 +15,8 @@ describe('toHiragana', () => {
   it('convertit les katakana et retire les espaces', () => {
     expect(toHiragana(' エ イ ')).toBe('えい');
     expect(toHiragana('アシタ')).toBe('あした');
+    expect(toHiragana('ｶﾞｲ')).toBe('がい');
+    expect(toHiragana('ラーメン')).toBe('らーめん');
   });
 });
 
@@ -22,6 +24,7 @@ describe('hasLatin', () => {
   it('détecte les lettres latines', () => {
     expect(hasLatin('eiga')).toBe(true);
     expect(hasLatin('えいが')).toBe(false);
+    expect(hasLatin('ｅｉ')).toBe(true);
   });
 });
 
@@ -49,5 +52,7 @@ describe('checkWordReading', () => {
     expect(checkWordReading(ashita, 'あす', words)).toBe('autre-lecture');
     expect(checkWordReading(ashita, 'あさ', words)).toBe('faux');
     expect(checkWordReading(ashita, '', words)).toBe('faux');
+    expect(checkWordReading(ashita, 'アス', words)).toBe('autre-lecture');
+    expect(checkWordReading(ashita, 'asu', words)).toBe('faux');
   });
 });
