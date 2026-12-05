@@ -216,7 +216,7 @@ test('rappel : recto = sens français, verso = le mot et sa décomposition', asy
   await expect(verso(page)).toContainText('映画');
   await expect(verso(page)).toContainText('えいが');
   // Décomposition : chaque kanji suivi de son premier sens dans le contenu.
-  await expect(page.getByTestId('decomposition')).toHaveText('映 refléter + 画 image');
+  await expect(page.getByTestId('decomposition')).toHaveText('映 projeter + 画 image');
 });
 
 test('séance interrompue : après rechargement, les réponses données sont conservées', async ({ page }) => {
@@ -233,4 +233,89 @@ test('séance interrompue : après rechargement, les réponses données sont con
   const s = await lireEtat(page, '日#lecture');
   expect(s!.exposures).toBe(1);
   expect(s!.introducedOn).toBe('2026-03-02');
+});
+
+async function lignesJournal(page: Page, cardId: string): Promise<number> {
+  return page.evaluate(async (id) => {
+    const db = await new Promise<IDBDatabase>((res, rej) => {
+      const r = indexedDB.open('app-kanji');
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    const n = await new Promise<number>((res, rej) => {
+      const r = db.transaction('log').objectStore('log').index('cardId').count(id);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    db.close();
+    return n;
+  }, cardId);
+}
+
+test('double appui sur une note : une seule réponse enregistrée, la carte suivante intacte', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日', '映', '画']);
+  await lancer(page, 'Cours', 'Lecture');
+  await expect(recto(page)).toHaveText('日');
+  await page.getByRole('button', { name: 'Montrer' }).click();
+
+  // Second appui au pire moment : l'écriture est finie, React n'a pas encore rendu la carte suivante.
+  await page.evaluate(() => {
+    const w = window as unknown as { secondAppui?: 'fait' | 'bouton absent' };
+    const add = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = function (this: IDBObjectStore, ...args: Parameters<typeof add>) {
+      const req = add.apply(this, args);
+      if (this.name === 'log' && w.secondAppui === undefined) {
+        // Le rendu React est une tâche ; une longue chaîne de microtâches passe après la fin de
+        // l'enregistrement (promesses de Dexie) mais avant ce rendu.
+        this.transaction.addEventListener('complete', () => {
+          let p = Promise.resolve();
+          for (let i = 0; i < 200; i++) p = p.then(() => undefined);
+          void p.then(() => {
+            const b = document.querySelector<HTMLButtonElement>('button[aria-label^="Correct"]');
+            w.secondAppui = b ? 'fait' : 'bouton absent';
+            b?.click();
+          });
+        });
+      }
+      return req;
+    };
+  });
+  await page.getByRole('button', { name: 'Correct' }).click();
+  await expect(recto(page)).toHaveText('映');
+  expect(await page.evaluate(() => (window as unknown as { secondAppui?: string }).secondAppui)).toBe('fait');
+
+  expect(await lignesJournal(page, '日#lecture')).toBe(1);
+  expect((await lireEtat(page, '日#lecture'))!.exposures).toBe(1);
+  expect(await lireEtat(page, '映#lecture')).toBeUndefined();
+  expect(await lignesJournal(page, '映#lecture')).toBe(0);
+});
+
+test('double clic sur « Correct » : une seule ligne de journal', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日', '映', '画']);
+  await lancer(page, 'Cours', 'Lecture');
+  await page.getByRole('button', { name: 'Montrer' }).click();
+  await page.getByRole('button', { name: 'Correct' }).dblclick();
+  await expect(recto(page)).toHaveText('映');
+  expect(await lignesJournal(page, '日#lecture')).toBe(1);
+  expect(await lireEtat(page, '映#lecture')).toBeUndefined();
+});
+
+test('périmètre vide : exercice signalé inactif, pas de relance d’une séance vide', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await ligne(page, 'Cours').getByRole('link').first().click();
+  const rappel = page.getByRole('radio', { name: 'Rappel', exact: true });
+  await expect(rappel).toBeDisabled();
+  await expect(page.locator('label.ex-choice', { has: rappel })).toContainText('vide');
+  await expect(page.getByRole('radio', { name: 'Lecture', exact: true })).toBeEnabled();
+
+  const id = /#lancer-(.+)$/.exec(page.url())![1];
+  for (const mode of ['seance', 'libre']) {
+    await page.goto(`./#${mode}/${id}/rappel`);
+    await expect(page.getByRole('heading', { name: 'Rien à réviser' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Réviser quand même' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Accueil' })).toBeVisible();
+  }
 });

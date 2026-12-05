@@ -22,7 +22,7 @@ function otherReadings(readings: string[], typed: string): string[] {
 
 /** Kanji → kana : on voit un kanji ou un mot, on tape sa lecture avec le clavier japonais. */
 export function CardKanjiKana(props: CardProps) {
-  const { content, elementId, pool, labels, onRate } = props;
+  const { content, elementId, pool, labels, saving = false, onRate } = props;
   const word = content.words.get(elementId);
   const kanji = content.kanji.get(elementId);
   const [value, setValue] = useState('');
@@ -99,9 +99,15 @@ export function CardKanjiKana(props: CardProps) {
           </p>
         )}
         {outcome === 'juste' ? (
-          <RatingBar labels={labels} allowed={['hard', 'good', 'easy']} onRate={onRate} />
+          <RatingBar labels={labels} allowed={['hard', 'good', 'easy']} busy={saving} onRate={onRate} />
         ) : (
-          <button type="button" className="btn btn-primary card-show" onClick={() => onRate('again')}>
+          <button
+            type="button"
+            className="btn btn-primary card-show"
+            disabled={saving}
+            aria-busy={saving}
+            onClick={() => onRate('again')}
+          >
             Continuer
           </button>
         )}

@@ -6,6 +6,7 @@ import { EXERCISE_LABELS, EXERCISE_ORDER, selectionScope } from '../scope';
 import type { AppData } from '../useAppData';
 import { Placeholder } from './Placeholder';
 import './screens.css';
+import './launcher.css';
 
 /** Lancer une séance : choix de l'exercice, puis séance du calendrier ou révision libre. */
 export function Launcher({ data, id }: { data: AppData; id: string }) {
@@ -28,12 +29,23 @@ export function Launcher({ data, id }: { data: AppData; id: string }) {
       <h1>{sel.name}</h1>
       <fieldset className="ex-choices">
         <legend>Exercice</legend>
-        {EXERCISE_ORDER.map((e) => (
-          <label key={e} className={`ex-choice${e === exercise ? ' on' : ''}`}>
-            <input type="radio" name="exercice" checked={e === exercise} onChange={() => setExercise(e)} />
-            {EXERCISE_LABELS[e]}
-          </label>
-        ))}
+        {EXERCISE_ORDER.map((e) => {
+          const empty = scopeCards(sel.kanji, data.content, e).length === 0;
+          return (
+            <label key={e} className={`ex-choice${e === exercise ? ' on' : ''}${empty ? ' empty' : ''}`}>
+              <input
+                type="radio"
+                name="exercice"
+                aria-label={EXERCISE_LABELS[e]}
+                checked={e === exercise}
+                disabled={empty}
+                onChange={() => setExercise(e)}
+              />
+              {EXERCISE_LABELS[e]}
+              {empty && <span className="ex-empty">vide</span>}
+            </label>
+          );
+        })}
       </fieldset>
       <p className="count">
         {nothing ? 'Rien à réviser pour l’instant.' : `${counts.due} dues · ${counts.fresh} nouv.`}
@@ -47,7 +59,12 @@ export function Launcher({ data, id }: { data: AppData; id: string }) {
         >
           Commencer
         </button>
-        <button type="button" className="btn" onClick={() => go(sessionHash(id, exercise, true))}>
+        <button
+          type="button"
+          className="btn"
+          disabled={scopeCards(sel.kanji, data.content, exercise).length === 0}
+          onClick={() => go(sessionHash(id, exercise, true))}
+        >
           Réviser quand même
         </button>
         <a className="btn" href="#">

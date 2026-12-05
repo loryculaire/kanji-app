@@ -16,12 +16,14 @@ interface Props {
   suggested?: Rating;
   /** Boutons utilisables ; les autres sont désactivés. Tous par défaut. */
   allowed?: Rating[];
+  /** Enregistrement en cours : tous les boutons sont inactifs. */
+  busy?: boolean;
   onRate: (r: Rating) => void;
 }
 
-export function RatingBar({ labels, suggested, allowed, onRate }: Props) {
+export function RatingBar({ labels, suggested, allowed, busy = false, onRate }: Props) {
   return (
-    <div className="rating-bar" role="group" aria-label="Note" data-testid="notes">
+    <div className="rating-bar" role="group" aria-label="Note" aria-busy={busy} data-testid="notes">
       {ORDER.map((r) => {
         const delay = labels[r];
         return (
@@ -29,7 +31,7 @@ export function RatingBar({ labels, suggested, allowed, onRate }: Props) {
             key={r}
             type="button"
             className={`rate rate-${r}${suggested === r ? ' rate-suggested' : ''}`}
-            disabled={allowed ? !allowed.includes(r) : false}
+            disabled={busy || (allowed ? !allowed.includes(r) : false)}
             aria-label={delay ? `${RATING_NAMES[r]} ${delay}` : RATING_NAMES[r]}
             onClick={() => onRate(r)}
           >

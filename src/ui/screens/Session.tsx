@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type MouseEvent } from 'react';
 import { studyDay } from '../../domain/day';
 import { eligibleWords, elementOf, scopeCards } from '../../domain/eligibility';
 import { buildFreeQueue } from '../../domain/freeReview';
@@ -37,6 +37,8 @@ interface Run {
   current: CardId | null;
   labels: Record<Rating, string>;
   answered: number;
+  /** Nombre de cartes du périmètre (0 : rien à relancer). */
+  scopeSize: number;
 }
 
 interface Props {
@@ -54,8 +56,15 @@ export function Session({ data, selectionId, exercise, free }: Props) {
   const sel = selectionScope(data, selectionId);
   const [run, setRun] = useState<Run | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const busy = useRef(false);
-  const kanjiKey = sel ? [...sel.kanji].join('') : null;
+  const [saving, setSaving] = useState(false);
+  /** Carte et rang (`carte:réponses`) déjà notés : un second appui, même via un ancien `rate`, est ignoré. */
+  const rated = useRef<string | null>(null);
+  /** Écriture en cours, attendue avant de quitter la séance. */
+  const pending = useRef<Promise<unknown> | null>(null);
+  // Le périmètre est fixé par les kanji de la sélection ; la clé évite de recalculer à chaque rendu.
+  const kanjiKey = sel ? JSON.stringify([...sel.kanji]) : null;
+  const kanji = useMemo(() => (kanjiKey === null ? null : new Set<string>(JSON.parse(kanjiKey))), [kanjiKey]);
+  const pool = useMemo(() => (kanji ? eligibleWords(kanji, data.content) : []), [kanji, data.content]);
 
   const labelsFor = useCallback(
     (card: CardId | null, states: Map<CardId, CardState>, now: Date) =>
@@ -65,7 +74,7 @@ export function Session({ data, selectionId, exercise, free }: Props) {
 
   const start = useCallback(
     async (isAlive: () => boolean) => {
-      if (!sel) return;
+      if (!kanji) return;
       const now = new Date();
       const [states, settings, introducedToday] = await Promise.all([
         repo.allStates(),
@@ -73,7 +82,7 @@ export function Session({ data, selectionId, exercise, free }: Props) {
         repo.introducedOn(studyDay(now)),
       ]);
       if (!isAlive()) return;
-      const scope = scopeCards(sel.kanji, data.content, exercise);
+      const scope = scopeCards(kanji, data.content, exercise);
       let remaining = { due: [] as CardId[], fresh: [] as CardId[] };
       let queue: CardId[] = [];
       let current: CardId | null;
@@ -91,10 +100,18 @@ export function Session({ data, selectionId, exercise, free }: Props) {
         });
         current = pickNext(remaining, states, now);
       }
-      setRun({ states, remaining, queue, current, labels: labelsFor(current, states, now), answered: 0 });
+      rated.current = null;
+      setRun({
+        states,
+        remaining,
+        queue,
+        current,
+        labels: labelsFor(current, states, now),
+        answered: 0,
+        scopeSize: scope.length,
+      });
     },
-    // Le périmètre est fixé à l'ouverture : seuls les kanji de la sélection et l'exercice comptent.
-    [kanjiKey, exercise, free, labelsFor],
+    [kanji, data.content, exercise, free, labelsFor],
   );
 
   useEffect(() => {
@@ -105,19 +122,31 @@ export function Session({ data, selectionId, exercise, free }: Props) {
     };
   }, [start]);
 
-  // En quittant la séance, l'accueil et le lanceur relisent la base.
+  // En quittant la séance, l'accueil et le lanceur relisent la base, une fois l'écriture en cours finie.
   const reload = data.reload;
-  useEffect(() => () => void reload(), [reload]);
+  useEffect(
+    () => () => {
+      void Promise.resolve(pending.current)
+        .catch(() => undefined)
+        .then(reload);
+    },
+    [reload],
+  );
 
   const rate = async (rating: Rating) => {
-    if (busy.current || !run || run.current === null) return;
-    busy.current = true;
+    if (!run || run.current === null) return;
+    const turn = `${run.current}:${run.answered}`;
+    if (rated.current === turn) return;
+    rated.current = turn;
+    setSaving(true);
     const card = run.current;
     const now = new Date();
     try {
       const prev = run.states.get(card);
       const next = free ? applyFreeAnswer(prev, card, now) : applyAnswer(prev, card, rating, now);
-      await repo.saveState(next, { cardId: card, at: +now, rating, free, studyDay: studyDay(now) });
+      const write = repo.saveState(next, { cardId: card, at: +now, rating, free, studyDay: studyDay(now) });
+      pending.current = write;
+      await write;
       const states = new Map(run.states).set(card, next);
       let queue = run.queue;
       let current: CardId | null;
@@ -130,13 +159,20 @@ export function Session({ data, selectionId, exercise, free }: Props) {
       setError(null);
       setRun({ ...run, states, queue, current, labels: labelsFor(current, states, now), answered: run.answered + 1 });
     } catch {
+      rated.current = null;
       setError('La réponse n’a pas pu être enregistrée. Réessaie.');
     } finally {
-      busy.current = false;
+      setSaving(false);
     }
   };
 
-  if (!sel) return <Placeholder title="Sélection introuvable" />;
+  const stop = async (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    await Promise.resolve(pending.current).catch(() => undefined);
+    go('');
+  };
+
+  if (!sel || !kanji) return <Placeholder title="Sélection introuvable" />;
   const title = `${sel.name} · ${EXERCISE_LABELS[exercise]}${free ? ' · libre' : ''}`;
   if (!run) {
     return (
@@ -161,9 +197,11 @@ export function Session({ data, selectionId, exercise, free }: Props) {
           </p>
         )}
         <div className="launch-actions">
-          <button type="button" className="btn btn-primary" onClick={again}>
-            Réviser quand même
-          </button>
+          {run.scopeSize > 0 && (
+            <button type="button" className="btn btn-primary" onClick={again}>
+              Réviser quand même
+            </button>
+          )}
           <a className="btn" href="#">
             Accueil
           </a>
@@ -178,7 +216,7 @@ export function Session({ data, selectionId, exercise, free }: Props) {
     <main className="screen">
       <div className="session-head">
         <span className="session-title">{title}</span>
-        <a className="session-stop" href="#">
+        <a className="session-stop" href="#" onClick={stop}>
           Arrêter
         </a>
       </div>
@@ -192,8 +230,9 @@ export function Session({ data, selectionId, exercise, free }: Props) {
         elementId={elementId}
         exercise={cardExercise}
         content={data.content}
-        pool={eligibleWords(sel.kanji, data.content)}
+        pool={pool}
         labels={run.labels}
+        saving={saving}
         onRate={rate}
       />
     </main>

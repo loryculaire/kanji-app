@@ -23,7 +23,7 @@ export function RevealCard({ front, prompt, card }: { front: ReactNode; prompt?:
   return (
     <div className="card">
       <CardBack element={card.elementId} content={card.content} pool={card.pool} />
-      <RatingBar labels={card.labels} onRate={card.onRate} />
+      <RatingBar labels={card.labels} busy={card.saving} onRate={card.onRate} />
     </div>
   );
 }

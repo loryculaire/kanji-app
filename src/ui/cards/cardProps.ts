@@ -10,5 +10,7 @@ export interface CardProps {
   pool: WordEntry[];
   /** Délai affiché sous chaque bouton ; vide en révision libre. */
   labels: Record<Rating, string>;
+  /** Réponse en cours d'enregistrement : les boutons de note sont inactifs. */
+  saving?: boolean;
   onRate: (r: Rating) => void;
 }

@@ -90,3 +90,7 @@
 .kb-help p { margin: 0 0 6px; }
 .kb-help ul { margin: 0 0 10px; padding-left: 18px; }
 .kb-help-close { min-height: 44px; }
+
+/* Pas de zoom au double appui sur iPhone pour les boutons de réponse. */
+.rate,
+.card-show { touch-action: manipulation; }
