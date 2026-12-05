@@ -6,7 +6,7 @@
 
 **Architecture:** Une application statique React, sans serveur. Le contenu (kanji, mots, tracés) est fabriqué par un script Node à partir de sources libres et versionné sous forme de fichiers JSON par niveau, que l'app charge par motif de nom : ajouter un niveau revient à ajouter des fichiers. Toute la logique (calendrier, files de séance, règles d'apparition, validation des lectures) vit dans `src/domain/` en fonctions pures testées ; l'interface et le stockage IndexedDB ne font que les appeler.
 
-**Tech Stack:** TypeScript, React 18, Vite, `vite-plugin-pwa`, Dexie (IndexedDB), `ts-fsrs`, `hanzi-writer`, Vitest (+ `fake-indexeddb`), Playwright, GitHub Actions + GitHub Pages.
+**Tech Stack:** TypeScript, React 19, Vite, `vite-plugin-pwa`, Dexie (IndexedDB), `ts-fsrs`, `hanzi-writer`, Vitest (+ `fake-indexeddb`), Playwright, GitHub Actions + GitHub Pages.
 
 **Spec:** `docs/spec.md`. Le prototype de tracé de référence est dans `docs/prototype-trace/`.
 
@@ -21,12 +21,12 @@
 - Dépôt public : rien de personnel (nom, e-mail, notes) n'y est versionné.
 - Les sources de données et leurs licences sont créditées dans l'écran « À propos ».
 - Commandes : `npm test` (Vitest), `npm run e2e -- --trace off` (Playwright, profil iPhone 13), `npm run build`.
-- Dépôt : nom proposé `kanji-app`, à confirmer par le porteur du projet avant la Tâche 1. L'adresse `https://loryculaire.github.io/<dépôt>/` est définitive une fois l'app utilisée.
+- Dépôt : nom proposé `kanji-app`, à confirmer par le porteur du projet avant la Tâche 1. L'adresse `https://<compte>.github.io/<dépôt>/` est définitive une fois l'app utilisée.
 
 ## Écarts assumés par rapport à la spec
 
 - **Sources.** Les serveurs EDRDG et tanos.co.uk sont refusés par le réseau de l'environnement de construction ; `raw.githubusercontent.com` et npm passent. On utilise donc deux dépôts qui redistribuent ces mêmes données : `davidluzgouveia/kanji-data` (kanji, lectures, niveau JLPT, issu de KANJIDIC ; commit `00fd7079c3890f430759536f91aa5e854ec0ca4f`) et `jamsinclair/open-anki-jlpt-decks` (vocabulaire par niveau, issu des listes tanos ; commit `1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0`). Les tracés viennent de `hanzi-writer-data-jp@0.0.1` par npm (la version 0.0.2 est vide). Ces sources sont en anglais : tout le français est rédigé par le constructeur (Tâche 4).
-- **Constat chiffré à porter à le porteur du projet.** N5 et N4 comptent 245 kanji, tous couverts par les données de tracé. Sur environ 1 390 mots des listes N5/N4 : 281 sont en kana seuls (exclus), 203 sont un kanji seul (rattachés à leur kanji), 356 sont utilisables, et 546 contiennent un kanji de niveau N3 ou plus (遊ぶ, 暑い, 洗う, 椅子) et restent donc cachés par la règle de la spec. Le plan applique la spec telle quelle. L'ensemble des kanji chargés étant une donnée, élargir plus tard ne demande pas de code.
+- **Constat chiffré à porter au porteur du projet.** N5 et N4 comptent 245 kanji, tous couverts par les données de tracé. Sur environ 1 390 mots des listes N5/N4 : 281 sont en kana seuls (exclus), 203 sont un kanji seul (rattachés à leur kanji), 356 sont utilisables, et 546 contiennent un kanji de niveau N3 ou plus (遊ぶ, 暑い, 洗う, 椅子) et restent donc cachés par la règle de la spec. Le plan applique la spec telle quelle. L'ensemble des kanji chargés étant une donnée, élargir plus tard ne demande pas de code.
 
 ## Review Focus
 
@@ -95,14 +95,14 @@ test('aucune requête vers un autre hôte', async ({ page }) => {
 - [x] **Step 4 :** Mettre en place Vite + React + TS + `vite-plugin-pwa` (precache de tous les fichiers du build, manifeste avec nom, icônes 192/512 et `display: 'standalone'`, nouvelle version activée au lancement suivant), un écran d'accueil vide titré « Mes sélections », Vitest et Playwright.
 - [x] **Step 5 :** `npm run build && npm run e2e -- --trace off` → 2 tests passent.
 - [x] **Step 6 :** Écrire `deploy.yml` : sur push vers `main`, `npm ci`, `npm test`, `npm run build`, puis déploiement Pages (`actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`).
-- [ ] **Step 7 :** Commit. Pousser sur `main` une fois l'accord de le porteur du projet obtenu ; vérifier que l'adresse Pages répond.
+- [ ] **Step 7 :** Commit. Pousser sur `main` une fois l'accord du porteur du projet obtenu ; vérifier que l'adresse Pages répond.
 
 ### Task 2 : Composants de tracé, sur une page d'essai
 
-Construit en premier parce que c'est le risque principal ; se termine par un essai de le porteur du projet sur son iPhone.
+Construit en premier parce que c'est le risque principal ; se termine par un essai du porteur du projet sur son iPhone.
 
 **Files:**
-- Create: `src/ui/tracing/hanziAdapter.ts`, `TracingLive.tsx`, `TracingFree.tsx`, `TracingCompare.tsx`, `src/domain/tracingGrade.ts` (+ test), `src/ui/screens/TracingLab.tsx`, `e2e/tracing.spec.ts`, `e2e/helpers/strokes.ts`
+- Create: `src/ui/tracing/hanziAdapter.ts`, `TracingLive.tsx`, `TracingFree.tsx`, `TracingCompare.tsx`, `src/domain/tracingGrade.ts` (+ test), `src/ui/screens/TracingLab.tsx` (route `#lab`, supprimée à la Tâche 13), `e2e/tracing.spec.ts`, `e2e/helpers/strokes.ts`
 
 **Interfaces:**
 - Produces:
@@ -152,7 +152,7 @@ test('mot de deux kanji : 映 puis 画, indicateur de progression', ...);
 - [x] **Step 4 :** Implémenter. Exigences non déterminées par les tests : `touch-action: none` sur la zone ; écoute de `pointercancel`, `touchcancel`, `blur` et `visibilitychange` qui abandonne le trait en cours ; le composant recrée son instance `hanzi-writer` quand `char` change et la détruit au démontage ; aucun `setTimeout` ne survit au démontage.
 - [x] **Step 5 :** Chercher la cause du blocage vu par le porteur du projet sur le prototype (correction en direct inerte jusqu'à un changement d'onglet) avec la compétence `superpowers:systematic-debugging`, en partant de `docs/prototype-trace/template.html`. Consigner la cause, ou l'absence de reproduction, dans `docs/trace-blocage.md`.
 - [x] **Step 6 :** `npm test && npm run e2e -- --trace off` → tout passe.
-- [ ] **Step 7 :** Commit, déployer, et demander à le porteur du projet d'essayer `…/#lab` au doigt (cinq minutes, les deux variantes, 日本語 compris). La tâche n'est close qu'après son retour. *(Note : `#lab` n'existe plus depuis la Tâche 13 ; l'essai au doigt se fait dans une séance « Écriture » ou « Kana → kanji ».)*
+- [ ] **Step 7 :** Commit, déployer, et demander au porteur du projet d'essayer `…/#lab` au doigt (cinq minutes, les deux variantes, 日本語 compris). La tâche n'est close qu'après son retour. *(Note : `#lab` n'existe plus depuis la Tâche 13 ; l'essai au doigt se fait dans une séance « Écriture » ou « Kana → kanji ».)*
 
 ### Task 3 : Fabrication du contenu
 
@@ -555,4 +555,4 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 - [x] **Step 2 :** Rejouer les e2e sur un profil Android (`devices['Pixel 7']`) ; noter les écarts.
 - [ ] **Step 3 :** Revue de la branche entière avec `superpowers:requesting-code-review`, spec en main.
 - [ ] **Step 4 :** Déployer. Écrire dans le README : comment ajouter un niveau, comment corriger une traduction, et la liste d'essais à faire sur téléphone.
-- [ ] **Step 5 :** Remettre à le porteur du projet la liste de ce qui n'a pas pu être vérifié sans appareil : installation sur l'écran d'accueil iPhone, tracé au doigt, clavier japonais, feuille de partage pour la sauvegarde vers iCloud Drive, persistance des données après plusieurs jours, et tout Android réel.
+- [ ] **Step 5 :** Remettre au porteur du projet la liste de ce qui n'a pas pu être vérifié sans appareil : installation sur l'écran d'accueil iPhone, tracé au doigt, clavier japonais, feuille de partage pour la sauvegarde vers iCloud Drive, persistance des données après plusieurs jours, et tout Android réel.

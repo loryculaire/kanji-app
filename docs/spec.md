@@ -1,9 +1,9 @@
 # App de révision de kanji – spec de conception
 
-Date : 2026-12-05 · Statut : en attente de validation · Nom de travail : « app kanji »
+Date : 2026-12-05 · Statut : approuvée · Nom de travail : « app kanji »
 
 Les passages marqués **[choix de conception]** sont des décisions prises par le rédacteur,
-pas des demandes explicites de le porteur du projet. Tout le reste vient de l'interview.
+pas des demandes explicites du porteur du projet. Tout le reste vient de l'interview.
 
 ## 1. Intention
 
@@ -89,7 +89,7 @@ Les mots écrits uniquement en kana sont exclus.
 **Mots d'un seul kanji.** Un mot qui s'écrit avec un kanji seul et rien d'autre (本 ほん
 « livre », 山 やま « montagne ») n'est pas un élément séparé : il ferait doublon avec le
 kanji. Il est rattaché à son kanji, dont le verso indique « seul : ほん, livre ». Un mot
-d'un kanji suivi de kana (食べる) reste un mot à part entière. Décision de le porteur du projet, choisie
+d'un kanji suivi de kana (食べる) reste un mot à part entière. Décision du porteur du projet, choisie
 aussi parce qu'elle est réversible : ajouter ces mots plus tard est simple, les retirer
 une fois qu'ils ont un historique ne l'est pas.
 
@@ -215,7 +215,7 @@ tracé doit se remettre seule d'un geste interrompu, ne jamais faire défiler ou
 page, et offrir « recommencer » en permanence. À vérifier sur un vrai iPhone avant de
 considérer le tracé comme terminé.
 
-Le prototype est dans `prototypes/trace-kanji/`. Il est jetable : il sert de référence pour
+Le prototype est dans `docs/prototype-trace/` (`template.html`, assemblé par `build.js`). Il est jetable : il sert de référence pour
 le ressenti, pas de base de code.
 
 ## 7. Calendrier de révision
@@ -307,17 +307,17 @@ les dates. Une carte notée « À revoir » revient dans la même séance libre.
 - Cibles : Safari sur iPhone et Chrome sur Android, versions courantes.
 
 **Hébergement.** L'app vit dans un dépôt GitHub public dédié, distinct du dépôt actuel (qui
-est privé et contient d'autres notes), et elle est servie par GitHub Pages. Décision de le porteur du projet.
+est privé et contient d'autres notes), et elle est servie par GitHub Pages. Décision du porteur du projet.
 
 - Les données de l'utilisateur sont attachées à l'adresse du site : cette adresse doit être
   définitive avant tout usage réel. En changer oblige à sauvegarder, réinstaller, restaurer.
 - Le dépôt étant public, rien de personnel n'y est versionné.
-- La création du dépôt et l'activation de Pages demandent une action de le porteur du projet ; à prévoir
+- La création du dépôt et l'activation de Pages demandent une action du porteur du projet ; à prévoir
   comme première étape du plan.
 
 **Essais sur appareil.** Le constructeur ne peut pas toucher un vrai téléphone. Le tracé
 est donc construit en premier et mis en ligne tôt, pour que le porteur du projet l'essaie sur son iPhone.
-Un simulateur iPhone sur le Mac de le porteur du projet peut compléter (vrai moteur Safari, installation,
+Un simulateur iPhone sur le Mac du porteur du projet peut compléter (vrai moteur Safari, installation,
 hors-ligne) mais ne remplace pas le doigt pour le blocage du tracé. Aucun testeur Android
 n'est identifié : Android est vérifié en émulation Chrome uniquement, à dire clairement à
 la livraison.

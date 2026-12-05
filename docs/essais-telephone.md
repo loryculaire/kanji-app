@@ -13,15 +13,18 @@ Avant de commencer :
 
 - [ ] Ouvre l'adresse de l'app dans Safari (iPhone) ou Chrome (Android).
   - On doit voir : un écran titré « Mes sélections », avec une ligne « Tout » et le bouton « Nouvelle sélection ». Le compteur de « Tout » affiche « 0 dues · 0 nouv. » tant qu'aucune sélection n'existe. Aucun message d'erreur.
+  - Sous le bouton, un encadré « Installe l'app sur l'écran d'accueil. » explique que, dans le navigateur, les révisions peuvent être effacées et ne suivront pas dans l'app installée. Touche « Comment faire » : les étapes pour iPhone et Android s'affichent. Touche « Masquer » : l'encadré disparaît jusqu'au prochain lancement.
 - [ ] Touche « Réglages », puis « Retour ».
   - On doit voir : l'écran « Réglages » (nouvelles cartes par jour 20, variante de tracé, tolérance 1,3, contour gris, comparaison), puis l'accueil.
 - [ ] Touche « Sauvegarde » puis « Retour », et « À propos » depuis les réglages.
-  - On doit voir : l'écran « Sauvegarde » (avec « Dernière sauvegarde : jamais »), et l'écran « À propos » avec les sources et la ligne « Version de l'app : … ».
+  - On doit voir : l'écran « Sauvegarde » (avec « Dernière sauvegarde : jamais »), et l'écran « À propos » avec les sources, la partie « Bibliothèques incluses dans l'app » et la ligne « Version de l'app : … ».
+- [ ] Dans « À propos », touche « Texte de l'Arphic Public License », puis reviens en arrière (geste retour, ou bouton retour d'Android).
+  - On doit voir : le texte anglais de la licence (« ARPHIC PUBLIC LICENSE »), puis de nouveau « À propos ». Refais-le en mode avion à l'essai 3 : le texte doit s'afficher aussi sans réseau. Si, dans l'app installée sur iPhone, tu ne peux pas revenir en arrière, note-le : ferme l'app et rouvre-la.
 - [ ] Laisse l'app ouverte une minute avec du réseau : c'est ce qui permet de la garder pour le hors ligne.
 
 ## 2. Installer sur l'écran d'accueil
 
-Dans « Réglages », l'encadré « Installer sur l'écran d'accueil » rappelle les étapes ci-dessous. Il disparaît une fois l'app installée.
+L'encadré de l'accueil (« Comment faire ») et celui des « Réglages » (« Installer sur l'écran d'accueil ») rappellent les étapes ci-dessous. Ils disparaissent une fois l'app installée.
 
 ### iPhone, Safari
 
@@ -31,7 +34,7 @@ Dans « Réglages », l'encadré « Installer sur l'écran d'accueil » rappelle
 - [ ] Ferme Safari, puis ouvre l'app par son icône.
   - On doit voir : l'app en plein écran, sans la barre d'adresse de Safari, titrée « Mes sélections ». Rien n'est caché sous l'encoche en haut ni sous la barre en bas de l'écran.
 - [ ] Attention : l'app installée peut avoir un stockage séparé de celui de Safari. Si tu avais déjà créé des sélections dans Safari, elles n'apparaissent pas : c'est normal, installe d'abord et crée tes sélections ensuite (ou passe par l'essai 10).
-- [ ] Dans « Réglages », vérifie que l'encadré « Installer sur l'écran d'accueil » n'est plus affiché.
+- [ ] Vérifie que l'encadré « Installe l'app sur l'écran d'accueil. » n'est plus sur l'accueil, et que celui des « Réglages » (« Installer sur l'écran d'accueil ») n'est plus affiché.
 
 ### Android, Chrome
 
@@ -39,7 +42,7 @@ Dans « Réglages », l'encadré « Installer sur l'écran d'accueil » rappelle
 - [ ] Touche « Installer l'application » (ou « Ajouter à l'écran d'accueil »), puis confirme.
   - On doit voir : une icône « Kanji » sur l'écran d'accueil.
 - [ ] Ouvre l'app par son icône.
-  - On doit voir : l'app en plein écran, sans barre d'adresse, titrée « Mes sélections ».
+  - On doit voir : l'app en plein écran, sans barre d'adresse, titrée « Mes sélections », sans l'encadré d'installation.
 
 ## 3. Couper le réseau et relancer
 
@@ -53,37 +56,46 @@ Dans « Réglages », l'encadré « Installer sur l'écran d'accueil » rappelle
 ## 4. Créer une sélection
 
 - [ ] Touche « Nouvelle sélection ».
-  - On doit voir : un champ de nom et la liste des kanji par niveau (N5, N4), chacun marqué « jamais vu ». Le bouton d'enregistrement est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
-- [ ] Touche « Enregistrer » sans nom, après avoir coché un kanji.
+  - On doit voir : un champ « Nom » et la liste des kanji par niveau (N5, N4), chacun marqué « jamais vu ». Le bouton « Enregistrer » est inactif tant que rien n'est coché, avec le message « Coche au moins un kanji pour enregistrer. ».
+- [ ] Coche un kanji, puis touche « Enregistrer » sans donner de nom.
   - On doit voir : le message « Donne un nom à la sélection. », rien n'est enregistré.
-- [ ] Donne un nom (par exemple « Essai »), coche une dizaine de kanji, puis enregistre.
-  - On doit voir : retour à l'accueil, avec une ligne « Essai » et un compteur du type « 0 dues · 20 nouv. ». Une ligne « Tout » est toujours présente.
+- [ ] Donne le nom « Essai », puis touche « Tout cocher » dans le niveau N5, et « Enregistrer ».
+  - On doit voir : avant d'enregistrer, « 80 kanji cochés ». Puis retour à l'accueil, avec une ligne « Essai » et le compteur « 0 dues · 20 nouv. » (20 nouvelles cartes par jour, réglage par défaut). La ligne « Tout » affiche aussi « 0 dues · 20 nouv. ».
 - [ ] Touche « Modifier » à côté de « Essai », décoche un kanji, enregistre.
-  - On doit voir : la sélection est modifiée (le compteur « kanji cochés » correspond).
+  - On doit voir : « 79 kanji cochés » avant d'enregistrer, puis, à l'accueil, toujours « 0 dues · 20 nouv. ».
 
 ## 5. Une séance de chaque exercice
 
-Touche la ligne « Essai » : l'écran de lancement propose « Exercice » avec les choix « Lecture », « Rappel », « Écriture », « Kanji → kana », « Kana → kanji », « Tous mélangés », puis « Commencer », « Réviser quand même » et « Retour ». Fais une courte séance (trois ou quatre cartes) pour chacun des cinq exercices, en choisissant l'exercice à chaque fois. Pendant une séance, « Arrêter » (en haut à droite) ramène à l'accueil.
+Touche la ligne « Essai » : l'écran de lancement, titré « Essai », propose « Exercice » avec les choix « Lecture », « Rappel », « Écriture », « Kanji → kana », « Kana → kanji », « Tous mélangés », puis « Commencer », « Réviser quand même » et « Retour ». Le compteur sous les choix dépend de l'exercice choisi. Pendant une séance, « Arrêter » (en haut à droite) ramène à l'accueil.
 
-### Lecture
+Comment marche le calendrier, pour comprendre ce qui suit : l'app présente au plus 20 nouvelles cartes par jour, tous exercices confondus ; un mot n'arrive qu'une fois tous ses kanji vus. Le premier jour, une séance « Lecture » prend donc les 20 nouvelles cartes du jour, et les autres exercices n'ont plus rien de neuf : « Commencer » est grisé, avec une explication. On utilise alors « Réviser quand même » (révision libre) : les cartes défilent sans toucher au calendrier, et les délais n'apparaissent pas sous les notes. Ce n'est pas une panne.
 
-- [ ] Choisis « Lecture », touche « Commencer ».
-  - On doit voir : un kanji ou un mot japonais en grand, et le bouton « Montrer ».
+### Avant de commencer
+
+- [ ] Choisis « Rappel », puis « Kana → kanji ».
+  - On doit voir : « Rien à réviser pour l'instant. », « Commencer » grisé, et l'explication « Les mots arrivent une fois tous leurs kanji vus dans un autre exercice (par exemple « Lecture »). « Réviser quand même » permet de s'entraîner tout de suite, sans toucher au calendrier. »
+
+### Lecture (séance du calendrier, jusqu'au bout)
+
+- [ ] Choisis « Lecture » : le compteur affiche « 0 dues · 20 nouv. ». Touche « Commencer ».
+  - On doit voir : un kanji en grand, et le bouton « Montrer ».
 - [ ] Touche « Montrer ».
-  - On doit voir : le verso (sens, lectures, exemples) et quatre boutons « À revoir », « Difficile », « Correct », « Facile », chacun avec un délai (par exemple « 10 min »).
-- [ ] Touche une note. On doit voir la carte suivante. À la fin : « Séance terminée » et le nombre de réponses.
+  - On doit voir : le verso (sens, lectures, exemples) et quatre boutons « À revoir », « Difficile », « Correct », « Facile », chacun avec un délai (pour une carte neuve : « 1 min », « 6 min », « 10 min », « 8 j »).
+- [ ] À la première carte, touche « À revoir ». Ensuite, pour aller vite, touche « Facile » à chaque carte (tu peux essayer « Correct » ou « Difficile » sur quelques-unes : la carte revient alors plus tard dans la même séance).
+  - On doit voir : la carte suivante à chaque note ; la carte notée « À revoir » revient avant la fin. Il y a 20 kanji, donc au moins 21 réponses (21 si tu n'as touché que « À revoir » une fois puis « Facile »).
+  - À la fin : « Séance terminée », le nombre de réponses (par exemple « 21 réponses »), et les boutons « Réviser quand même » et « Accueil ». Touche « Accueil » : la ligne « Essai » affiche « 0 dues · 0 nouv. ».
 
-### Rappel
+### Plus rien de neuf aujourd'hui
 
-- [ ] Choisis « Rappel », « Commencer ».
-  - On doit voir : un sens en français. Après « Montrer », le mot en japonais et les quatre notes.
+- [ ] Touche « Essai », puis choisis tour à tour chaque exercice.
+  - On doit voir, pour chacun : « Rien à réviser pour l'instant. », « Commencer » grisé, et l'explication « Les 20 nouvelles cartes du jour sont déjà prises (réglage « Nouvelles cartes par jour ») : les suivantes arrivent demain. « Réviser quand même » permet de s'entraîner tout de suite, sans toucher au calendrier. ». Pour la suite de l'essai, on utilise « Réviser quand même ». Fais trois ou quatre cartes par exercice, puis « Arrêter ».
 
 ### Écriture au doigt, correction en direct (réglage par défaut)
 
-- [ ] Choisis « Écriture », « Commencer ».
-  - On doit voir : le sens et les lectures d'un kanji, une zone de tracé, et les boutons « Montrer le trait suivant », « Recommencer » et « Je ne sais pas ». La page ne défile pas pendant que tu traces.
+- [ ] Choisis « Écriture », touche « Réviser quand même ».
+  - On doit voir : le titre « Essai · Écriture · libre », le sens et les lectures d'un kanji, une zone de tracé avec « Trait 1 / N », et les boutons « Montrer le trait suivant », « Recommencer » et « Je ne sais pas ». La page ne défile pas pendant que tu traces.
 - [ ] Trace le kanji trait par trait, du bon côté et dans le bon sens. Fais exprès une erreur sur un trait.
-  - On doit voir : un trait juste reste dessiné ; un trait faux est refusé (et compté). Après le dernier trait : « Terminé : N erreur(s) · note proposée : … » et les quatre notes, avec la note proposée mise en avant.
+  - On doit voir : un trait juste reste dessiné ; un trait faux est refusé (et compté). Après le dernier trait : « Terminé : N erreur(s) · note proposée : … » et les quatre notes, avec la note proposée mise en avant (en révision libre, sans délai sous les notes).
 - [ ] Sur une autre carte, touche « Montrer le trait suivant » (indice), puis « Recommencer ».
   - On doit voir : le trait suivant s'anime ; « Recommencer » efface le dessin et repart de zéro. À l'arrivée, « indice utilisé » apparaît dans le résumé.
 - [ ] Sur une autre carte, touche « Je ne sais pas ».
@@ -92,42 +104,48 @@ Touche la ligne « Essai » : l'écran de lancement propose « Exercice » avec 
 ### Écriture au doigt, tracé libre puis modèle
 
 - [ ] Va dans « Réglages » et choisis « Tracé libre puis modèle » (variante de tracé), puis « Retour ».
-- [ ] Refais une séance « Écriture ».
-  - On doit voir : une zone de tracé et les boutons « Annuler le trait », « Effacer » et « Valider ». Aucun trait n'est corrigé pendant que tu dessines.
+- [ ] Refais « Écriture » avec « Réviser quand même ».
+  - On doit voir : une zone de tracé, « Trace librement, puis valide », et les boutons « Annuler le trait », « Effacer » et « Valider ». Aucun trait n'est corrigé pendant que tu dessines.
 - [ ] Dessine, puis touche « Annuler le trait » : le dernier trait disparaît. Touche « Effacer » : tout disparaît. Redessine, puis « Valider ».
-  - On doit voir : « Compare avec le modèle, puis note-toi. », ton dessin et le modèle, des boutons « Côte à côte » et « Superposé » qui changent l'affichage, et les quatre notes.
+  - On doit voir : « Compare avec le modèle, puis note-toi. », ton dessin et le modèle, des boutons « Côte à côte » et « Superposé » qui changent l'affichage, « Ordre des traits », et les quatre notes.
 - [ ] Remets « Correction en direct » dans les réglages si tu préfères.
+
+### Rappel
+
+- [ ] Choisis « Rappel », « Réviser quand même ».
+  - On doit voir : un sens en français. Après « Montrer », le mot en japonais, sa lecture, sa décomposition en kanji, et les quatre notes.
 
 ### Kanji → kana, au clavier japonais
 
-- [ ] Si le clavier japonais n'est pas installé : à la première carte, l'app affiche « Activer le clavier japonais » avec les étapes (iPhone : Réglages, Général, Clavier, Claviers, Ajouter un clavier, puis Japonais, Kana ou Romaji ; Android : Réglages, Système, Langues et saisie, Clavier à l'écran, Gboard, Langues, puis Japonais). Un bouton « Aide clavier » la rouvre. Ensuite, touche le globe du clavier pour passer au japonais. Sinon, active-le à la main et reviens.
-- [ ] Choisis « Kanji → kana », « Commencer ».
+- [ ] Si le clavier japonais n'est pas installé : à la première carte, l'app affiche « Activer le clavier japonais » avec les étapes (iPhone : Réglages, Général, Clavier, Claviers, Ajouter un clavier, puis Japonais, Kana ou Romaji ; Android : Réglages, Système, Langues et saisie, Clavier à l'écran, Gboard, Langues, puis Japonais). « Fermer l'aide » la referme, un bouton « Aide clavier » la rouvre. Ensuite, touche le globe du clavier pour passer au japonais.
+- [ ] Choisis « Kanji → kana », « Réviser quand même ».
   - On doit voir : « Lecture en kana ? », un kanji ou un mot, un champ de saisie avec le clavier ouvert, et un bouton « Valider » (inactif tant que le champ est vide).
 - [ ] Tape la bonne lecture en hiragana avec le clavier japonais, convertis si le clavier propose des suggestions, puis touche « Valider » (ou la touche de validation du clavier).
   - On doit voir : « Juste » puis les notes « Difficile », « Correct », « Facile ».
 - [ ] À une autre carte, tape une mauvaise lecture.
-  - On doit voir : « Faux : tu as tapé « … » », la bonne lecture, et un bouton « Continuer » (la carte est comptée « À revoir »).
+  - On doit voir : « Faux : tu as tapé « … » », la bonne lecture, et un bouton « Continuer » (la carte reviendra plus tard dans la révision).
 - [ ] À une autre carte, tape des lettres latines (par exemple « eiga »).
-  - On doit voir : « Ce sont des lettres latines : passe au clavier japonais. », aucune faute comptée.
+  - On doit voir : « Ce sont des lettres latines : passe au clavier japonais. », et l'aide clavier s'ouvre ; aucune faute comptée.
 - [ ] À une autre carte, tape un kanji (par exemple le mot lui-même).
   - On doit voir : « Tape la lecture en hiragana. », aucune faute comptée.
+- [ ] Si tu tombes sur 明日 (ou 一日, 開く, 止める, 空く) : son sens est écrit sous le mot, car la même écriture a deux lectures.
 
 ### Kana → kanji
 
-- [ ] Choisis « Kana → kanji », « Commencer ».
+- [ ] Choisis « Kana → kanji », « Réviser quand même ».
   - On doit voir : la lecture d'un mot en kana, avec une case vide par kanji à tracer, et la zone de tracé. Pour un mot de plusieurs kanji : « Kanji 1/2 », etc.
 - [ ] Trace chaque kanji l'un après l'autre.
   - On doit voir : la case du kanji tracé se remplit, puis le résumé et les notes comme pour « Écriture ».
 
 ### Mélange
 
-- [ ] Choisis « Tous mélangés » : on doit voir se succéder des cartes de plusieurs exercices. Termine la séance : « Séance terminée », « Réviser quand même » et « Accueil ».
+- [ ] Choisis « Tous mélangés », « Réviser quand même » : on doit voir le titre « Essai · Tous mélangés · libre », et se succéder des cartes de plusieurs exercices. Termine par « Arrêter ».
 
 ## 6. Le cas « le tracé ne répond plus »
 
 Ce problème a été vu une fois sur un prototype et n'a pas pu être reproduit (voir `docs/trace-blocage.md`). On le surveille pendant tous les essais de tracé.
 
-- [ ] Pendant les séances « Écriture » et « Kana → kanji » de l'essai 5, fais volontairement ceci : trace un trait, change d'application puis reviens ; commence un trait et lâche le doigt hors de la zone ; tourne l'écran ; verrouille puis déverrouille le téléphone en pleine carte ; fais un geste de balayage depuis le bord de l'écran.
+- [ ] Pendant les révisions « Écriture » et « Kana → kanji » de l'essai 5, fais volontairement ceci : trace un trait, change d'application puis reviens ; commence un trait et lâche le doigt hors de la zone ; tourne l'écran ; verrouille puis déverrouille le téléphone en pleine carte ; fais un geste de balayage depuis le bord de l'écran.
   - On doit voir : le tracé continue de répondre au doigt après chacun de ces gestes (au pire, « Recommencer » ou « Effacer » le remet d'aplomb).
 - [ ] Si le tracé ne répond plus, note exactement :
   1. l'appareil (par exemple « iPhone 13 ») et la version d'iOS (Réglages, Général, Informations) ou d'Android ;
@@ -140,13 +158,18 @@ Ce problème a été vu une fois sur un prototype et n'a pas pu être reproduit 
 ## 7. Sauvegarde vers iCloud Drive, puis restauration
 
 - [ ] Touche « Sauvegarde », puis « Sauvegarder ».
-  - On doit voir : la feuille de partage du téléphone, avec un fichier `app-kanji-AAAA-MM-JJ.json`.
+  - On doit voir : la feuille de partage du téléphone, avec un fichier `app-kanji-AAAA-MM-JJ.json`. Sur Android, Chrome peut refuser de partager ce fichier : il est alors téléchargé (voir plus bas).
 - [ ] iPhone : choisis « Enregistrer dans Fichiers », puis iCloud Drive, et enregistre. Android : choisis Drive ou un dossier du téléphone.
   - On doit voir : de retour dans l'app, « Sauvegarde remise : app-kanji-….json. Range-la où tu veux, par exemple dans iCloud Drive. » et « Dernière sauvegarde : » avec la date du jour.
+- [ ] Si le fichier a été téléchargé au lieu d'être partagé (message « Le partage n'a pas fonctionné : le fichier … a été téléchargé à la place. » ou « Le fichier … a été téléchargé. ») : l'app demande « Le fichier est-il bien enregistré ? ». Va vérifier dans l'app Fichiers (iPhone) ou Téléchargements (Android).
+  - S'il y est, touche « Oui, je l'ai » : on doit voir « Sauvegarde enregistrée : app-kanji-….json… » et la date du jour après « Dernière sauvegarde : ».
+  - S'il n'y est pas, touche « Non » : on doit voir « La sauvegarde n'est pas marquée comme faite. Réessaie « Sauvegarder » ou « Télécharger le fichier », ou « Copier le contenu » puis colle-le dans un fichier texte. », et la date de dernière sauvegarde inchangée. Note-le dans tes remarques (appareil, navigateur ou app installée).
 - [ ] Vérifie dans l'app Fichiers que le fichier est bien dans iCloud Drive.
+- [ ] Touche « Télécharger le fichier ».
+  - On doit voir : « Le fichier app-kanji-….json a été téléchargé. » et la question « Le fichier est-il bien enregistré ? ». Réponds selon ce que tu trouves dans Fichiers ou Téléchargements.
 - [ ] Refais « Sauvegarder » et ferme la feuille de partage sans rien enregistrer.
   - On doit voir : « Partage annulé : la sauvegarde n'a pas été enregistrée. » et la date de dernière sauvegarde inchangée.
-- [ ] Modifie les données : crée une sélection « À supprimer », fais une carte de plus.
+- [ ] Modifie les données : crée une sélection « À supprimer », fais une carte de plus (« Réviser quand même » suffit).
 - [ ] Touche « Restaurer », choisis le fichier sauvegardé.
   - On doit voir : une confirmation « Restaurer remplace toutes les données de l'app… » avec le nombre de sélections et de cartes du fichier, et les boutons « Remplacer mes données » et « Annuler ».
 - [ ] Touche « Remplacer mes données ».
@@ -156,7 +179,7 @@ Ce problème a été vu une fois sur un prototype et n'a pas pu être reproduit 
 
 ## 8. Mode avion : tout est encore là
 
-- [ ] Toujours en mode avion, refais une courte séance et une sauvegarde (« Sauvegarder » vers Fichiers, sur le téléphone).
+- [ ] Toujours en mode avion, refais quelques cartes (« Réviser quand même ») et une sauvegarde (« Sauvegarder » vers Fichiers, sur le téléphone).
   - On doit voir : tout marche comme avec du réseau. Désactive ensuite le mode avion.
 
 ## 9. Fermer l'app complètement
@@ -173,14 +196,20 @@ Ce problème a été vu une fois sur un prototype et n'a pas pu être reproduit 
 
 À faire quand une nouvelle version a été publiée (demande à la personne qui publie l'app de te prévenir).
 
-- [ ] Avec du réseau, ouvre l'app, laisse-la ouverte une minute, puis ferme-la complètement. Dans « À propos », note la ligne « Version de l'app : … » avant.
-- [ ] Rouvre l'app (peut-être deux fois : la nouvelle version est prête au lancement suivant, jamais au milieu d'une séance), puis regarde « À propos ».
-  - On doit voir : un identifiant de version différent, et toutes les données intactes (sélections, compteurs, date de dernière sauvegarde).
+L'app cherche une nouvelle version à chaque ouverture et à chaque retour au premier plan, quand il y a du réseau. Elle la télécharge en arrière-plan, puis l'applique seulement quand l'accueil (« Mes sélections ») est affiché : l'écran se recharge d'un coup, une seconde. Jamais pendant une séance, dans l'éditeur, les réglages ou la sauvegarde : là, la nouvelle version attend le retour à l'accueil (ou le lancement suivant).
+
+- [ ] Avant la publication, note la ligne « Version de l'app : … » dans « À propos ».
+- [ ] Après la publication, avec du réseau, ouvre l'app et reste sur l'accueil (ou passe sur une autre app puis reviens).
+  - On doit voir : au bout de quelques secondes, l'accueil se recharge tout seul. Dans « À propos », un identifiant de version différent. Toutes les données sont intactes (sélections, compteurs, date de dernière sauvegarde).
+- [ ] Si rien ne change après une minute, ferme complètement l'app et rouvre-la (peut-être deux fois), puis regarde « À propos ».
+- [ ] Si une nouvelle version arrive pendant une séance : la séance continue normalement ; la mise à jour se fait au retour à l'accueil.
 
 ## 12. Le lendemain
 
-- [ ] Le lendemain, sans avoir rouvert l'app dans l'intervalle, ouvre-la.
-  - On doit voir : les sélections et l'historique sont là. Les cartes révisées la veille reviennent avec leurs délais (par exemple les cartes « 10 min » sont dues). Les nouvelles cartes sont à nouveau disponibles (changement de journée à 4 h du matin, heure locale).
+- [ ] Le lendemain (après 4 h du matin, heure locale), sans avoir rouvert l'app dans l'intervalle, ouvre-la.
+  - On doit voir : les sélections et l'historique sont là. La ligne « Essai » affiche de nouveau 20 nouvelles cartes (« … · 20 nouv. »), et les cartes notées « À revoir » ou « Difficile » la veille sont dues (par exemple « 1 dues · 20 nouv. » si tu as suivi l'essai 5 à la lettre). Les cartes notées « Facile » ne reviennent qu'à la date annoncée sous le bouton (« 8 j »).
+- [ ] Touche « Essai », choisis « Rappel ».
+  - On doit voir : des nouvelles cartes (« … nouv. ») : les mots dont tous les kanji ont été vus la veille arrivent. « Commencer » est actif.
 - [ ] Si, au bout de plusieurs jours sans ouvrir l'app, les données ont disparu : note le nombre de jours, l'appareil, la version d'iOS, si l'app était installée ou dans Safari, puis restaure la dernière sauvegarde.
 
 ## Ce qu'on rapporte à la fin

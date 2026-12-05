@@ -22,19 +22,21 @@ Le tracé existe en deux variantes (réglage) : correction en direct, ou tracé 
 - `npm run e2e -- --trace off` : tests de bout en bout (Playwright ; construit puis lance `vite preview`). Deux profils : `iphone` (iPhone 13) et `android` (Pixel 7), tous deux sur Chromium. Un seul profil : `npm run e2e -- --project=android --trace off`.
 - `npm run content:fetch` et `npm run content:build` : pipeline de contenu (voir plus bas).
 
-Si Playwright ne trouve pas son Chromium, définir `PW_CHROMIUM_PATH` avec le chemin d'un Chromium installé (facultatif). N'exécute pas `playwright install` dans un environnement sans accès à ses téléchargements.
+Sur un clone neuf, installer une fois le Chromium de Playwright : `npx playwright install chromium` (téléchargement depuis les serveurs de Playwright). Si Playwright ne trouve pas son Chromium ou si ce téléchargement est impossible, définir `PW_CHROMIUM_PATH` avec le chemin d'un Chromium déjà installé.
+
+Le test `e2e/essais-telephone.spec.ts` rejoue le parcours du premier jour de `docs/essais-telephone.md` : si un libellé ou un compteur de l'app change, ce test échoue tant que le document n'est pas mis à jour avec lui.
 
 ## Publier
 
 Un push sur `main` lance `.github/workflows/deploy.yml` : `npm ci`, `npm test`, `npm run build`, puis publication de `dist/` sur GitHub Pages (aucun secret requis). L'app est servie sous `/kanji-app/`. Prérequis, une seule fois : dans les réglages du dépôt, Pages, source « GitHub Actions ». Le workflow peut aussi être lancé à la main (`workflow_dispatch`).
 
-Mises à jour côté utilisateur : l'app se met à jour toute seule en arrière-plan quand il y a du réseau, mais la nouvelle version n'est activée qu'au lancement suivant, après fermeture complète de l'app ; jamais au milieu d'une séance. L'identifiant de version est affiché dans « À propos ».
+Mises à jour côté utilisateur : l'app cherche une nouvelle version à chaque ouverture et à chaque retour au premier plan (quand il y a du réseau) et la télécharge en arrière-plan. La nouvelle version n'est appliquée (activation puis rechargement de la page) que lorsque l'accueil est affiché ; ailleurs (séance, éditeur, réglages, sauvegarde), elle attend le retour à l'accueil ou le lancement suivant. Si l'app est ouverte dans plusieurs onglets, chacun ne se recharge qu'en revenant à son accueil. Les données sont dans IndexedDB et ne sont pas touchées. L'identifiant de version est affiché dans « À propos » (voir `src/ui/updates.ts`).
 
 ## Où sont les données de l'utilisateur
 
-Tout reste dans le téléphone, dans la base IndexedDB `app-kanji` du navigateur, attachée à l'adresse de l'app : sélections, état de chaque carte, journal des réponses, réglages. Rien n'est envoyé nulle part. Conséquences : désinstaller l'app ou vider les données du site efface tout ; sur iPhone, l'app installée sur l'écran d'accueil peut avoir un stockage séparé de Safari (installer avant de créer ses sélections, ou passer par une sauvegarde puis une restauration) ; Safari peut purger les données d'un site resté longtemps inutilisé.
+Tout reste dans le téléphone, dans la base IndexedDB `app-kanji` du navigateur, attachée à l'adresse de l'app : sélections, état de chaque carte, journal des réponses, réglages. Rien n'est envoyé nulle part. Conséquences : désinstaller l'app ou vider les données du site efface tout ; sur iPhone, l'app installée sur l'écran d'accueil peut avoir un stockage séparé de Safari (installer avant de créer ses sélections, ou passer par une sauvegarde puis une restauration) ; Safari peut purger les données d'un site resté longtemps inutilisé. Tant que l'app tourne dans le navigateur, l'accueil le rappelle par un encadré « Installe l'app sur l'écran d'accueil » (masquable pour la visite en cours). À chaque démarrage où il y a des données, et après une restauration, l'app demande au navigateur un stockage persistant (`navigator.storage.persist()`), souvent accordé seulement une fois l'app installée.
 
-Sauvegarde : écran « Sauvegarde », bouton « Sauvegarder », qui crée un fichier `app-kanji-AAAA-MM-JJ.json` remis par la feuille de partage du téléphone (à ranger par exemple dans iCloud Drive avec l'app Fichiers). Si le partage échoue : « Télécharger le fichier » ou « Copier le contenu » (à coller dans un fichier texte). « Restaurer » lit un tel fichier, demande confirmation, puis remplace toutes les données de l'app. Un fichier invalide ou trop récent est refusé sans rien modifier. L'accueil rappelle de sauvegarder quand la dernière sauvegarde a plus de 14 jours.
+Sauvegarde : écran « Sauvegarde », bouton « Sauvegarder », qui crée un fichier `app-kanji-AAAA-MM-JJ.json` remis par la feuille de partage du téléphone (à ranger par exemple dans iCloud Drive avec l'app Fichiers). Un partage abouti marque la sauvegarde comme faite. Si le partage échoue, le fichier est téléchargé à la place ; « Télécharger le fichier » fait de même. Après un téléchargement, l'app ne peut pas savoir si le fichier a vraiment été enregistré : elle demande « Le fichier est-il bien enregistré ? » ; « Oui, je l'ai » marque la sauvegarde, « Non » ne marque rien et propose de réessayer ou « Copier le contenu » (à coller dans un fichier texte, qui ne marque rien non plus). L'écran de secours (erreur inattendue) suit la même logique. « Restaurer » lit un tel fichier (`.json`, ou `.txt` pour un contenu collé), demande confirmation, puis remplace toutes les données de l'app. Un fichier invalide ou trop récent est refusé sans rien modifier. L'accueil rappelle de sauvegarder quand la dernière sauvegarde a plus de 14 jours.
 
 ## Contenu (kanji, mots, tracés)
 
@@ -84,7 +86,9 @@ Preuve N3 (mesure à part, `npm run content:build -- --levels 5,4,3 --draft /tmp
 
 ## Sources et licences
 
-Kanji, lectures, sens (KANJIDIC2, EDRDG, CC BY-SA 4.0), niveaux JLPT (listes de Jonathan Waller, CC BY), vocabulaire (open-anki-jlpt-decks, MIT), kanji-data (MIT) et tracés (hanzi-writer-data-jp, dérivé d'animCJK ; Arphic Public License et LGPL) : détail, versions figées et textes dans `NOTICE.md`, repris par l'écran « À propos » de l'app. Le contenu dérivé, traductions françaises comprises, est partagé sous CC BY-SA 4.0.
+Kanji, lectures, sens (KANJIDIC2, EDRDG, CC BY-SA 4.0), niveaux JLPT (listes de Jonathan Waller, CC BY), vocabulaire (open-anki-jlpt-decks, MIT), kanji-data (MIT) et tracés (hanzi-writer-data-jp, dérivé d'animCJK ; Arphic Public License et LGPL) : détail, versions figées et liens dans `NOTICE.md`, repris par l'écran « À propos » de l'app. Le contenu dérivé, traductions françaises comprises, est partagé sous CC BY-SA 4.0.
+
+Textes de licence fournis : `licenses/` (Arphic Public License, LGPL et notice d'animCJK, recopiés tels quels depuis le paquet `hanzi-writer-data-jp` ; `bibliotheques.txt`, licences des bibliothèques incluses dans l'app : React, Dexie, ts-fsrs, Hanzi Writer, Workbox, Vite). Les mêmes fichiers sont dans `public/licences/`, donc dans l'app, lisibles hors ligne depuis « À propos ». Après une montée de version d'une bibliothèque : `npm run licences:build` (un test échoue tant que ces fichiers ne sont pas à jour).
 
 ## Essais sur téléphone
 
