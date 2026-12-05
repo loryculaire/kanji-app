@@ -36,12 +36,24 @@ describe('scheduler', () => {
     expect(ivls[2]).toBeGreaterThan(ivls[1]);
   });
 
-  it('accepte une carte relue après sérialisation JSON', () => {
-    const c1 = answer(emptyCard(now), 'good', now);
-    const revived = JSON.parse(JSON.stringify(c1));
-    const at = c1.due;
-    expect(answer(revived, 'good', at)).toEqual(answer(c1, 'good', at));
-    expect(intervalLabels(revived, at)).toEqual(intervalLabels(c1, at));
+  it('accepte une carte relue après sérialisation JSON (neuve, en apprentissage, acquise)', () => {
+    const fresh = emptyCard(now);
+    const c1 = answer(fresh, 'good', now);
+    const c2 = answer(c1, 'good', c1.due);
+    for (const [c, at] of [[fresh, now], [c1, c1.due], [c2, c2.due]] as const) {
+      const revived = JSON.parse(JSON.stringify(c));
+      expect(answer(revived, 'good', at)).toEqual(answer(c, 'good', at));
+      expect(intervalLabels(revived, at)).toEqual(intervalLabels(c, at));
+    }
+  });
+
+  it('répond comme si la révision avait lieu à now quand l’horloge a reculé', () => {
+    const base = answer(emptyCard(now), 'again', now); // en apprentissage, palier 1
+    const card = { ...base, last_review: new Date(+now + 3 * DAY) };
+    expect(intervalLabels(card, now).again).toBe('1 min');
+    const due = answer(card, 'good', now).due;
+    expect(+due).toBeGreaterThanOrEqual(+now);
+    expect(+due - +now).toBeLessThan(DAY);
   });
 
   it('ne lève pas d’erreur et ne produit pas d’échéance passée si l’horloge recule', () => {
@@ -73,5 +85,17 @@ describe('formatDelay', () => {
     expect(formatDelay(60 * DAY)).toBe('2 mois');
     expect(formatDelay(365 * DAY)).toBe('1 an');
     expect(formatDelay(800 * DAY)).toBe('2 ans');
+  });
+
+  it('passe à l’unité supérieure aux frontières après arrondi', () => {
+    expect(formatDelay(59.6 * 60_000)).toBe('1 h');
+    expect(formatDelay(23.6 * 3_600_000)).toBe('1 j');
+    expect(formatDelay(29.6 * DAY)).toBe('1 mois');
+    expect(formatDelay(364.6 * DAY)).toBe('1 an');
+  });
+
+  it('traite les entrées non finies comme 1 min', () => {
+    expect(formatDelay(NaN)).toBe('1 min');
+    expect(formatDelay(Infinity)).toBe('1 min');
   });
 });
