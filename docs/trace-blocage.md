@@ -49,8 +49,9 @@ système annule des touchers à chaque geste de bord d'écran, notification ou a
    capture sur la zone, avec un seul doigt à l'écran, abandonne d'abord tout trait resté ouvert.
    Ainsi, même si iOS n'envoie aucun `touchcancel`, un nouveau geste n'est jamais avalé. Vérifié
    séparément : avec ce seul filet (sans écouter `touchcancel`), le test du geste annulé passe.
-3. Instance hanzi-writer **neuve** par kanji et par « Recommencer » (tolérance et contour modifiés
-   sur place) ; chaque instance vit dans son propre nœud. À la destruction : quiz annulé, animations
+3. Instance hanzi-writer **neuve** par kanji et par « Recommencer » (tolérance et contour figés
+   pour la carte ; les erreurs déjà commises restent comptées ; un trait ouvert est abandonné avant le
+   clic ; la zone suit les changements de taille par `viewBox`, sans recréer l'instance) ; chaque instance vit dans son propre nœud. À la destruction : quiz annulé, animations
    arrêtées, nœud retiré, et écouteurs `mouseup`/`touchend` de hanzi-writer retirés de `document`
    (relevés pendant le constructeur, puisque la bibliothèque ne les retire jamais). « Recommencer » est
    toujours disponible, même en plein trait ou après la fin, et fait la même chose qu'un changement
@@ -60,7 +61,8 @@ système annule des touchers à chaque geste de bord d'écran, notification ou a
    appelle `preventDefault` sur `touchstart` et `touchmove`.
 6. Cartes de séance (le labo `#lab` a été retiré à la Tâche 13) : une fois le kanji ou le mot fini, la
    zone laisse place au résultat et aux boutons de note, en haut de la carte (piste H4). La zone est
-   dimensionnée pour que ses commandes tiennent sur l'écran, et « Je ne sais pas » (modèle montré,
+   dimensionnée par la mise en page (flex en `100dvh`, requêtes de conteneur) pour que ses commandes
+   tiennent sur l'écran, et « Je ne sais pas » (modèle montré,
    « À revoir » proposé) reste toujours disponible si le tracé ne répond plus.
 7. Tracé libre : mêmes abandons, et `preventDefault` sur `touchstart`. Ce dernier point corrige un
    défaut constaté sous Chromium : un bouton (« Annuler le trait ») touché tout de suite après un

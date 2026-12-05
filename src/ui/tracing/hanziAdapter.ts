@@ -26,17 +26,12 @@ export interface LiveQuiz {
   abortStroke: () => void;
   /** Surligne le trait attendu (bouton « Montrer le trait suivant »). */
   showNextStroke: () => void;
-  /** Change la tolérance sans recréer l'instance ni perdre la progression. */
-  setLeniency: (leniency: number) => void;
-  /** Montre ou masque le contour gris sans recréer l'instance. */
-  setShowOutline: (show: boolean) => void;
   destroy: () => void;
 }
 
 // Internes de hanzi-writer 3.7.3 utilisés ici, et seulement ici.
 interface QuizInternals {
   _userStroke?: { points: unknown[] };
-  _options?: { leniency?: number };
   endUserStroke: () => void;
 }
 interface WriterInternals {
@@ -67,6 +62,14 @@ function mountWriter(host: HTMLElement, char: string, options: ConstructorParame
     writer = new HanziWriter(root, options);
   } finally {
     document.addEventListener = original;
+  }
+  // Le dessin suit la taille de la zone (rotation, redimensionnement) sans recréer le writer : le SVG
+  // garde son repère d'origine via viewBox, et hanzi-writer convertit le doigt avec getScreenCTM.
+  const svg = root.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('viewBox', `0 0 ${options?.width ?? 0} ${options?.height ?? 0}`);
+    svg.style.width = '100%';
+    svg.style.height = '100%';
   }
   void writer.setCharacter(char);
   let released = false;
@@ -127,16 +130,22 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   window.addEventListener('pagehide', abortStroke);
   document.addEventListener('visibilitychange', onVisibility);
 
-  // hanzi-writer ne lit ces options qu'au démarrage du quiz (asynchrone) : on peut encore les modifier d'ici là.
+  // Aucun rappel d'un writer détruit n'atteint la carte, même s'il arrive en retard.
   const quizOptions: Partial<QuizOptions> = {
     leniency: o.leniency,
     onCorrectStroke: (d) => {
+      if (destroyed) return;
       current = d.strokeNum + 1;
       o.onCorrect({ nextIndex: current, totalMistakes: d.totalMistakes });
     },
-    onMistake: (d) =>
-      o.onMistake({ strokeIndex: d.strokeNum, totalMistakes: d.totalMistakes, mistakesOnStroke: d.mistakesOnStroke }),
-    onComplete: (d) => o.onComplete({ totalMistakes: d.totalMistakes }),
+    onMistake: (d) => {
+      if (destroyed) return;
+      o.onMistake({ strokeIndex: d.strokeNum, totalMistakes: d.totalMistakes, mistakesOnStroke: d.mistakesOnStroke });
+    },
+    onComplete: (d) => {
+      if (destroyed) return;
+      o.onComplete({ totalMistakes: d.totalMistakes });
+    },
   };
   void writer.quiz(quizOptions).then(() => {
     // Détruit avant le démarrage du quiz : on n'arrête que CE writer (l'hôte peut déjà servir à un autre).
@@ -147,15 +156,6 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     abortStroke,
     showNextStroke: () => {
       if (!destroyed && current < o.data.strokes.length) void writer.highlightStroke(current);
-    },
-    setLeniency: (leniency) => {
-      quizOptions.leniency = leniency;
-      const quizOpts = internals(writer)._quiz?._options;
-      if (quizOpts) quizOpts.leniency = leniency;
-    },
-    setShowOutline: (show) => {
-      if (destroyed) return;
-      void (show ? writer.showOutline() : writer.hideOutline());
     },
     destroy: () => {
       if (destroyed) return;

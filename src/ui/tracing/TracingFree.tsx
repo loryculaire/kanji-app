@@ -20,6 +20,8 @@ export function TracingFree({ onValidated }: Props) {
 
   useEffect(() => {
     const canvas = canvasRef.current!;
+    // Repère fixé à l'ouverture : si la zone change ensuite de taille (rotation), l'image est mise à
+    // l'échelle par CSS et les points du doigt sont ramenés dans ce repère.
     const size = canvas.clientWidth;
     const dpr = window.devicePixelRatio || 1;
     canvas.width = Math.round(size * dpr);
@@ -51,7 +53,8 @@ export function TracingFree({ onValidated }: Props) {
 
     const pos = (e: PointerEvent): Pt => {
       const r = canvas.getBoundingClientRect();
-      return [e.clientX - r.left, e.clientY - r.top];
+      const k = r.width > 0 ? size / r.width : 1;
+      return [(e.clientX - r.left) * k, (e.clientY - r.top) * k];
     };
     // Abandonne le trait en cours (geste interrompu par le système, appli en arrière-plan…).
     const abort = () => {
@@ -126,8 +129,10 @@ export function TracingFree({ onValidated }: Props) {
 
   return (
     <div className="tracing">
-      <div className="tracing-zone" data-testid="zone-trace" data-padding={0}>
-        <canvas ref={canvasRef} className="tracing-host" />
+      <div className="tracing-fit">
+        <div className="tracing-zone" data-testid="zone-trace" data-padding={0}>
+          <canvas ref={canvasRef} className="tracing-host" />
+        </div>
       </div>
       <p className="tracing-status" data-testid="etat-trace" aria-live="polite">
         {touched ? strokesLabel(count) : 'Trace librement, puis valide'}

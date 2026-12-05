@@ -95,7 +95,7 @@
 .rate,
 .card-show { touch-action: manipulation; }
 
-/* Cartes de tracé : énoncé compact, zone dimensionnée pour que ses commandes tiennent sur l'écran (390 × 664). */
+/* Cartes de tracé : énoncé compact. */
 .trace-card { gap: 8px; }
 .trace-front { position: relative; min-height: 0; padding: 6px 10px; gap: 2px; }
 .trace-fr { font-size: 17px; font-weight: 600; }
@@ -120,9 +120,38 @@
 .trace-giveup { width: 100%; font-size: 15px; touch-action: manipulation; }
 .trace-result { margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
 .trace-missing { margin: 0; text-align: center; font-size: 15px; color: #3a4254; }
-.trace-card .tracing-zone {
-  width: var(--zone-size, min(88vw, 340px));
-  height: var(--zone-size, min(88vw, 340px));
+
+/*
+ * Pendant le tracé, l'écran fait exactement la hauteur visible ; la zone, carrée, prend la place que
+ * laissent l'énoncé et les commandes (requêtes de conteneur), et suit la rotation sans script.
+ * En dessous de 200 px de zone, la page défile (hors de la zone, qui garde touch-action: none).
+ */
+body:has(.trace-card-active) { margin: 0; }
+.screen:has(> .trace-card-active) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100dvh;
+  padding-bottom: 8px;
+}
+/* min-height: 0 : la carte ne grandit pas avec la zone ; si l'écran est trop petit, ses éléments
+   débordent en bas, dans l'ordre, sans se chevaucher, et la page défile. */
+.trace-card-active { display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; gap: 4px; }
+/* La zone et ses commandes deviennent des éléments directs de la carte, pour se partager sa hauteur. */
+.trace-card-active > .tracing { display: contents; }
+/* Seule la zone rétrécit ; l'énoncé et les commandes gardent leur hauteur. */
+.trace-card-active > *,
+.trace-card-active > .tracing > * { flex-shrink: 0; }
+.trace-card-active .tracing-fit {
+  display: flex;
+  justify-content: center;
+  flex: 0 1 min(340px, 88vw);
+  min-height: 200px;
+  container-type: size;
+}
+.trace-card-active .tracing-zone {
+  width: min(100cqw, 100cqh, 340px);
+  height: min(100cqw, 100cqh, 340px);
 }
 .trace-card .tracing-status { margin-top: 4px; }
 .trace-card .tracing-row { margin: 4px 0; }

@@ -33,43 +33,52 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
   useLayoutEffect(() => {
     onDoneRef.current = onDone;
   });
+  /** Indice utilisé et erreurs déjà commises sur ce kanji : « Recommencer » efface le dessin, pas ces comptes. */
   const hintUsedRef = useRef(false);
+  const carriedRef = useRef(0);
+  const totalRef = useRef(0);
   const [progress, setProgress] = useState<Progress>(START);
   const [attempt, setAttempt] = useState(0);
-  const [padding, setPadding] = useState(0);
+  const [geometry, setGeometry] = useState({ padding: 0, size: 0 });
   const total = data.strokes.length;
 
-  // Valeurs lues à la création de l'instance ; leurs changements ultérieurs sont appliqués sans la recréer.
+  // Données lues à la création de l'instance : un parent qui recalcule l'objet ne remet rien à zéro.
   const dataRef = useRef(data);
-  const settings = useRef({ leniency, showOutline });
-  // Les effets de layout passent avant l'effet de création ci-dessous : il lit donc les valeurs à jour.
   useLayoutEffect(() => {
     dataRef.current = data;
-    settings.current = { leniency, showOutline };
   });
 
   // Une instance hanzi-writer neuve par kanji et par « Recommencer » ; détruite au démontage.
-  // Volontairement indépendant de l'identité de `data` : un parent qui recalcule l'objet ne remet rien à zéro.
+  // Tolérance et contour sont figés pour la carte. La zone peut ensuite changer de taille (rotation) :
+  // le dessin suit sans recréer l'instance (voir hanziAdapter).
   useEffect(() => {
     const host = hostRef.current!;
     const size = host.clientWidth;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    hintUsedRef.current = false;
-    setProgress(START);
-    setPadding(paddingFor(size));
+    const carried = carriedRef.current;
+    totalRef.current = carried;
+    setProgress({ ...START, mistakes: carried, hintUsed: hintUsedRef.current });
+    setGeometry({ padding: paddingFor(size), size });
     const quiz = createLiveQuiz(host, {
       char,
       data: dataRef.current,
       size,
-      leniency: settings.current.leniency,
-      showOutline: settings.current.showOutline,
+      leniency,
+      showOutline,
       onCorrect: ({ nextIndex }) => setProgress((p) => ({ ...p, index: nextIndex })),
-      onMistake: ({ strokeIndex, totalMistakes, mistakesOnStroke }) =>
-        setProgress((p) => ({ ...p, mistakes: totalMistakes, hintFor: mistakesOnStroke >= 3 ? strokeIndex : p.hintFor })),
+      onMistake: ({ strokeIndex, totalMistakes, mistakesOnStroke }) => {
+        totalRef.current = carried + totalMistakes;
+        setProgress((p) => ({
+          ...p,
+          mistakes: carried + totalMistakes,
+          hintFor: mistakesOnStroke >= 3 ? strokeIndex : p.hintFor,
+        }));
+      },
       onComplete: ({ totalMistakes }) => {
-        setProgress((p) => ({ ...p, mistakes: totalMistakes, done: true }));
+        const mistakes = carried + totalMistakes;
+        setProgress((p) => ({ ...p, mistakes, done: true }));
         const hintUsed = hintUsedRef.current;
-        timer = setTimeout(() => onDoneRef.current({ mistakes: totalMistakes, hintUsed }), DONE_DELAY_MS);
+        timer = setTimeout(() => onDoneRef.current({ mistakes, hintUsed }), DONE_DELAY_MS);
       },
     });
     quizRef.current = quiz;
@@ -78,15 +87,14 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
       quiz.destroy();
       quizRef.current = null;
     };
-  }, [char, attempt]);
+  }, [char, attempt, leniency, showOutline]);
 
-  useEffect(() => {
-    quizRef.current?.setLeniency(leniency);
-  }, [leniency]);
+  const abortOpenStroke = () => quizRef.current?.abortStroke();
 
-  useEffect(() => {
-    quizRef.current?.setShowOutline(showOutline);
-  }, [showOutline]);
+  const restart = () => {
+    carriedRef.current = totalRef.current;
+    setAttempt((a) => a + 1);
+  };
 
   const showHint = () => {
     if (progress.done) return;
@@ -101,8 +109,10 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
 
   return (
     <div className="tracing">
-      <div className="tracing-zone" data-testid="zone-trace" data-padding={padding}>
-        <div ref={hostRef} className="tracing-host" />
+      <div className="tracing-fit">
+        <div className="tracing-zone" data-testid="zone-trace" data-padding={geometry.padding} data-size={geometry.size}>
+          <div ref={hostRef} className="tracing-host" />
+        </div>
       </div>
       <p className="tracing-status" data-testid="etat-trace" aria-live="polite">
         {status}
@@ -111,10 +121,11 @@ export function TracingLive({ char, data, leniency, showOutline, onDone }: Props
         {progress.hintFor === progress.index && !progress.done ? `Indice : trait ${progress.hintFor + 1} montré` : ''}
       </p>
       <div className="tracing-row">
-        <button type="button" onClick={showHint} disabled={progress.done}>
+        {/* Un trait resté ouvert est abandonné avant le clic : il ne compte pas comme une erreur. */}
+        <button type="button" onPointerDown={abortOpenStroke} onClick={showHint} disabled={progress.done}>
           Montrer le trait suivant
         </button>
-        <button type="button" onClick={() => setAttempt((a) => a + 1)}>
+        <button type="button" onPointerDown={abortOpenStroke} onClick={restart}>
           Recommencer
         </button>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { TracePart, TracePlan } from '../../domain/tracePlan';
 import { suggestRatingForAll } from '../../domain/tracingGrade';
 import type { Rating } from '../../domain/types';
@@ -18,17 +18,6 @@ type Shot = { drawing: string; strokeCount: number };
 type End = 'traced' | 'gave-up' | 'no-data';
 
 const errors = (n: number) => `${n} erreur${n > 1 ? 's' : ''}`;
-
-/** Hauteur des commandes sous la zone (état, indice, boutons, « Je ne sais pas »), marge du bas comprise. */
-const CONTROLS_HEIGHT = 170;
-const MAX_ZONE = 340;
-const MIN_ZONE = 220;
-
-/** Côté de la zone : la plus grande qui laisse ses commandes sur l'écran, sans dépasser 340 px ni 88 % de la largeur. */
-function zoneSizeFor(top: number): number {
-  const available = window.innerHeight - top - CONTROLS_HEIGHT;
-  return Math.round(Math.max(MIN_ZONE, Math.min(MAX_ZONE, window.innerWidth * 0.88, available)));
-}
 
 interface Props {
   card: CardProps;
@@ -54,14 +43,6 @@ export function TraceExercise({ card, plan, prompt, hint, showWord = false }: Pr
   const [shots, setShots] = useState<Shot[]>([]);
   const [end, setEnd] = useState<End | null>(null);
   const [mode, setMode] = useState<Settings['compareMode']>('side');
-  const headRef = useRef<HTMLDivElement>(null);
-  const [zoneSize, setZoneSize] = useState<number | null>(null);
-
-  // La zone est dimensionnée une fois, d'après la place laissée par l'énoncé, avant de créer le tracé.
-  useLayoutEffect(() => {
-    const head = headRef.current;
-    if (head && zoneSize === null) setZoneSize(zoneSizeFor(head.getBoundingClientRect().bottom + window.scrollY));
-  }, [zoneSize]);
 
   // Réglages lus à l'ouverture de la carte, figés pour elle.
   useEffect(() => {
@@ -99,9 +80,10 @@ export function TraceExercise({ card, plan, prompt, hint, showWord = false }: Pr
 
   if (!finished) {
     return (
-      <div className="card trace-card" style={zoneSize ? ({ '--zone-size': `${zoneSize}px` } as CSSProperties) : undefined}>
+      // Pendant le tracé, la carte occupe la hauteur de l'écran et la zone prend la place qui reste
+      // (voir cards.css) ; elle se recalcule d'elle-même à la rotation.
+      <div className={`card trace-card${traceable ? ' trace-card-active' : ''}`}>
         <div
-          ref={headRef}
           className={`card-front trace-front${showWord && steps.length > 1 ? ' trace-front-progress' : ''}`}
           data-testid="recto"
         >
@@ -133,7 +115,7 @@ export function TraceExercise({ card, plan, prompt, hint, showWord = false }: Pr
             </button>
           </>
         )}
-        {traceable && settings && zoneSize !== null && (
+        {traceable && settings && (
           <>
             {live ? (
               <TracingLive

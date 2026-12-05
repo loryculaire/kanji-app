@@ -118,7 +118,7 @@ export function suggestRating(mistakes: number, hintUsed: boolean): Rating; // 0
 ```
 
 - `hanziAdapter.ts` est le seul fichier qui importe `hanzi-writer` (version épinglée exactement).
-- `TracingLab` (route `#lab`) enchaîne 日, 本, 食, 映画, 語, 日本語 avec les deux variantes, comme le prototype. Elle disparaît à la Tâche 13.
+- `TracingLab` (route `#lab`) enchaîne 日, 本, 食, 映画, 語, 日本語 avec les deux variantes, comme le prototype. Elle disparaît à la Tâche 13. *(Note : laboratoire supprimé à la Tâche 13 ; ses tests de robustesse passent désormais par les vraies cartes de séance.)*
 
 - [ ] **Step 1 : Tests unitaires de `suggestRating`**
 
@@ -152,7 +152,7 @@ test('mot de deux kanji : 映 puis 画, indicateur de progression', ...);
 - [ ] **Step 4 :** Implémenter. Exigences non déterminées par les tests : `touch-action: none` sur la zone ; écoute de `pointercancel`, `touchcancel`, `blur` et `visibilitychange` qui abandonne le trait en cours ; le composant recrée son instance `hanzi-writer` quand `char` change et la détruit au démontage ; aucun `setTimeout` ne survit au démontage.
 - [ ] **Step 5 :** Chercher la cause du blocage vu par le porteur du projet sur le prototype (correction en direct inerte jusqu'à un changement d'onglet) avec la compétence `superpowers:systematic-debugging`, en partant de `docs/prototype-trace/template.html`. Consigner la cause, ou l'absence de reproduction, dans `docs/trace-blocage.md`.
 - [ ] **Step 6 :** `npm test && npm run e2e -- --trace off` → tout passe.
-- [ ] **Step 7 :** Commit, déployer, et demander à le porteur du projet d'essayer `…/#lab` au doigt (cinq minutes, les deux variantes, 日本語 compris). La tâche n'est close qu'après son retour.
+- [ ] **Step 7 :** Commit, déployer, et demander à le porteur du projet d'essayer `…/#lab` au doigt (cinq minutes, les deux variantes, 日本語 compris). La tâche n'est close qu'après son retour. *(Note : `#lab` n'existe plus depuis la Tâche 13 ; l'essai au doigt se fait dans une séance « Écriture » ou « Kana → kanji ».)*
 
 ### Task 3 : Fabrication du contenu
 
@@ -505,6 +505,7 @@ shouldRemindBackup(i: { lastBackupAt: number | null; firstReviewAt: number | nul
 // kana → kanji 映画 : recto « えいが » ; on trace 映 puis 画 ; indicateur 1/2 puis 2/2
 // 食べる : seul 食 se trace, « べる » est affiché à sa place
 // homophones : dans une sélection contenant 公園 et 講演, le recto montre le sens français ; avec 公園 seul, il ne le montre pas
+// (note : 公園 / 講演 ne sont pas dans le contenu N5–N4 ; les homophones sont testés avec 切る / 着る, きる)
 // dans « Tout », le sens apparaît dès que l'homophone existe dans une autre sélection
 // le réglage de variante, de tolérance et de contour est respecté
 ```

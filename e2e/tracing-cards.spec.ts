@@ -263,3 +263,57 @@ test('contour gris : visible quand il est réglé', async ({ page }) => {
   await expect(etat(page)).toHaveText('Trait 1 / 4');
   await expect(contour(page)).toBeVisible();
 });
+
+/** Bas d'un élément, en pixels de la page (défilement compris). */
+const basDe = async (page: Page, nom: string) => {
+  const b = (await page.getByRole('button', { name: nom }).boundingBox())!;
+  return b.y + b.height;
+};
+
+test('iPhone SE (375 × 548), énoncé long avec sens : zone et commandes tiennent sans défiler', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 548 });
+  await ouvrirTrace(page, { kanji: ['切', '着'], exercice: 'Kana → kanji', mot: '着る|きる' });
+  await expect(recto(page)).toContainText('porter');
+  await expect(etat(page)).toHaveText(/^Trait 1 \/ \d+$/);
+  const zone = (await page.getByTestId('zone-trace').boundingBox())!;
+  expect(zone.width).toBeGreaterThanOrEqual(200);
+  expect(Math.abs(zone.width - zone.height)).toBeLessThan(1);
+  for (const nom of ['Montrer le trait suivant', 'Recommencer', 'Je ne sais pas']) {
+    expect(await basDe(page, nom)).toBeLessThanOrEqual(548);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(548);
+  // Le tracé fonctionne dans cette zone plus petite.
+  await drawStroke(page, strokeData('着').medians[0]);
+  await expect(etat(page)).toHaveText(/^Trait 2 \/ \d+$/);
+});
+
+test('changement de taille puis rotation : la zone suit sans perdre le tracé, les commandes restent atteignables', async ({
+  page,
+}) => {
+  await ouvrirTrace(page, { kanji: ['日'], exercice: 'Écriture' });
+  await drawStroke(page, NICHI[0]);
+  await expect(etat(page)).toHaveText('Trait 2 / 4');
+  const avant = (await page.getByTestId('zone-trace').boundingBox())!.width;
+
+  await page.setViewportSize({ width: 375, height: 548 });
+  await expect
+    .poll(async () => (await page.getByTestId('zone-trace').boundingBox())!.width)
+    .toBeLessThan(avant);
+  await expect(etat(page)).toHaveText('Trait 2 / 4');
+  expect(await basDe(page, 'Je ne sais pas')).toBeLessThanOrEqual(548);
+  await drawStroke(page, NICHI[1]);
+  await expect(etat(page)).toHaveText('Trait 3 / 4');
+
+  // Paysage : la zone garde au moins 200 px, la page défile hors de la zone pour atteindre les commandes.
+  await page.setViewportSize({ width: 664, height: 390 });
+  await expect(etat(page)).toHaveText('Trait 3 / 4');
+  const zone = (await page.getByTestId('zone-trace').boundingBox())!;
+  expect(zone.width).toBeGreaterThanOrEqual(200);
+  await drawStroke(page, NICHI[2]);
+  await expect(etat(page)).toHaveText('Trait 4 / 4');
+  const jeNeSaisPas = page.getByRole('button', { name: 'Je ne sais pas' });
+  await jeNeSaisPas.scrollIntoViewIfNeeded();
+  await expect(jeNeSaisPas).toBeInViewport();
+  await jeNeSaisPas.click();
+  await expect(resultat(page)).toHaveText('Modèle montré · note proposée : À revoir');
+});

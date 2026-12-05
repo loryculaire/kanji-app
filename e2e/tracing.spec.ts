@@ -121,7 +121,9 @@ test('tracer verticalement ne fait ni défiler ni zoomer la page', async ({ page
   await expect(etat(page)).toContainText('Trait 2 / 4');
 });
 
-test('Recommencer remet à zéro à tout moment, même en plein trait', async ({ page }) => {
+test('Recommencer efface le dessin à tout moment, même en plein trait, mais garde les erreurs commises', async ({
+  page,
+}) => {
   await ecritureNichi(page);
   await drawStroke(page, NICHI[2]);
   await drawStroke(page, NICHI[0]);
@@ -130,9 +132,22 @@ test('Recommencer remet à zéro à tout moment, même en plein trait', async ({
   await touchPath(page, [await zonePoint(page, 0.3, 0.3), await zonePoint(page, 0.6, 0.3)], 'none');
   await page.getByRole('button', { name: 'Recommencer' }).click();
   await touch(page, 'touchEnd');
-  await expect(etat(page)).toHaveText('Trait 1 / 4');
-  await drawStroke(page, NICHI[0]);
-  await expect(etat(page)).toHaveText('Trait 2 / 4');
+  await expect(etat(page)).toHaveText('Trait 1 / 4 · 1 erreur');
+  await drawStroke(page, NICHI[1]);
+  await expect(etat(page)).toHaveText('Trait 1 / 4 · 2 erreurs');
+  await page.getByRole('button', { name: 'Recommencer' }).click();
+  await expect(etat(page)).toHaveText('Trait 1 / 4 · 2 erreurs');
+  for (const m of NICHI) await drawStroke(page, m);
+  // Sans erreur après le dernier « Recommencer », la note proposée tient compte des deux erreurs.
+  await expect(resultat(page)).toHaveText('Terminé : 2 erreurs · note proposée : Difficile');
+});
+
+test('Recommencer après un indice : la note proposée reste « À revoir »', async ({ page }) => {
+  await ecritureNichi(page);
+  await page.getByRole('button', { name: 'Montrer le trait suivant' }).click();
+  await page.getByRole('button', { name: 'Recommencer' }).click();
+  for (const m of NICHI) await drawStroke(page, m);
+  await expect(resultat(page)).toHaveText('Terminé : 0 erreur · indice utilisé · note proposée : À revoir');
 });
 
 test('« Je ne sais pas » en plein trait : modèle montré, aucune erreur de page', async ({ page }) => {

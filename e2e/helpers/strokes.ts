@@ -38,12 +38,17 @@ export async function touch(page: Page, type: 'touchStart' | 'touchMove' | 'touc
   await session.send('Input.dispatchTouchEvent', { type, touchPoints });
 }
 
-/** Rectangle de la zone de tracé et marge interne utilisée par hanzi-writer. */
+/**
+ * Rectangle de la zone de tracé et marge interne de hanzi-writer, en pixels d'écran. La zone peut avoir
+ * changé de taille depuis la création du writer (`data-size`) : la marge suit alors la même échelle.
+ */
 export async function zoneGeometry(page: Page) {
   const zone = page.getByTestId('zone-trace');
   const box = await zone.boundingBox();
   if (!box) throw new Error('zone de tracé invisible');
-  const padding = Number((await zone.getAttribute('data-padding')) ?? '0');
+  const created = Number((await zone.getAttribute('data-size')) ?? '0');
+  const scale = created > 0 ? Math.min(box.width, box.height) / created : 1;
+  const padding = Number((await zone.getAttribute('data-padding')) ?? '0') * scale;
   return { box, padding };
 }
 
