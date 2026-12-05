@@ -1,10 +1,12 @@
 import './ui/screens/screens.css';
 import { useRoute } from './ui/router';
 import { useAppData } from './ui/useAppData';
+import { About } from './ui/screens/About';
+import { Backup } from './ui/screens/Backup';
 import { Home } from './ui/screens/Home';
 import { Launcher } from './ui/screens/Launcher';
-import { Placeholder } from './ui/screens/Placeholder';
 import { SelectionEditor } from './ui/screens/SelectionEditor';
+import { Settings } from './ui/screens/Settings';
 import { Session } from './ui/screens/Session';
 
 export function App() {
@@ -37,8 +39,12 @@ export function App() {
           free={route.free}
         />
       );
-    case 'soon':
-      return <Placeholder title="À venir" />;
+    case 'settings':
+      return <Settings data={data} />;
+    case 'backup':
+      return <Backup data={data} />;
+    case 'about':
+      return <About />;
     default:
       return <Home data={data} />;
   }

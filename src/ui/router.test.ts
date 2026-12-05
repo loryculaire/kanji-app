@@ -16,6 +16,12 @@ describe('routes de séance', () => {
     expect(parseRoute('#lab')).toEqual({ name: 'home' });
   });
 
+  it('lit les écrans réglages, sauvegarde et à propos', () => {
+    expect(parseRoute('#reglages')).toEqual({ name: 'settings' });
+    expect(parseRoute('#sauvegarde')).toEqual({ name: 'backup' });
+    expect(parseRoute('#a-propos')).toEqual({ name: 'about' });
+  });
+
   it('sessionHash et parseRoute sont réciproques', () => {
     const h = sessionHash('5f3e-uuid', 'kana-kanji', true);
     expect(h).toBe('#libre/5f3e-uuid/kana-kanji');

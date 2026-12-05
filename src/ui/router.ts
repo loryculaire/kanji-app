@@ -9,7 +9,9 @@ export type Route =
   | { name: 'editor'; id: string | null }
   | { name: 'launch'; id: string }
   | { name: 'session'; id: string; exercise: SessionExercise; free: boolean }
-  | { name: 'soon'; page: string };
+  | { name: 'settings' }
+  | { name: 'backup' }
+  | { name: 'about' };
 
 export function parseRoute(hash: string): Route {
   const h = hash.replace(/^#/, '');
@@ -21,7 +23,9 @@ export function parseRoute(hash: string): Route {
     return { name: 'session', id: m[2], exercise: m[3] as SessionExercise, free: m[1] === 'libre' };
   }
   if (h.startsWith('lancer-')) return { name: 'launch', id: h.slice('lancer-'.length) };
-  if (h === 'reglages' || h === 'sauvegarde') return { name: 'soon', page: h };
+  if (h === 'reglages') return { name: 'settings' };
+  if (h === 'sauvegarde') return { name: 'backup' };
+  if (h === 'a-propos') return { name: 'about' };
   return { name: 'home' };
 }
 

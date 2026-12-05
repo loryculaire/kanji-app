@@ -9,7 +9,7 @@ import {
   allStates, deleteSelection, getSettings, introducedOn, lastBackupAt, listSelections,
   requestPersistence, reviewBounds, saveSelection, saveSettings, saveState,
 } from './repo';
-import { BackupFormatError, exportBackup, importBackup, parseBackupText } from './backup';
+import { BackupFormatError, exportBackup, importBackup, markBackupDelivered, parseBackupText, validateBackup } from './backup';
 
 const T0 = Date.UTC(2026, 5, 1, 10);
 const state = (cardId: string, introducedOn: string | null = '2026-06-01'): CardState => ({
@@ -107,13 +107,20 @@ describe('sauvegarde', () => {
     expect(after.settings).toEqual(before.settings);
   });
 
-  it('exportBackup enregistre la date de dernière sauvegarde', async () => {
+  it("exportBackup n'enregistre pas la date de sauvegarde ; markBackupDelivered le fait", async () => {
     expect(await lastBackupAt()).toBeNull();
-    const before = Date.now();
     await exportBackup();
-    const at = await lastBackupAt();
-    expect(at).not.toBeNull();
-    expect(at!).toBeGreaterThanOrEqual(before);
+    expect(await lastBackupAt()).toBeNull();
+    await markBackupDelivered(new Date(Date.UTC(2026, 5, 2)));
+    expect(await lastBackupAt()).toBe(Date.UTC(2026, 5, 2));
+  });
+
+  it("validateBackup renvoie le contenu normalisé ou refuse, sans rien écrire", async () => {
+    const b = await valid();
+    expect(validateBackup(JSON.parse(JSON.stringify(b))).selections).toHaveLength(b.selections.length);
+    expect(() => validateBackup({ bonjour: 1 })).toThrowError(expect.objectContaining({ reason: 'pas-une-sauvegarde' }));
+    expect(await listSelections()).toEqual([]);
+    expect(await lastBackupAt()).toBeNull();
   });
 
   it('un import réussi date la dernière sauvegarde de exportedAt, ou de maintenant si illisible ou future', async () => {

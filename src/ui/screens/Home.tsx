@@ -1,6 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { scopeCards, toutKanji } from '../../domain/eligibility';
+import { shouldRemindBackup } from '../../domain/backupReminder';
 import { buildCalendarQueue } from '../../domain/queue';
+import { lastBackupAt, reviewBounds } from '../../storage/repo';
 import type { AppData } from '../useAppData';
 
 function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
@@ -18,10 +20,24 @@ function counts(kanji: ReadonlySet<string>, data: AppData, now: Date) {
 export function Home({ data }: { data: AppData }) {
   // Les compteurs dépendent de l'heure et du stockage : on relit à l'arrivée et au retour au premier plan.
   const reload = data.reload;
+  // null : pas de rappel ; sinon la date de dernière sauvegarde (null en dedans : jamais sauvegardé).
+  const [reminder, setReminder] = useState<{ last: number | null } | null>(null);
   useEffect(() => {
-    void reload();
+    const refresh = async () => {
+      void reload();
+      try {
+        const [last, bounds] = await Promise.all([lastBackupAt(), reviewBounds()]);
+        const remind = shouldRemindBackup({
+          lastBackupAt: last, firstReviewAt: bounds.first, lastReviewAt: bounds.last, now: Date.now(),
+        });
+        setReminder(remind ? { last } : null);
+      } catch {
+        setReminder(null);
+      }
+    };
+    void refresh();
     const onVisible = () => {
-      if (document.visibilityState === 'visible') void reload();
+      if (document.visibilityState === 'visible') void refresh();
     };
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
@@ -43,6 +59,13 @@ export function Home({ data }: { data: AppData }) {
   return (
     <main className="screen">
       <h1>Mes sélections</h1>
+      {reminder && (
+        <p role="status" className="reminder" data-testid="rappel-sauvegarde">
+          {reminder.last === null
+            ? "Tu n'as pas encore sauvegardé tes données : pense à le faire (écran Sauvegarde)."
+            : 'Ta dernière sauvegarde date de plus de 14 jours : pense à sauvegarder tes données (écran Sauvegarde).'}
+        </p>
+      )}
       <ul className="sel-list">
         {rows.map((r) => (
           <li key={r.id} className="sel-row" data-testid={`ligne-${r.id}`}>

@@ -34,16 +34,16 @@ export function parseBackupText(text: string): unknown {
   }
 }
 
+/** Produit le fichier de sauvegarde sans rien écrire : la date n'est enregistrée que par `markBackupDelivered`. */
 export async function exportBackup(now: Date = new Date()): Promise<BackupFile> {
   const db = getDb();
-  const backup = await db.transaction('rw', db.selections, db.states, db.log, db.kv, async () => {
+  const backup = await db.transaction('r', db.selections, db.states, db.log, db.kv, async () => {
     const [selections, states, log, settings] = await Promise.all([
       db.selections.toArray(),
       db.states.toArray(),
       db.log.orderBy('id').toArray(),
       db.kv.get(SETTINGS_KEY),
     ]);
-    await db.kv.put({ key: LAST_BACKUP_KEY, value: now.getTime() });
     const file: BackupFile = {
       app: BACKUP_APP,
       formatVersion: BACKUP_FORMAT_VERSION,
@@ -56,6 +56,11 @@ export async function exportBackup(now: Date = new Date()): Promise<BackupFile> 
     return file;
   });
   return backup;
+}
+
+/** À appeler quand le fichier a réellement été remis (partage abouti ou téléchargement déclenché). */
+export async function markBackupDelivered(now: Date = new Date()): Promise<void> {
+  await getDb().kv.put({ key: LAST_BACKUP_KEY, value: now.getTime() });
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -99,8 +104,8 @@ function isLogLine(v: unknown): v is ReviewLog {
   );
 }
 
-/** Valide tout, sans rien écrire. */
-function validate(raw: unknown): BackupFile {
+/** Valide tout et renvoie le contenu normalisé, sans rien écrire. */
+export function validateBackup(raw: unknown): BackupFile {
   if (!isObject(raw) || raw.app !== BACKUP_APP) throw new BackupFormatError('pas-une-sauvegarde');
   const version = raw.formatVersion;
   if (!isNumber(version) || !Number.isInteger(version) || version < 1) throw new BackupFormatError('fichier-abime');
@@ -131,7 +136,7 @@ function validate(raw: unknown): BackupFile {
 
 /** Remplace toutes les données par celles du fichier, en une seule transaction. */
 export async function importBackup(raw: unknown, now: Date = new Date()): Promise<void> {
-  const b = validate(raw);
+  const b = validateBackup(raw);
   const exported = Date.parse(b.exportedAt);
   const backupAt = Number.isFinite(exported) && exported <= now.getTime() ? exported : now.getTime();
   const db = getDb();
