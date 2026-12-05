@@ -5,6 +5,7 @@ import type { CardState } from '../domain/queue';
 import type { CardId, Selection } from '../domain/types';
 import type { Settings } from '../storage/db';
 import * as repo from '../storage/repo';
+import { storageProblem, type StorageProblem } from '../storage/availability';
 
 export interface AppData {
   content: ContentIndex;
@@ -33,17 +34,20 @@ async function fetchAll(): Promise<Loaded> {
   return { selections, states, settings, introducedToday };
 }
 
-/** Charge une fois le contenu, puis sélections, états et réglages ; null pendant le chargement. */
-export function useAppData(): { data: AppData | null; error: string | null } {
+/**
+ * Charge une fois le contenu, puis sélections, états et réglages ; null pendant le chargement.
+ * `error` : le stockage n'a pas pu être lu au démarrage (refusé, inaccessible ou plein).
+ */
+export function useAppData(): { data: AppData | null; error: StorageProblem | null } {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<StorageProblem | null>(null);
 
   const reload = useCallback(async () => {
     try {
       setLoaded(await fetchAll());
       setError(null);
-    } catch {
-      setError('Impossible de lire les données de l’app. Recharge la page ; si cela continue, vérifie que le stockage du navigateur est autorisé.');
+    } catch (e) {
+      setError(storageProblem(e));
     }
   }, []);
 
@@ -51,9 +55,7 @@ export function useAppData(): { data: AppData | null; error: string | null } {
     let alive = true;
     fetchAll().then(
       (l) => alive && setLoaded(l),
-      () =>
-        alive &&
-        setError('Impossible de lire les données de l’app. Recharge la page ; si cela continue, vérifie que le stockage du navigateur est autorisé.'),
+      (e: unknown) => alive && setError(storageProblem(e)),
     );
     return () => {
       alive = false;

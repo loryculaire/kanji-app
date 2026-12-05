@@ -1,5 +1,8 @@
 import lock from '../../../content/sources.lock.json';
 
+/** Remplacé au build (vite.config.ts) : identifiant de la version de l'app. */
+declare const __APP_VERSION__: string;
+
 const short = (sha: string) => sha.slice(0, 7);
 const strokesVersion = /@([\d.]+)/.exec(lock.strokes)?.[1] ?? '';
 
@@ -116,6 +119,9 @@ export function About() {
         <p className="note">
           Les traductions françaises ont été rédigées pour cette app à partir de ces sources. Voir aussi le fichier
           NOTICE.md du dépôt.
+        </p>
+        <p className="note" data-testid="version-app">
+          Version de l’app : {__APP_VERSION__}
         </p>
       </section>
       <a className="btn" href="#reglages">

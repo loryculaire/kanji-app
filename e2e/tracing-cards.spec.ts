@@ -264,7 +264,10 @@ test('contour gris : visible quand il est réglé', async ({ page }) => {
   await expect(contour(page)).toBeVisible();
 });
 
-/** Bas d'un élément, en pixels de la page (défilement compris). */
+/**
+ * Bas d'un bouton, en pixels CSS depuis le haut de la fenêtre visible : `boundingBox()` est relatif au
+ * viewport (pas à la page) ; un élément sous le pli a donc un bas supérieur à la hauteur de la fenêtre.
+ */
 const basDe = async (page: Page, nom: string) => {
   const b = (await page.getByRole('button', { name: nom }).boundingBox())!;
   return b.y + b.height;
@@ -282,9 +285,14 @@ test('iPhone SE (375 × 548), énoncé long avec sens : zone et commandes tienne
     expect(await basDe(page, nom)).toBeLessThanOrEqual(548);
   }
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(548);
-  // Le tracé fonctionne dans cette zone plus petite.
-  await drawStroke(page, strokeData('着').medians[0]);
+  // Le tracé fonctionne dans cette zone plus petite : un trait juste avance, un trait faux est refusé.
+  const KIRU = strokeData('着').medians;
+  await drawStroke(page, KIRU[0]);
   await expect(etat(page)).toHaveText(/^Trait 2 \/ \d+$/);
+  await drawStroke(page, KIRU[KIRU.length - 1]);
+  await expect(etat(page)).toHaveText(/^Trait 2 \/ \d+ · 1 erreur$/);
+  await drawStroke(page, KIRU[1]);
+  await expect(etat(page)).toHaveText(/^Trait 3 \/ \d+ · 1 erreur$/);
 });
 
 test('changement de taille puis rotation : la zone suit sans perdre le tracé, les commandes restent atteignables', async ({
@@ -301,16 +309,19 @@ test('changement de taille puis rotation : la zone suit sans perdre le tracé, l
     .toBeLessThan(avant);
   await expect(etat(page)).toHaveText('Trait 2 / 4');
   expect(await basDe(page, 'Je ne sais pas')).toBeLessThanOrEqual(548);
+  // Après le changement de taille, un trait faux est toujours refusé, puis le bon est accepté.
+  await drawStroke(page, NICHI[3]);
+  await expect(etat(page)).toHaveText('Trait 2 / 4 · 1 erreur');
   await drawStroke(page, NICHI[1]);
-  await expect(etat(page)).toHaveText('Trait 3 / 4');
+  await expect(etat(page)).toHaveText('Trait 3 / 4 · 1 erreur');
 
   // Paysage : la zone garde au moins 200 px, la page défile hors de la zone pour atteindre les commandes.
   await page.setViewportSize({ width: 664, height: 390 });
-  await expect(etat(page)).toHaveText('Trait 3 / 4');
+  await expect(etat(page)).toHaveText('Trait 3 / 4 · 1 erreur');
   const zone = (await page.getByTestId('zone-trace').boundingBox())!;
   expect(zone.width).toBeGreaterThanOrEqual(200);
   await drawStroke(page, NICHI[2]);
-  await expect(etat(page)).toHaveText('Trait 4 / 4');
+  await expect(etat(page)).toHaveText('Trait 4 / 4 · 1 erreur');
   const jeNeSaisPas = page.getByRole('button', { name: 'Je ne sais pas' });
   await jeNeSaisPas.scrollIntoViewIfNeeded();
   await expect(jeNeSaisPas).toBeInViewport();

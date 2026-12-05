@@ -6,14 +6,23 @@ import { test, expect, type Page } from '@playwright/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { creerSelection, journal, lancerSeance, semerCartesIntroduites } from './helpers/app';
 
-const PORT = 5181;
 const RETIRES = ['日', '画'];
 let server: ViteDevServer;
+let url: string;
 let pageErrors: string[] = [];
 
-test.beforeAll(async () => {
-  server = await createServer({ server: { port: PORT, strictPort: true }, logLevel: 'silent' });
+test.beforeAll(async ({ browser }) => {
+  test.setTimeout(120_000);
+  // Port choisi par le système : aucun conflit avec un autre serveur déjà lancé.
+  server = await createServer({ server: { port: 0, strictPort: false }, logLevel: 'silent' });
   await server.listen();
+  url = server.resolvedUrls!.local[0];
+  // Premier chargement à froid (optimisation des dépendances, rechargement éventuel) fait ici, hors des tests.
+  const page = await browser.newPage();
+  await page.goto(url);
+  await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible({ timeout: 90_000 });
+  await page.waitForLoadState('networkidle');
+  await page.close();
 });
 
 test.afterAll(async () => {
@@ -39,7 +48,7 @@ test.afterEach(() => {
 });
 
 async function accueil(page: Page) {
-  await page.goto(`http://localhost:${PORT}/kanji-app/`);
+  await page.goto(url);
   await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
 }
 

@@ -224,7 +224,9 @@ test('« Télécharger le fichier » est toujours là et marque la sauvegarde', 
   await expect(page.getByText('Dernière sauvegarde : jamais')).toBeHidden();
 });
 
-test('« Copier le contenu » met la sauvegarde dans le presse-papiers', async ({ page }) => {
+test('« Copier le contenu » met la sauvegarde dans le presse-papiers sans la marquer faite : le rappel reste', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     const w = window as unknown as { __copie: string };
     Object.defineProperty(navigator, 'clipboard', {
@@ -234,11 +236,22 @@ test('« Copier le contenu » met la sauvegarde dans le presse-papiers', async (
   });
   await ouvrirAccueil(page);
   await creerSelection(page, 'Cours', ['日']);
+  await semerJournal(page, [NOW - 15 * JOUR, NOW - JOUR]);
+  await page.reload();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
   await ouvrirSauvegarde(page);
   await page.getByRole('button', { name: 'Copier le contenu' }).click();
-  await expect(page.getByRole('status')).toContainText('copié');
+  const statut = page.getByRole('status');
+  await expect(statut).toContainText('copié');
+  await expect(statut).toContainText('colle-le dans un fichier');
+  await expect(statut).not.toContainText('Sauvegarde remise');
   const copie = await page.evaluate(() => (window as unknown as { __copie: string }).__copie);
   expect(JSON.parse(copie).selections).toHaveLength(1);
+  // Le presse-papiers n'est pas un fichier rangé : la date de sauvegarde ne bouge pas, le rappel reste.
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeVisible();
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
 });
 
 test('annuler la feuille de partage n’enregistre pas la sauvegarde : le rappel reste', async ({ page }) => {

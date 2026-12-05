@@ -1,4 +1,4 @@
-import Dexie, { type Table } from 'dexie';
+import Dexie, { type Table, type Transaction } from 'dexie';
 import type { CardState } from '../domain/queue';
 import type { CardId, Rating, Selection } from '../domain/types';
 
@@ -35,6 +35,40 @@ export interface KvRow {
 
 export const DB_NAME = 'app-kanji';
 
+/**
+ * Historique des schémas de la base, du premier publié au courant. Une base créée par n'importe quelle
+ * version publiée de l'app doit s'ouvrir avec le code actuel sans perdre de données
+ * (vérifié par migration.test.ts).
+ *
+ * Règle pour faire évoluer le schéma :
+ * - ne jamais modifier ni retirer une entrée existante : les téléphones ont des bases à ces versions ;
+ * - ajouter à la fin `{ version: n + 1, stores: { ...seulement les magasins qui changent }, upgrade }`,
+ *   l'`upgrade` convertissant les lignes existantes au nouveau format (Dexie l'exécute une fois, à
+ *   l'ouverture, pour les bases restées à une version antérieure) ;
+ * - ne jamais supprimer de magasin (`null`) ni d'index dont un ancien code a besoin : une donnée
+ *   déplacée est recopiée par l'upgrade, l'ancien magasin reste ;
+ * - si le format des données exportées change aussi, augmenter BACKUP_FORMAT_VERSION (backup.ts) et
+ *   continuer à relire les anciens fichiers ;
+ * - ajouter à migration.test.ts une base à l'ancien schéma, remplie, qui doit se rouvrir intacte.
+ */
+export interface SchemaVersion {
+  version: number;
+  stores: Record<string, string>;
+  upgrade?: (tx: Transaction) => Promise<void>;
+}
+
+export const SCHEMA_HISTORY: readonly SchemaVersion[] = [
+  {
+    version: 1,
+    stores: {
+      selections: 'id',
+      states: 'cardId, introducedOn',
+      log: '++id, cardId, at, studyDay',
+      kv: 'key',
+    },
+  },
+];
+
 export class AppDb extends Dexie {
   selections!: Table<Selection, string>;
   states!: Table<CardState, CardId>;
@@ -43,13 +77,10 @@ export class AppDb extends Dexie {
 
   constructor() {
     super(DB_NAME);
-    // Une évolution du schéma s'ajoute avec this.version(2).stores(...) + upgrade ; ne pas modifier la version 1.
-    this.version(1).stores({
-      selections: 'id',
-      states: 'cardId, introducedOn',
-      log: '++id, cardId, at, studyDay',
-      kv: 'key',
-    });
+    for (const s of SCHEMA_HISTORY) {
+      const v = this.version(s.version).stores(s.stores);
+      if (s.upgrade) v.upgrade(s.upgrade);
+    }
   }
 }
 

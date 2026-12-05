@@ -171,7 +171,12 @@ export function Backup({ data }: { data: AppData }) {
         setMessage({ kind: 'error', text: "La copie a été refusée par le navigateur. Essaie « Télécharger le fichier »." });
         return;
       }
-      await finish('Sauvegarde remise : contenu copié. Colle-le dans une note ou un fichier texte, et conserve-le tel quel.');
+      // Le presse-papiers n'est pas un fichier rangé : la date de sauvegarde ne bouge pas, le rappel reste.
+      setMessage({
+        kind: 'info',
+        text:
+          'Contenu copié, mais la sauvegarde n’est pas encore faite : colle-le dans un fichier texte (par exemple « app-kanji.json » dans l’app Fichiers), sans rien modifier. Pour restaurer, choisis ce fichier avec « Restaurer ».',
+      });
     });
 
   const onFile = (file: File) =>

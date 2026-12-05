@@ -8,19 +8,16 @@ import { Launcher } from './ui/screens/Launcher';
 import { SelectionEditor } from './ui/screens/SelectionEditor';
 import { Settings } from './ui/screens/Settings';
 import { Session } from './ui/screens/Session';
+import { StorageUnavailable } from './ui/screens/StorageUnavailable';
 
 export function App() {
   const route = useRoute();
   const { data, error } = useAppData();
   if (!data) {
+    if (error) return <StorageUnavailable problem={error} />;
     return (
       <main className="screen">
         <h1>Mes sélections</h1>
-        {error && (
-          <p role="alert" className="error">
-            {error}
-          </p>
-        )}
       </main>
     );
   }
