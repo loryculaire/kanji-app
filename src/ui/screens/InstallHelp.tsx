@@ -1,6 +1,8 @@
-/** Vrai quand l'app tourne déjà depuis l'écran d'accueil (Android/desktop : display-mode ; iOS : navigator.standalone). */
+/** Vrai quand l'app tourne déjà depuis l'écran d'accueil (Android/desktop : display-mode standalone, fullscreen ou minimal-ui ; iOS : navigator.standalone). */
 export function isInstalled(): boolean {
-  const media = typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches;
+  const media =
+    typeof window.matchMedia === 'function' &&
+    ['standalone', 'fullscreen', 'minimal-ui'].some((m) => window.matchMedia(`(display-mode: ${m})`).matches);
   return media || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 }
 

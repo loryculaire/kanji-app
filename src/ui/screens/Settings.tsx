@@ -1,24 +1,11 @@
 import { useRef, useState } from 'react';
+import { parseLeniency, parseNewPerDay } from '../../domain/settingsInput';
 import { saveSettings } from '../../storage/repo';
 import type { Settings as SettingsValues } from '../../storage/db';
 import type { AppData } from '../useAppData';
 import { InstallHelp } from './InstallHelp';
 
 const fr = (n: number) => String(n).replace('.', ',');
-
-/** Entier de 0 à 200, sinon null (mêmes bornes que le stockage). */
-function parseNewPerDay(text: string): number | null {
-  if (!/^\d{1,3}$/.test(text.trim())) return null;
-  const n = Number(text);
-  return n >= 0 && n <= 200 ? n : null;
-}
-
-/** Nombre > 0 et ≤ 3, virgule ou point, sinon null. */
-function parseLeniency(text: string): number | null {
-  if (!/^\d+([.,]\d+)?$/.test(text.trim())) return null;
-  const n = Number(text.trim().replace(',', '.'));
-  return n > 0 && n <= 3 ? n : null;
-}
 
 export function Settings({ data }: { data: AppData }) {
   const [values, setValues] = useState<SettingsValues>(data.settings);
@@ -27,8 +14,8 @@ export function Settings({ data }: { data: AppData }) {
   const [leniency, setLeniency] = useState(fr(data.settings.leniency));
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
-  const perDayOk = parseNewPerDay(perDay) !== null;
-  const leniencyOk = parseLeniency(leniency) !== null;
+  const [perDayError, setPerDayError] = useState(false);
+  const [leniencyError, setLeniencyError] = useState(false);
 
   const save = async (patch: Partial<SettingsValues>) => {
     const next = { ...latest.current, ...patch };
@@ -55,17 +42,24 @@ export function Settings({ data }: { data: AppData }) {
             type="text"
             inputMode="numeric"
             value={perDay}
-            aria-invalid={!perDayOk}
-            onChange={(e) => {
-              setPerDay(e.target.value);
-              const n = parseNewPerDay(e.target.value);
-              if (n !== null) void save({ newPerDay: n });
+            aria-invalid={perDayError}
+            onFocus={() => setPerDayError(false)}
+            onChange={(e) => setPerDay(e.target.value)}
+            onBlur={() => {
+              const n = parseNewPerDay(perDay);
+              if (n === null) {
+                setPerDayError(true);
+                setPerDay(String(latest.current.newPerDay));
+              } else {
+                setPerDay(String(n));
+                if (n !== latest.current.newPerDay) void save({ newPerDay: n });
+              }
             }}
           />
         </label>
-        {!perDayOk && (
+        {perDayError && (
           <p role="alert" className="error">
-            Entre un nombre entier entre 0 et 200.
+            Valeur refusée : entre un nombre entier entre 0 et 200. L’ancienne valeur est rétablie.
           </p>
         )}
 
@@ -95,17 +89,24 @@ export function Settings({ data }: { data: AppData }) {
             type="text"
             inputMode="decimal"
             value={leniency}
-            aria-invalid={!leniencyOk}
-            onChange={(e) => {
-              setLeniency(e.target.value);
-              const n = parseLeniency(e.target.value);
-              if (n !== null) void save({ leniency: n });
+            aria-invalid={leniencyError}
+            onFocus={() => setLeniencyError(false)}
+            onChange={(e) => setLeniency(e.target.value)}
+            onBlur={() => {
+              const n = parseLeniency(leniency);
+              if (n === null) {
+                setLeniencyError(true);
+                setLeniency(fr(latest.current.leniency));
+              } else {
+                setLeniency(fr(n));
+                if (n !== latest.current.leniency) void save({ leniency: n });
+              }
             }}
           />
         </label>
-        {!leniencyOk && (
+        {leniencyError && (
           <p role="alert" className="error">
-            Entre un nombre supérieur à 0 et au plus 3 (par exemple 1,3).
+            Valeur refusée : entre un nombre supérieur à 0 et au plus 3 (par exemple 1,3). L’ancienne valeur est rétablie.
           </p>
         )}
 
@@ -137,7 +138,7 @@ export function Settings({ data }: { data: AppData }) {
             </label>
           ))}
         </fieldset>
-        {saved && !failed && (
+        {saved && !failed && !perDayError && !leniencyError && (
           <p role="status" className="status">
             Réglages enregistrés.
           </p>

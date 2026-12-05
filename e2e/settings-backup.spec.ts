@@ -78,8 +78,10 @@ test('réglages : défauts affichés, modifications conservées après rechargem
   await expect(page.getByRole('radio', { name: 'Côte à côte' })).toBeChecked();
 
   await page.getByLabel('Nouvelles cartes par jour').fill('35');
+  await page.getByLabel('Nouvelles cartes par jour').blur();
   await page.getByRole('radio', { name: 'Tracé libre puis modèle' }).check();
   await page.getByLabel('Tolérance du tracé').fill('2,1');
+  await page.getByLabel('Tolérance du tracé').blur();
   await page.getByRole('checkbox', { name: 'Contour gris visible' }).check();
   await page.getByRole('radio', { name: 'Superposé' }).check();
   await expect(page.getByRole('status')).toContainText('enregistré');
@@ -96,14 +98,33 @@ test('réglages : défauts affichés, modifications conservées après rechargem
   await expect(page.getByRole('radio', { name: 'Superposé' })).toBeChecked();
 });
 
-test('réglages : une valeur hors bornes est refusée et rien n’est enregistré', async ({ page }) => {
+test('réglages : une valeur invalide est refusée à la perte du focus, l’ancienne valeur revient', async ({ page }) => {
   await ouvrirAccueil(page);
   await ouvrirReglages(page);
-  await page.getByLabel('Nouvelles cartes par jour').fill('201');
+  const quota = page.getByLabel('Nouvelles cartes par jour');
+  const tol = page.getByLabel('Tolérance du tracé');
+  await quota.fill('201');
+  await expect(page.getByRole('alert')).toHaveCount(0); // pas de validation à chaque frappe
+  await quota.blur();
   await expect(page.getByRole('alert')).toContainText('entier entre 0 et 200');
-  await page.getByLabel('Tolérance du tracé').fill('0');
+  await expect(quota).toHaveValue('20');
+  await tol.fill('0');
+  await tol.blur();
   await expect(page.getByRole('alert')).toHaveCount(2);
+  await expect(tol).toHaveValue('1,3');
+  await expect(page.getByRole('status')).toHaveCount(0);
   expect(await lireReglagesBase(page)).toBeUndefined();
+  // Une valeur valide ensuite : plus d'erreur sur ce champ, « enregistré » seulement sans erreur.
+  await quota.fill('7');
+  await quota.blur();
+  await expect(page.getByRole('alert')).toHaveCount(1);
+  await expect(page.getByRole('status')).toHaveCount(0);
+  await tol.focus();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await tol.blur(); // valeur rétablie, valide : rien à refuser
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('status')).toContainText('enregistré');
+  expect(await lireReglagesBase(page)).toMatchObject({ newPerDay: 7, leniency: 1.3 });
 });
 
 test('le quota de nouvelles cartes par jour réglé ici s’applique à l’accueil', async ({ page }) => {
@@ -112,6 +133,7 @@ test('le quota de nouvelles cartes par jour réglé ici s’applique à l’accu
   await expect(page.getByRole('listitem').filter({ hasText: 'Cours' })).toContainText('0 dues · 4 nouv.');
   await ouvrirReglages(page);
   await page.getByLabel('Nouvelles cartes par jour').fill('2');
+  await page.getByLabel('Nouvelles cartes par jour').blur();
   await expect(page.getByRole('status')).toContainText('enregistré');
   await page.getByRole('link', { name: 'Retour' }).click();
   await expect(page.getByRole('listitem').filter({ hasText: 'Cours' })).toContainText('0 dues · 2 nouv.');
@@ -162,6 +184,61 @@ test('« Sauvegarder » par la feuille de partage quand elle accepte des fichier
   expect(f.name).toBe('app-kanji-2026-03-02.json');
   expect(f.type).toContain('application/json');
   expect(JSON.parse(f.text).selections).toHaveLength(1);
+});
+
+test('partage refusé (NotAllowedError) : repli automatique sur le téléchargement, le rappel disparaît', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true });
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: async () => {
+        throw new DOMException('geste perdu', 'NotAllowedError');
+      },
+    });
+  });
+  await ouvrirAccueil(page);
+  await semerJournal(page, [NOW - 15 * JOUR, NOW - JOUR]);
+  await page.reload();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeVisible();
+  await ouvrirSauvegarde(page);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Sauvegarder' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('app-kanji-2026-03-02.json');
+  await expect(page.getByRole('status')).toContainText('téléchargé à la place');
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await expect(page.getByRole('heading', { name: 'Mes sélections' })).toBeVisible();
+  await expect(page.getByTestId('rappel-sauvegarde')).toBeHidden();
+});
+
+test('« Télécharger le fichier » est toujours là et marque la sauvegarde', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await ouvrirSauvegarde(page);
+  const bouton = page.getByRole('button', { name: 'Télécharger le fichier' });
+  await expect(bouton).toBeVisible();
+  await expect(bouton).toBeEnabled();
+  const [download] = await Promise.all([page.waitForEvent('download'), bouton.click()]);
+  expect(download.suggestedFilename()).toBe('app-kanji-2026-03-02.json');
+  await expect(page.getByRole('status')).toContainText('Sauvegarde remise');
+  await expect(page.getByText('Dernière sauvegarde : jamais')).toBeHidden();
+});
+
+test('« Copier le contenu » met la sauvegarde dans le presse-papiers', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __copie: string };
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (t: string) => void (w.__copie = t) },
+    });
+  });
+  await ouvrirAccueil(page);
+  await creerSelection(page, 'Cours', ['日']);
+  await ouvrirSauvegarde(page);
+  await page.getByRole('button', { name: 'Copier le contenu' }).click();
+  await expect(page.getByRole('status')).toContainText('copié');
+  const copie = await page.evaluate(() => (window as unknown as { __copie: string }).__copie);
+  expect(JSON.parse(copie).selections).toHaveLength(1);
 });
 
 test('annuler la feuille de partage n’enregistre pas la sauvegarde : le rappel reste', async ({ page }) => {
@@ -270,6 +347,16 @@ test('« Restaurer » un fichier quelconque : message clair, données intactes',
   await expect(lignes(page, 'Cours')).toBeVisible();
 });
 
+test('« Restaurer » refuse un fichier de plus de 20 Mo sans le lire', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await ouvrirSauvegarde(page);
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'gros.json', mimeType: 'application/json', buffer: Buffer.alloc(21 * 1024 * 1024, 32),
+  });
+  await expect(page.getByRole('alert')).toContainText('trop volumineux');
+  await expect(page.getByTestId('confirmation-restauration')).toBeHidden();
+});
+
 test('à propos : sources et licences', async ({ page }) => {
   await ouvrirAccueil(page);
   await ouvrirReglages(page);
@@ -277,8 +364,9 @@ test('à propos : sources et licences', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'À propos' })).toBeVisible();
   const main = page.getByRole('main');
   for (const texte of [
-    'KANJIDIC', 'EDRDG', 'CC BY-SA 4.0', 'kanji-data', 'open-anki-jlpt-decks', 'Jonathan Waller', 'CC BY',
-    'animCJK', 'hanzi-writer-data-jp', 'Arphic', 'LGPL',
+    'KANJIDIC2', 'EDRDG', 'CC BY-SA 4.0', 'traductions françaises comprises', 'filtrées', 'complétées et', 'kanji-data',
+    'open-anki-jlpt-decks', 'Jonathan Waller', 'CC BY', 'Copyright (c) 2019 David Gouveia',
+    'Copyright (c) 2020 Jamie Sinclair', 'animCJK', 'hanzi-writer-data-jp', 'Arphic Public License', 'Lesser General Public License',
   ]) {
     await expect(main).toContainText(texte);
   }
@@ -286,6 +374,15 @@ test('à propos : sources et licences', async ({ page }) => {
   await expect(main).toContainText('00fd707');
   await expect(main).toContainText('1ad6673');
   await expect(main).toContainText('0.0.1');
+  // Liens externes : hors de l'app, cible tactile suffisante, aucun chargement automatique.
+  const liens = main.locator('a[href^="http"]');
+  expect(await liens.count()).toBeGreaterThanOrEqual(10);
+  for (const lien of await liens.all()) {
+    await expect(lien).toHaveAttribute('target', '_blank');
+    await expect(lien).toHaveAttribute('rel', /noopener/);
+    expect((await lien.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  await expect(page.getByRole('link', { name: 'Licence de l’EDRDG' })).toHaveAttribute('href', 'https://www.edrdg.org/edrdg/licence.html');
   await page.getByRole('link', { name: 'Retour' }).click();
   await expect(page.getByRole('heading', { name: 'Réglages' })).toBeVisible();
 });
@@ -311,6 +408,20 @@ test('aide à l’installation masquée en mode standalone (matchMedia)', async 
   await expect(page.getByTestId('aide-installation')).toBeHidden();
   await expect(page.getByLabel('Nouvelles cartes par jour')).toBeVisible();
 });
+
+for (const mode of ['fullscreen', 'minimal-ui']) {
+  test(`aide à l’installation masquée en mode ${mode}`, async ({ page }) => {
+    await page.addInitScript((m) => {
+      const orig = window.matchMedia.bind(window);
+      window.matchMedia = (q: string) =>
+        q.includes(`display-mode: ${m}`) ? ({ ...orig(q), matches: true, media: q }) as MediaQueryList : orig(q);
+    }, mode);
+    await ouvrirAccueil(page);
+    await ouvrirReglages(page);
+    await expect(page.getByLabel('Nouvelles cartes par jour')).toBeVisible();
+    await expect(page.getByTestId('aide-installation')).toBeHidden();
+  });
+}
 
 test('aide à l’installation masquée en mode standalone (navigator.standalone, iOS)', async ({ page }) => {
   await page.addInitScript(() => {

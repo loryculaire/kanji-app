@@ -4,6 +4,7 @@ import {
   type BackupFailure, type BackupFile,
 } from '../../storage/backup';
 import { lastBackupAt } from '../../storage/repo';
+import { deliverFile, downloadFile } from '../backupDelivery';
 import type { AppData } from '../useAppData';
 
 export const BACKUP_MESSAGES: Record<BackupFailure, string> = {
@@ -33,20 +34,17 @@ function dateLongue(at: number | null): string {
   return new Date(at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
-/** Remet le fichier : feuille de partage si elle accepte des fichiers, sinon téléchargement. */
-async function deliver(file: File): Promise<void> {
-  if (typeof navigator.canShare === 'function' && typeof navigator.share === 'function' && navigator.canShare({ files: [file] })) {
-    await navigator.share({ files: [file], title: file.name });
-    return;
-  }
-  const url = URL.createObjectURL(file);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = file.name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
+
+interface Prepared {
+  file: File;
+  text: string;
+}
+
+async function prepare(): Promise<Prepared> {
+  const now = new Date();
+  const text = JSON.stringify(await exportBackup(now));
+  return { file: new File([text], backupFileName(now), { type: 'application/json' }), text };
 }
 
 export function Backup({ data }: { data: AppData }) {
@@ -74,38 +72,116 @@ export function Backup({ data }: { data: AppData }) {
     }
   };
 
+  // Fichier préparé à l'avance : `share()` doit partir dans le geste, sans lecture asynchrone entre l'appui et lui.
+  const [prepared, setPrepared] = useState<Prepared | null>(null);
+  const preparedRef = useRef<Prepared | null>(null);
+  const refreshPrepared = useCallback(async () => {
+    try {
+      const p = await prepare();
+      preparedRef.current = p;
+      setPrepared(p);
+    } catch {
+      preparedRef.current = null;
+      setPrepared(null);
+    }
+  }, []);
+  useEffect(() => {
+    void refreshPrepared();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void refreshPrepared();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [refreshPrepared]);
+
+  /** Marque la date de sauvegarde une fois la remise faite ; une erreur d'écriture devient un message. */
+  const finish = async (text: string) => {
+    try {
+      await markBackupDelivered(new Date());
+      await refreshLast();
+      setMessage({ kind: 'ok', text });
+    } catch {
+      setMessage({
+        kind: 'error',
+        text: "Le fichier a bien été remis, mais la date de sauvegarde n'a pas pu être enregistrée : le rappel pourra réapparaître.",
+      });
+    }
+  };
+
   const save = () =>
     run(async () => {
       setMessage(null);
       setPending(null);
-      const now = new Date();
-      let file: File;
+      let p = preparedRef.current;
+      if (!p) {
+        // Repli : préparation tardive (le partage peut alors être refusé, le téléchargement prend le relais).
+        try {
+          p = await prepare();
+        } catch {
+          setMessage({ kind: 'error', text: "La sauvegarde n'a pas pu être préparée : les données du téléphone sont illisibles. Recharge la page et réessaie." });
+          return;
+        }
+      }
+      let result;
       try {
-        const backup = await exportBackup(now);
-        file = new File([JSON.stringify(backup)], backupFileName(now), { type: 'application/json' });
+        result = await deliverFile(p.file);
       } catch {
+        setMessage({ kind: 'error', text: "Le fichier n'a pas pu être remis. Essaie « Télécharger le fichier » ou « Copier le contenu »." });
+        return;
+      }
+      if (result.outcome === 'cancelled') {
+        setMessage({ kind: 'info', text: "Partage annulé : la sauvegarde n'a pas été enregistrée." });
+        return;
+      }
+      await finish(
+        result.fellBack
+          ? `Le partage n'a pas fonctionné : le fichier ${p.file.name} a été téléchargé à la place. Range-le où tu veux, par exemple dans iCloud Drive.`
+          : `Sauvegarde remise : ${p.file.name}. Range-la où tu veux, par exemple dans iCloud Drive.`,
+      );
+    });
+
+  const download = () =>
+    run(async () => {
+      setMessage(null);
+      const p = preparedRef.current ?? (await prepare().catch(() => null));
+      if (!p) {
         setMessage({ kind: 'error', text: "La sauvegarde n'a pas pu être préparée : les données du téléphone sont illisibles. Recharge la page et réessaie." });
         return;
       }
       try {
-        await deliver(file);
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') {
-          setMessage({ kind: 'info', text: "Partage annulé : la sauvegarde n'a pas été enregistrée." });
-        } else {
-          setMessage({ kind: 'error', text: "Le fichier n'a pas pu être remis. Réessaie." });
-        }
+        downloadFile(p.file);
+      } catch {
+        setMessage({ kind: 'error', text: "Le téléchargement n'a pas pu démarrer. Essaie « Copier le contenu »." });
         return;
       }
-      await markBackupDelivered(new Date());
-      await refreshLast();
-      setMessage({ kind: 'ok', text: `Sauvegarde remise : ${file.name}. Range-la où tu veux, par exemple dans iCloud Drive.` });
+      await finish(`Sauvegarde remise : ${p.file.name} a été téléchargé.`);
+    });
+
+  const copy = () =>
+    run(async () => {
+      setMessage(null);
+      const p = preparedRef.current;
+      if (!p) {
+        setMessage({ kind: 'error', text: "La sauvegarde n'est pas prête. Recharge la page et réessaie." });
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(p.text);
+      } catch {
+        setMessage({ kind: 'error', text: "La copie a été refusée par le navigateur. Essaie « Télécharger le fichier »." });
+        return;
+      }
+      await finish('Sauvegarde remise : contenu copié. Colle-le dans une note ou un fichier texte, et conserve-le tel quel.');
     });
 
   const onFile = (file: File) =>
     run(async () => {
       setMessage(null);
       setPending(null);
+      if (file.size > MAX_BACKUP_BYTES) {
+        setMessage({ kind: 'error', text: "Ce fichier est trop volumineux pour être une sauvegarde de l'app (plus de 20 Mo). Il n'a pas été lu." });
+        return;
+      }
       try {
         const raw = parseBackupText(await file.text().catch(() => Promise.reject(new BackupFormatError('fichier-abime'))));
         setPending({ backup: validateBackup(raw), raw });
@@ -128,6 +204,7 @@ export function Backup({ data }: { data: AppData }) {
       setPending(null);
       await data.reload();
       await refreshLast();
+      void refreshPrepared();
       setMessage({ kind: 'ok', text: `Sauvegarde restaurée : ${comptes(backup)}.` });
     });
 
@@ -147,6 +224,17 @@ export function Backup({ data }: { data: AppData }) {
           <button type="button" className="btn" disabled={busy} onClick={() => input.current?.click()}>
             Restaurer
           </button>
+        </div>
+        <h2 className="sub">Si le partage ne marche pas</h2>
+        <div className="stack">
+          <button type="button" className="btn" disabled={busy || !prepared} onClick={() => void download()}>
+            Télécharger le fichier
+          </button>
+          {typeof navigator.clipboard?.writeText === 'function' && (
+            <button type="button" className="btn" disabled={busy || !prepared} onClick={() => void copy()}>
+              Copier le contenu
+            </button>
+          )}
         </div>
         <input
           ref={input}

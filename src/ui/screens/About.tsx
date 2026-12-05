@@ -3,15 +3,21 @@ import lock from '../../../content/sources.lock.json';
 const short = (sha: string) => sha.slice(0, 7);
 const strokesVersion = /@([\d.]+)/.exec(lock.strokes)?.[1] ?? '';
 
-function Ext({ href, children }: { href: string; children: string }) {
+function Links({ items }: { items: [label: string, href: string][] }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
+    <ul className="links">
+      {items.map(([label, href]) => (
+        <li key={href}>
+          <a href={href} target="_blank" rel="noopener">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** Sources du contenu, leurs auteurs publics et leurs licences. */
+/** Sources du contenu, leurs auteurs publics et leurs licences. Même texte dans NOTICE.md à la racine du dépôt. */
 export function About() {
   return (
     <main className="screen">
@@ -19,56 +25,98 @@ export function About() {
       <section className="sec">
         <p>
           Le contenu de l’app (kanji, lectures, mots, niveaux, tracés) est fabriqué à partir des sources libres
-          ci-dessous. Les traductions françaises ont été rédigées pour cette app à partir de ces sources.
+          ci-dessous. Les liens s’ouvrent hors de l’app et ne sont jamais chargés automatiquement.
         </p>
 
         <article className="licence">
-          <h3>KANJIDIC (EDRDG)</h3>
+          <h3>KANJIDIC2 (EDRDG)</h3>
           <p>
-            Kanji, lectures et sens : fichier KANJIDIC du groupe EDRDG (Electronic Dictionary Research and
-            Development Group), repris par <Ext href="https://github.com/davidluzgouveia/kanji-data">kanji-data</Ext>{' '}
-            (dépôt davidluzgouveia/kanji-data, version {short(lock.kanji.commit)}).
+            Kanji, lectures et sens : fichier KANJIDIC2 du groupe EDRDG (Electronic Dictionary Research and
+            Development Group), repris par kanji-data (version {short(lock.kanji.commit)}). Licence : Creative
+            Commons Attribution - Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0).
           </p>
           <p>
-            Licence : Creative Commons Attribution - Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0). Les
-            données issues de KANJIDIC sont donc redistribuées sous la même licence, avec mention de leur origine
-            (EDRDG).{' '}
-            <Ext href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">Texte de la licence</Ext>.
+            Le contenu de l’app qui en est dérivé, traductions françaises comprises, est partagé sous la même
+            licence, CC BY-SA 4.0. Les données ont été modifiées : filtrées (niveaux JLPT chargés), complétées et
+            traduites en français.
           </p>
+          <Links
+            items={[
+              ['Licence de l’EDRDG', 'https://www.edrdg.org/edrdg/licence.html'],
+              ['Texte de la licence CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr'],
+            ]}
+          />
+        </article>
+
+        <article className="licence">
+          <h3>kanji-data</h3>
+          <p>
+            Version {short(lock.kanji.commit)} du dépôt davidluzgouveia/kanji-data. Licence : MIT, Copyright (c)
+            2019 David Gouveia.
+          </p>
+          <Links
+            items={[
+              ['Dépôt kanji-data', 'https://github.com/davidluzgouveia/kanji-data'],
+              ['Fichier LICENSE', `https://github.com/davidluzgouveia/kanji-data/blob/${lock.kanji.commit}/LICENSE`],
+            ]}
+          />
         </article>
 
         <article className="licence">
           <h3>Listes JLPT de Jonathan Waller</h3>
           <p>
-            Niveaux JLPT : listes non officielles de référence de Jonathan Waller (
-            <Ext href="http://www.tanos.co.uk/jlpt/">tanos.co.uk</Ext>), reprises par kanji-data pour les kanji.
+            Niveaux JLPT : listes non officielles de référence de Jonathan Waller (tanos.co.uk), reprises par
+            kanji-data et open-anki-jlpt-decks. Licence : Creative Commons Attribution (CC BY).
           </p>
-          <p>Licence : Creative Commons Attribution (CC BY).</p>
+          <Links items={[['Page source des listes (tanos.co.uk)', 'http://www.tanos.co.uk/jlpt/']]} />
         </article>
 
         <article className="licence">
           <h3>open-anki-jlpt-decks</h3>
           <p>
-            Mots et lectures : paquets de vocabulaire JLPT du dépôt{' '}
-            <Ext href="https://github.com/jamsinclair/open-anki-jlpt-decks">open-anki-jlpt-decks</Ext> (dépôt
-            jamsinclair/open-anki-jlpt-decks, version {short(lock.vocabulary.commit)}), eux-mêmes issus des listes
-            de Jonathan Waller (CC BY, voir ci-dessus).
+            Mots et lectures : paquets de vocabulaire du dépôt jamsinclair/open-anki-jlpt-decks (version{' '}
+            {short(lock.vocabulary.commit)}), eux-mêmes issus des listes de Jonathan Waller. Licence : MIT,
+            Copyright (c) 2020 Jamie Sinclair.
           </p>
-          <p>Licence du dépôt : MIT.</p>
+          <Links
+            items={[
+              ['Dépôt open-anki-jlpt-decks', 'https://github.com/jamsinclair/open-anki-jlpt-decks'],
+              [
+                'Fichier LICENSE',
+                `https://github.com/jamsinclair/open-anki-jlpt-decks/blob/${lock.vocabulary.commit}/LICENSE`,
+              ],
+            ]}
+          />
         </article>
 
         <article className="licence">
           <h3>animCJK et hanzi-writer-data-jp</h3>
           <p>
-            Tracés des kanji : données <Ext href="https://github.com/chanind/hanzi-writer-data">hanzi-writer-data-jp</Ext>{' '}
-            (version {strokesVersion}), issues d’animCJK et du projet Make Me A Hanzi, eux-mêmes extraits de polices
-            d’Arphic Technology.
+            Tracés des kanji : données hanzi-writer-data-jp (version {strokesVersion}), dérivées d’animCJK et du
+            projet Make Me A Hanzi, eux-mêmes extraits de polices d’Arphic Technology. Licences : Arphic Public
+            License (données d’origine) et GNU Lesser General Public License version 3 ou ultérieure (données
+            d’animCJK).
           </p>
-          <p>
-            Licences : Arphic Public License (Arphic PL) pour les données d’origine, GNU Lesser General Public
-            License (LGPL) pour les données d’animCJK.
-          </p>
+          <Links
+            items={[
+              ['animCJK (dépôt)', 'https://github.com/parsimonhi/animCJK'],
+              ['hanzi-writer-data-jp (dépôt)', 'https://github.com/chanind/hanzi-writer-data-jp'],
+              [
+                'Texte de l’Arphic Public License',
+                'https://raw.githubusercontent.com/chanind/hanzi-writer-data-jp/master/licenses/ARPHICPL.TXT',
+              ],
+              [
+                'Texte de la LGPL',
+                'https://raw.githubusercontent.com/chanind/hanzi-writer-data-jp/master/licenses/LGPL.txt',
+              ],
+            ]}
+          />
         </article>
+
+        <p className="note">
+          Les traductions françaises ont été rédigées pour cette app à partir de ces sources. Voir aussi le fichier
+          NOTICE.md du dépôt.
+        </p>
       </section>
       <a className="btn" href="#reglages">
         Retour

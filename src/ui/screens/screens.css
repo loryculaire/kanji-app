@@ -173,3 +173,5 @@ a.btn-primary { display: block; }
 .licence:last-child { border-bottom: 0; }
 .licence h3 { font-size: 16px; margin: 0 0 4px; }
 .licence p { margin: 0 0 4px; font-size: 14px; }
+.links { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
+.links a { display: flex; align-items: center; min-height: 44px; padding: 0 4px; color: #2f5fd0; }
