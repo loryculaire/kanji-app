@@ -4,7 +4,7 @@ import { scopeCards } from './eligibility';
 import { emptyCard, isLearning } from './scheduler';
 import { studyDay } from './day';
 import { buildIndex } from '../content/index';
-import { answered, DAY, kanji, manyKanji, mapOf, MIN, NOW, smallContent, withDue } from './queueFixtures';
+import { answered, DAY, kanji, manyKanji, mapOf, MIN, NOW, smallContent, withDue } from './queue.fixtures';
 
 function input(over: Partial<QueueInput>): QueueInput {
   return {
@@ -63,6 +63,20 @@ describe('buildCalendarQueue : nouvelles cartes', () => {
     const q = buildCalendarQueue(input({ scope, states, introducedToday: ['映#lecture'] }));
     expect(q.fresh).toEqual([]);
     expect(q.due).toEqual(['映#lecture']);
+  });
+
+  it('élément introduit aujourd’hui d’après les états mais absent de introducedToday → exclu et compté', () => {
+    const scope = scopeCards(new Set(['映', '画']), smallContent(), 'all');
+    const earlier = new Date(+NOW - 2 * 60 * MIN); // 8 h, même journée d'étude
+    const states = mapOf([answered('映#lecture', earlier, ['good', 'good'])]);
+    expect(states.get('映#lecture')!.introducedOn).toBe(studyDay(NOW));
+    // 映 déjà commencé aujourd'hui : pas de 映#ecriture
+    expect(buildCalendarQueue(input({ scope, states })).fresh).toEqual(['画#lecture']);
+    // et la carte compte dans le quota, sans double compte si elle figure aussi dans la liste
+    expect(buildCalendarQueue(input({ scope, states, newPerDay: 1 })).fresh).toEqual([]);
+    expect(buildCalendarQueue(input({ scope, states, newPerDay: 2, introducedToday: ['映#lecture'] })).fresh).toEqual([
+      '画#lecture',
+    ]);
   });
 
   it('mot bloqué tant que 映 et 画 n’ont pas chacun une carte introduite', () => {
@@ -153,6 +167,23 @@ describe('buildCalendarQueue : cartes dues', () => {
     expect(due(after4am)).toEqual([]);
   });
 
+  it('carte en apprentissage dont l’échéance tombe dans la journée d’étude suivante → due', () => {
+    const before4 = new Date(2026, 11, 6, 3, 55); // journée d'étude du 5
+    const s = applyAnswer(undefined, '映#lecture', 'good', before4);
+    expect(isLearning(s.fsrs)).toBe(true);
+    expect(+new Date(s.fsrs.due)).toBe(+new Date(2026, 11, 6, 4, 5));
+    expect(studyDay(new Date(s.fsrs.due))).toBe('2026-12-06');
+    const q = buildCalendarQueue(input({ scope: ['映#lecture'], states: mapOf([s]), now: new Date(2026, 11, 6, 3, 58) }));
+    expect(q.due).toEqual(['映#lecture']);
+  });
+
+  it('avant 4 h : échéance à 3 h, maintenant 2 h → due', () => {
+    const at2 = new Date(2026, 11, 6, 2, 0);
+    const s = withDue(acquired, new Date(2026, 11, 6, 3, 0));
+    const q = buildCalendarQueue(input({ scope: ['映#lecture'], states: mapOf([s]), now: at2 }));
+    expect(q.due).toEqual(['映#lecture']);
+  });
+
   it('trie par échéance croissante et accepte des états relus du JSON', () => {
     const scope = ['映#lecture', '画#lecture', '日#lecture'];
     const states = mapOf([
@@ -180,7 +211,7 @@ describe('buildCalendarQueue : cartes dues', () => {
     expect(q.due).toHaveLength(400);
     expect(new Set(q.due)).toEqual(new Set(scope));
     expect(q.due).toEqual(scope);
-    // tous les éléments ont une carte introduite : chacun peut recevoir son exercice suivant, dans le quota
+    // toutes les cartes du périmètre sont déjà introduites : aucune nouvelle
     expect(q.fresh).toEqual([]);
   });
 
@@ -230,6 +261,100 @@ describe('pickNext', () => {
     pickNext(remaining, states, NOW);
     expect(remaining).toEqual(copy);
     expect([...states]).toEqual(statesCopy);
+  });
+});
+
+describe('pickNext : classement d’après l’état courant', () => {
+  const past = new Date(+NOW - 30 * DAY);
+
+  it('une carte de due répondue jusqu’à sortir de l’apprentissage n’est plus servie', () => {
+    const review = withDue(answered('映#lecture', past, ['easy']), yesterday);
+    const remaining = { due: ['映#lecture'], fresh: [] };
+    let states = mapOf([review]);
+    expect(pickNext(remaining, states, NOW)).toBe('映#lecture');
+    states = mapOf([applyAnswer(review, '映#lecture', 'good', NOW)]);
+    expect(pickNext(remaining, states, NOW)).toBeNull();
+
+    // carte de due en réapprentissage : servie tant qu'elle y est, plus ensuite
+    let lapsed = applyAnswer(review, '映#lecture', 'again', NOW);
+    expect(pickNext(remaining, mapOf([lapsed]), NOW)).toBe('映#lecture');
+    let t = NOW;
+    while (isLearning(lapsed.fsrs)) {
+      t = new Date(lapsed.fsrs.due);
+      lapsed = applyAnswer(lapsed, '映#lecture', 'good', t);
+    }
+    expect(pickNext(remaining, mapOf([lapsed]), t)).toBeNull();
+  });
+
+  it('une carte de fresh déjà répondue n’est plus servie comme nouvelle', () => {
+    const remaining = { due: [], fresh: ['映#lecture', '画#lecture'] };
+    const s = applyAnswer(undefined, '映#lecture', 'easy', NOW);
+    expect(isLearning(s.fsrs)).toBe(false);
+    expect(pickNext(remaining, mapOf([s]), NOW)).toBe('画#lecture');
+  });
+
+  it('une carte de fresh répondue « À revoir » revient comme carte d’apprentissage, remaining intact', () => {
+    const remaining = { due: [], fresh: ['映#lecture', '画#lecture'] };
+    const states = mapOf([applyAnswer(undefined, '映#lecture', 'again', NOW)]); // échéance dans 1 min
+    expect(pickNext(remaining, states, NOW)).toBe('画#lecture'); // nouvelle avant apprentissage en attente
+    expect(pickNext(remaining, states, new Date(+NOW + 2 * MIN))).toBe('映#lecture'); // échue : avant la nouvelle
+    expect(pickNext({ due: [], fresh: ['映#lecture'] }, states, NOW)).toBe('映#lecture'); // seule en attente
+  });
+
+  it('une carte non introduite placée dans due est ignorée', () => {
+    expect(pickNext({ due: ['映#lecture'], fresh: [] }, new Map(), NOW)).toBeNull();
+    const free = mapOf([applyFreeAnswer(undefined, '映#lecture', NOW)]);
+    expect(pickNext({ due: ['映#lecture'], fresh: [] }, free, NOW)).toBeNull();
+  });
+
+  it('plusieurs cartes d’apprentissage échues → la plus ancienne d’abord', () => {
+    const a = withDue(answered('映#lecture', past, ['good']), new Date(+NOW - 2 * MIN));
+    const b = withDue(answered('画#lecture', past, ['good']), new Date(+NOW - 9 * MIN));
+    const c = withDue(answered('日#lecture', past, ['good']), new Date(+NOW - 5 * MIN));
+    const remaining = { due: ['映#lecture', '画#lecture', '日#lecture'], fresh: [] };
+    expect(pickNext(remaining, mapOf([a, b, c]), NOW)).toBe('画#lecture');
+  });
+
+  it('plusieurs révisions → échéance croissante, quel que soit l’ordre de la liste', () => {
+    const base = answered('映#lecture', past, ['easy']);
+    const a = withDue(base, new Date(+NOW - 1 * DAY));
+    const b = withDue({ ...base, cardId: '画#lecture' }, new Date(+NOW - 4 * DAY));
+    const c = withDue({ ...base, cardId: '日#lecture' }, new Date(+NOW - 2 * DAY));
+    const remaining = { due: ['映#lecture', '日#lecture', '画#lecture'], fresh: [] };
+    expect(pickNext(remaining, mapOf([a, b, c]), NOW)).toBe('画#lecture');
+  });
+
+  it('séance simulée : remaining jamais modifié, chaque carte servie, fin par null en un nombre borné d’étapes', () => {
+    const content = smallContent();
+    const scope = scopeCards(new Set(['映', '画', '日', '本']), content, 'all');
+    const states = mapOf([
+      withDue(answered('日#lecture', past, ['easy']), new Date(+NOW - 2 * DAY)),
+      withDue(answered('本#lecture', past, ['easy']), new Date(+NOW - 1 * DAY)),
+      answered('映#ecriture', new Date(+NOW - 3 * DAY), ['easy']), // pas due aujourd'hui
+    ]);
+    const remaining = buildCalendarQueue(input({ scope, states, content }));
+    expect(remaining.due).toEqual(['日#lecture', '本#lecture']);
+    expect(remaining.fresh.length).toBeGreaterThan(0);
+    const frozen = structuredClone(remaining);
+
+    const served = new Map<string, number>();
+    let clock = NOW;
+    let steps = 0;
+    for (;;) {
+      const c = pickNext(remaining, states, clock);
+      if (c === null) break;
+      steps++;
+      expect(steps).toBeLessThanOrEqual(100);
+      const n = served.get(c) ?? 0;
+      served.set(c, n + 1);
+      // « À revoir » au premier passage, « Correct » ensuite
+      states.set(c, applyAnswer(states.get(c), c, n === 0 ? 'again' : 'good', clock));
+      clock = new Date(+clock + MIN);
+    }
+    expect(remaining).toEqual(frozen);
+    for (const c of [...remaining.due, ...remaining.fresh]) expect(served.get(c)).toBeGreaterThanOrEqual(2);
+    for (const c of served.keys()) expect([...remaining.due, ...remaining.fresh]).toContain(c);
+    for (const c of [...remaining.due, ...remaining.fresh]) expect(isLearning(states.get(c)!.fsrs)).toBe(false);
   });
 });
 

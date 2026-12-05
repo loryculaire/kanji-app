@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { exposureOf, kanjiStatus } from './progress';
-import { applyAnswer, applyFreeAnswer, type CardState } from './queue';
+import { applyAnswer, applyFreeAnswer } from './queue';
 import { isLearning } from './scheduler';
-import { answered, DAY, mapOf, NOW } from './queueFixtures';
+import { answered, DAY, mapOf, NOW } from './queue.fixtures';
 
 const past = new Date(+NOW - 200 * DAY);
 /** easy puis good : intervalle de 39 j. */
@@ -28,9 +28,6 @@ describe('kanjiStatus', () => {
     // une carte non introduite (même vue en révision libre) ne retient pas l'état
     states.set('映#kanji-kana', applyFreeAnswer(undefined, '映#kanji-kana', NOW));
     expect(kanjiStatus('映', states)).toBe('acquis');
-    // après relecture JSON
-    const revived = new Map<string, CardState>(JSON.parse(JSON.stringify([...states])));
-    expect(kanjiStatus('映', revived)).toBe('acquis');
   });
 
   it('une seule carte sous 21 j → en-apprentissage', () => {

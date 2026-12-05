@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildFreeQueue } from './freeReview';
 import { applyFreeAnswer } from './queue';
 import { scopeCards } from './eligibility';
-import { answered, DAY, mapOf, NOW, smallContent } from './queueFixtures';
+import { answered, DAY, mapOf, NOW, smallContent } from './queue.fixtures';
 
 describe('buildFreeQueue', () => {
   const past = new Date(+NOW - 60 * DAY);
@@ -19,7 +19,7 @@ describe('buildFreeQueue', () => {
     const scope = ['画#lecture', '映#lecture', '日#ecriture', '本#lecture', '日#lecture', '映画|えいが#lecture'];
     // 日#ecriture vue en révision libre : toujours jamais introduite
     const states = mapOf([stronger, strong, mid, weak, applyFreeAnswer(undefined, '日#ecriture', past)]);
-    expect(buildFreeQueue(scope, states)).toEqual([
+    expect(buildFreeQueue(scope, states, smallContent())).toEqual([
       '日#ecriture',
       '映画|えいが#lecture',
       '日#lecture',
@@ -32,10 +32,10 @@ describe('buildFreeQueue', () => {
   it('couvre tout le périmètre, ignore les états hors périmètre, sans doublon', () => {
     const scope = scopeCards(new Set(['映']), smallContent(), 'all');
     const states = mapOf([strong, weak]);
-    expect(buildFreeQueue([...scope, '映#lecture'], states)).toEqual(['映#ecriture', '映#kanji-kana', '映#lecture']);
+    expect(buildFreeQueue([...scope, '映#lecture'], states, smallContent())).toEqual(['映#ecriture', '映#kanji-kana', '映#lecture']);
   });
 
-  it('avec le contenu : ignore les cartes dont l’élément n’existe pas', () => {
+  it('ignore toujours les cartes dont l’élément n’existe pas', () => {
     const content = smallContent();
     expect(buildFreeQueue(['幽#lecture', '映#lecture'], new Map(), content)).toEqual(['映#lecture']);
   });

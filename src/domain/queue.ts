@@ -55,14 +55,17 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
     })
     .sort(byDue(states));
 
-  const quota = Math.max(0, i.newPerDay - new Set(i.introducedToday).size);
-  if (quota === 0) return { due, fresh: [] };
-
+  // Introduites aujourd'hui : la liste de l'appelant, complétée par les états (toute l'app).
+  const introducedTodaySet = new Set(i.introducedToday);
   const introducedElements = new Set<string>();
   for (const [card, s] of states) {
-    if (isIntroduced(s)) introducedElements.add(elementOf(card).elementId);
+    if (!isIntroduced(s)) continue;
+    introducedElements.add(elementOf(card).elementId);
+    if (s.introducedOn === today) introducedTodaySet.add(card);
   }
-  const startedToday = new Set(i.introducedToday.map((c) => elementOf(c).elementId));
+  const quota = Math.max(0, i.newPerDay - introducedTodaySet.size);
+  if (quota === 0) return { due, fresh: [] };
+  const startedToday = new Set([...introducedTodaySet].map((c) => elementOf(c).elementId));
 
   // Exercices du périmètre encore nouveaux, par élément.
   const pending = new Map<ElementId, Set<Exercise>>();
@@ -101,8 +104,18 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
 }
 
 /**
- * Prochaine carte : apprentissage échu, révisions dues, nouvelles, puis apprentissage pas encore échu
- * (le plus proche d'abord). Ne modifie pas ses arguments.
+ * Prochaine carte de la séance, ou `null` quand elle est terminée. Ne modifie pas ses arguments.
+ *
+ * Contrat : l'appelant peut garder le même `remaining` (celui de `buildCalendarQueue`) pendant toute
+ * la séance et ne mettre à jour que `states`. Chaque carte de `remaining.due ∪ remaining.fresh` est
+ * classée d'après son état courant, pas d'après sa liste :
+ * - introduite et en (ré)apprentissage : apprentissage, échu si `due <= now`, sinon en attente ;
+ * - introduite, hors apprentissage : révision si la journée d'étude de son échéance est aujourd'hui
+ *   ou avant, sinon terminée pour cette séance ;
+ * - non introduite : nouvelle si elle est dans `remaining.fresh` (ignorée si elle est dans `due`).
+ *
+ * Ordre de service : apprentissage échu (échéance la plus ancienne d'abord), révisions (échéance
+ * croissante), nouvelles (ordre de `remaining.fresh`), apprentissage en attente (le plus proche d'abord).
  */
 export function pickNext(
   remaining: { due: CardId[]; fresh: CardId[] },
@@ -110,19 +123,31 @@ export function pickNext(
   now: Date,
 ): CardId | null {
   const t = +now;
+  const today = studyDay(now);
   const learningDue: CardId[] = [];
   const reviews: CardId[] = [];
   const waiting: CardId[] = [];
-  for (const c of remaining.due) {
+  let firstNew: CardId | null = null;
+  const seen = new Set<CardId>();
+  for (const c of [...remaining.due, ...remaining.fresh]) {
+    if (seen.has(c)) continue;
+    seen.add(c);
     const s = states.get(c);
-    if (s && isLearning(s.fsrs)) (dueTime(s) <= t ? learningDue : waiting).push(c);
-    else reviews.push(c);
+    if (!isIntroduced(s)) continue;
+    if (isLearning(s.fsrs)) (dueTime(s) <= t ? learningDue : waiting).push(c);
+    else if (studyDay(new Date(s.fsrs.due)) <= today) reviews.push(c);
+  }
+  for (const c of remaining.fresh) {
+    if (!isIntroduced(states.get(c))) {
+      firstNew = c;
+      break;
+    }
   }
   const earliest = (cards: CardId[]) =>
     cards.reduce((best, c) => (dueTime(states.get(c)!) < dueTime(states.get(best)!) ? c : best));
   if (learningDue.length) return earliest(learningDue);
-  if (reviews.length) return reviews[0];
-  if (remaining.fresh.length) return remaining.fresh[0];
+  if (reviews.length) return earliest(reviews);
+  if (firstNew !== null) return firstNew;
   if (waiting.length) return earliest(waiting);
   return null;
 }

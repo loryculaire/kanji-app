@@ -4,15 +4,15 @@ import type { CardId } from './types';
 
 /**
  * Un passage sur chaque carte du périmètre, les moins bien connues d'abord : jamais introduites
- * (dans l'ordre du périmètre), puis stabilité croissante. Avec `content`, ignore les cartes
- * dont l'élément n'existe pas.
+ * (dans l'ordre du périmètre), puis stabilité croissante. Ignore les cartes dont l'élément
+ * n'existe pas dans `content`.
  */
 export function buildFreeQueue(
   scope: CardId[],
   states: Map<CardId, CardState>,
-  content?: ContentIndex,
+  content: ContentIndex,
 ): CardId[] {
-  const cards = [...new Set(scope)].filter((c) => !content || inContent(c, content));
+  const cards = [...new Set(scope)].filter((c) => inContent(c, content));
   const fresh = cards.filter((c) => !isIntroduced(states.get(c)));
   const known = cards
     .filter((c) => isIntroduced(states.get(c)))
