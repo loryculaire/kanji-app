@@ -215,10 +215,41 @@ test('IME : Entrée pendant une composition ne valide pas ; « Valider » attend
   await expect(page.getByTestId('verso')).toHaveCount(0);
 
   // « Valider » en pleine composition : rien tant qu'elle n'est pas finie, puis le texte converti est validé.
-  await page.getByRole('button', { name: 'Valider' }).click();
+  await cliquerValider(page);
   await expect(page.getByTestId('verso')).toHaveCount(0);
   await composition(page, 'end');
+  await page.clock.runFor(50);
   await expect(page.getByTestId('resultat')).toHaveText('Juste');
+});
+
+/** Appui sur « Valider » sans déplacer le focus (comme un tap sur iPhone, le champ garde son clavier). */
+async function cliquerValider(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Valider' }).evaluate((b) => (b as HTMLButtonElement).click());
+}
+
+test('IME : compositionstart sans compositionend, blur, puis Valider valide', async ({ page }) => {
+  await ouvrir(page, ['映', '画'], ['映', '画'], '映画');
+  await fermerAide(page);
+  await composition(page, 'start');
+  await champ(page).fill('えいが');
+  await champ(page).blur();
+  await page.getByRole('button', { name: 'Valider' }).click();
+  await expect(page.getByTestId('resultat')).toHaveText('Juste');
+});
+
+test('IME : « Valider » pendant une composition sans fin finit par valider, une seule fois', async ({ page }) => {
+  await ouvrir(page, ['映', '画'], ['映', '画'], '映画');
+  await fermerAide(page);
+  await composition(page, 'start');
+  await champ(page).fill('えいが');
+  await cliquerValider(page);
+  await cliquerValider(page);
+  await expect(page.getByTestId('verso')).toHaveCount(0);
+  await page.clock.runFor(1000);
+  await expect(page.getByTestId('resultat')).toHaveText('Juste');
+  await page.clock.runFor(1000);
+  await page.getByRole('button', { name: /^Correct/ }).click();
+  expect(await lireEtat(page, '映画|えいが#kanji-kana')).toBe(1);
 });
 
 test('IME : Entrée hors composition valide', async ({ page }) => {

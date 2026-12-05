@@ -10,6 +10,9 @@ import './cards.css';
 
 type Outcome = 'juste' | 'faux';
 
+/** Délai sans `compositionend` après lequel une validation en attente est faite quand même. */
+const COMPOSITION_TIMEOUT_MS = 600;
+
 /** Aide déjà montrée pendant cette session de l'app : même si l'écriture en base échoue, pas de réouverture. */
 let helpHandled = false;
 
@@ -26,6 +29,14 @@ export function CardKanjiKana(props: CardProps) {
   const input = useRef<HTMLInputElement>(null);
   const composing = useRef(false);
   const submitAfter = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) clearTimeout(timer.current);
+    },
+    [],
+  );
 
   // Le clavier reste ouvert d'une carte à l'autre : le champ prend le focus à chaque carte.
   useEffect(() => {
@@ -67,11 +78,28 @@ export function CardKanjiKana(props: CardProps) {
     input.current?.focus();
   };
 
-  const submit = (text: string = value) => {
+  /** Fin de composition (réelle, perdue ou abandonnée) : valide ce qui était en attente. */
+  const flush = () => {
+    composing.current = false;
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = null;
+    if (!submitAfter.current) return;
+    submitAfter.current = false;
+    // Valeur lue dans le champ lui-même : celle de l'événement peut être périmée (`input` arrive parfois après).
+    if (input.current) submit(input.current.value);
+  };
+  const flushLater = (ms: number) => {
+    if (timer.current !== null) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, ms);
+  };
+
+  const submit = (text: string = input.current?.value ?? value) => {
     if (text.trim() === '' || outcome) return;
-    // Composition IME en cours : le texte n'est pas converti, on attend la fin (voir onCompositionEnd).
+    // Composition IME en cours : le texte n'est pas converti. On attend la fin ; si `compositionend`
+    // n'arrive jamais (blur, composition annulée), le délai ou la perte de focus valide quand même.
     if (composing.current) {
       submitAfter.current = true;
+      flushLater(COMPOSITION_TIMEOUT_MS);
       return;
     }
     if (hasLatin(text)) return refuse('Ce sont des lettres latines : passe au clavier japonais.', true);
@@ -169,14 +197,12 @@ export function CardKanjiKana(props: CardProps) {
         onCompositionStart={() => {
           composing.current = true;
         }}
-        onCompositionEnd={(e) => {
+        onCompositionEnd={() => {
           composing.current = false;
-          // « Valider » pressé pendant la composition : on valide le texte converti.
-          if (submitAfter.current) {
-            submitAfter.current = false;
-            submit(e.currentTarget.value);
-          }
+          // « Valider » pressé pendant la composition : après un tick, on valide le texte converti.
+          if (submitAfter.current) flushLater(0);
         }}
+        onBlur={flush}
       />
       <button type="button" className="btn btn-primary card-show" disabled={value.trim() === ''} onClick={() => submit()}>
         Valider
