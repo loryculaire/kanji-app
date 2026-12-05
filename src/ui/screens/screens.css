@@ -94,6 +94,22 @@ a.btn-primary { display: block; }
 .level-actions { display: flex; gap: 8px; margin-bottom: 8px; }
 .level-actions .btn { flex: 1; }
 
+.level legend .topic { font-weight: 400; color: #4a5263; }
+.tabs { display: flex; gap: 6px; margin: 12px 0 4px; }
+.tab {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #c9cfdb;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tab.on { border-color: #2f5fd0; box-shadow: inset 0 0 0 1px #2f5fd0; font-weight: 700; }
+.dragging { user-select: none; -webkit-user-select: none; }
+.kcell { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; }
 .kcell {
   position: relative;

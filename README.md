@@ -51,6 +51,10 @@ Corrections de source : `content/word-corrections.json` (tableau de `{ "from": "
 
 Un mot est écarté s'il est écrit en kana seuls, ou « bloqué » : par un kanji d'un niveau JLPT non chargé (`blockedByLevel`), ou par un kanji sans aucun niveau, même après repli (`blockedNoLevel`, à traiter via les surcharges).
 
+### Listes de manuels
+
+`src/content/books.ts` décrit des listes de kanji par leçon (aujourd'hui « 漢字たまご 初級 », leçons 1 à 15). Chaque livre devient un onglet de l'éditeur de sélection, à côté des niveaux JLPT ; un test vérifie que chaque kanji existe dans le contenu. Dans l'éditeur, glisser le doigt à l'horizontale (ou après un appui long) coche ou décoche les cases traversées.
+
 ### Chiffres pour `--levels 5,4,3,2,1`
 
 | | N5 | N4 | N3 | N2 | N1 | Total |

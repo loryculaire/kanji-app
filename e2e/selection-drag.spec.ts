@@ -1,0 +1,102 @@
+import type { CDPSession, Locator, Page } from '@playwright/test';
+import { ouvrirAccueil } from './helpers/app';
+import { expect, test } from './helpers/test';
+
+const centre = async (l: Locator) => {
+  const b = (await l.boundingBox())!;
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+};
+const cellule = (page: Page, k: string) => page.locator(`[data-k="${k}"]`);
+
+/** Glissement au doigt, par de vrais événements tactiles, en passant par chaque point. */
+async function glisser(cdp: CDPSession, points: { x: number; y: number }[], attente = 0): Promise<void> {
+  const touch = (type: string, p?: { x: number; y: number }) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type: type as 'touchStart',
+      touchPoints: p ? [{ x: Math.round(p.x), y: Math.round(p.y) }] : [],
+    });
+  await touch('touchStart', points[0]);
+  if (attente) await new Promise((r) => setTimeout(r, attente));
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1];
+    const b = points[i];
+    for (let s = 1; s <= 6; s++) await touch('touchMove', { x: a.x + ((b.x - a.x) * s) / 6, y: a.y + ((b.y - a.y) * s) / 6 });
+  }
+  await touch('touchEnd');
+}
+
+async function ouvrirLivre(page: Page): Promise<void> {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
+  await page.getByRole('tab', { name: 'Kanji Tamago' }).click();
+}
+
+test('onglet « Kanji Tamago » : les leçons du manuel, « Tout cocher » sur une leçon', async ({ page }) => {
+  await ouvrirLivre(page);
+  await expect(page.getByRole('group')).toHaveCount(16);
+  const l1 = page.getByRole('group', { name: 'Leçon 1', exact: true });
+  await expect(l1.getByRole('checkbox')).toHaveCount(9);
+  await l1.getByRole('button', { name: 'Tout cocher' }).click();
+  await expect(page.getByText('9 kanji cochés')).toBeVisible();
+  // La sélection est commune aux onglets.
+  await page.getByRole('tab', { name: 'Niveaux JLPT' }).click();
+  await expect(page.getByRole('group', { name: 'N5' })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: '私', exact: true })).toBeChecked();
+  await expect(page.getByText('9 kanji cochés')).toBeVisible();
+});
+
+test('glisser le doigt à l’horizontale coche les cases traversées ; reglisser depuis une case cochée décoche', async ({
+  page,
+}) => {
+  await ouvrirLivre(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cellule(page, '一').scrollIntoViewIfNeeded();
+  await glisser(cdp, [await centre(cellule(page, '一')), await centre(cellule(page, '三'))]);
+  for (const k of ['一', '二', '三']) await expect(page.getByRole('checkbox', { name: k, exact: true })).toBeChecked();
+  await expect(page.getByText('3 kanji cochés')).toBeVisible();
+
+  await glisser(cdp, [await centre(cellule(page, '一')), await centre(cellule(page, '二'))]);
+  await expect(page.getByRole('checkbox', { name: '一', exact: true })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: '二', exact: true })).not.toBeChecked();
+  await expect(page.getByText('1 kanji cochés')).toBeVisible();
+});
+
+test('appui long puis glissement : la sélection suit le doigt d’une ligne à l’autre', async ({ page }) => {
+  await ouvrirLivre(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cellule(page, '一').evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  const a = await centre(cellule(page, '一'));
+  // La case juste en dessous de 一, sur la ligne suivante de la grille.
+  const dessous = await page.evaluate(
+    ({ x, y }) => {
+      const cells = [...document.querySelectorAll<HTMLElement>('[data-k]')];
+      const below = cells.find((c) => {
+        const r = c.getBoundingClientRect();
+        return r.left < x && r.right > x && r.top > y;
+      })!;
+      return below.dataset.k!;
+    },
+    a,
+  );
+  await glisser(cdp, [a, await centre(cellule(page, dessous))], 500);
+  await expect(page.getByRole('checkbox', { name: '一', exact: true })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: dessous, exact: true })).toBeChecked();
+});
+
+test('glisser d’abord à la verticale fait défiler la page sans rien cocher', async ({ page }) => {
+  await ouvrirLivre(page);
+  const cdp = await page.context().newCDPSession(page);
+  await cellule(page, '月').scrollIntoViewIfNeeded();
+  const a = await centre(cellule(page, '月'));
+  const avant = await page.evaluate(() => window.scrollY);
+  await glisser(cdp, [a, { x: a.x, y: a.y - 150 }]);
+  await expect(page.getByText('0 kanji cochés')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(avant);
+});
+
+test('un simple appui coche toujours une seule case', async ({ page }) => {
+  await ouvrirLivre(page);
+  await cellule(page, '私').tap();
+  await expect(page.getByRole('checkbox', { name: '私', exact: true })).toBeChecked();
+  await expect(page.getByText('1 kanji cochés')).toBeVisible();
+});

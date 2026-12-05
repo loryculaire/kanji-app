@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { exposureOf, kanjiStatus, type KanjiStatus } from '../../domain/progress';
-import type { Level } from '../../domain/types';
+import { BOOKS } from '../../content/books';
 import { go } from '../router';
 import type { AppData } from '../useAppData';
+import { useDragSelect } from '../useDragSelect';
 
 const STATUS_LABEL: Record<KanjiStatus, string> = {
   'jamais-vu': 'jamais vu',
@@ -20,6 +21,23 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
   const busyRef = useRef(false);
   // Un identifiant par ouverture de l'éditeur : un double appui réécrit la même sélection.
   const [newId] = useState(() => crypto.randomUUID());
+  // Onglet affiché : « jlpt » ou l'identifiant d'un livre.
+  const [tab, setTab] = useState('jlpt');
+  const gridsRef = useRef<HTMLDivElement>(null);
+  const checkedRef = useRef(checked);
+  checkedRef.current = checked;
+  useDragSelect(
+    gridsRef,
+    (k) => checkedRef.current.has(k),
+    (k, on) =>
+      setChecked((prev) => {
+        if (prev.has(k) === on) return prev;
+        const next = new Set(prev);
+        if (on) next.add(k);
+        else next.delete(k);
+        return next;
+      }),
+  );
 
   const byLevel = useMemo(
     () =>
@@ -36,6 +54,15 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
         m.set(k, { status: kanjiStatus(k, data.states), exposure: exposureOf(k, data.states) });
     return m;
   }, [byLevel, data.states]);
+  const book = BOOKS.find((b) => b.id === tab);
+  const groups = book
+    ? book.lessons.map((l) => ({
+        key: l.label,
+        label: l.label,
+        topic: l.topic,
+        kanji: l.kanji.filter((k) => info.has(k)),
+      }))
+    : byLevel.map((l) => ({ key: `N${l.level}`, label: `N${l.level}`, topic: '', kanji: l.kanji }));
 
   if (id && !existing) {
     return (
@@ -120,17 +147,39 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
         <span className="st st-acquis">acquis</span>
         <span>×N : exposition (réponses données)</span>
       </p>
-      {byLevel.map(({ level, kanji }) => (
-        <LevelGroup
-          key={level}
-          level={level}
-          kanji={kanji}
-          checked={checked}
-          info={info}
-          onToggle={toggle}
-          onAll={(on) => setLevel(kanji, on)}
-        />
-      ))}
+      <div className="tabs" role="tablist" aria-label="Listes de kanji">
+        {[{ id: 'jlpt', name: 'Niveaux JLPT' }, ...BOOKS].map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            className={`tab${tab === t.id ? ' on' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.name}
+          </button>
+        ))}
+      </div>
+      {book && (
+        <p className="count">
+          Kanji du manuel « <span lang="ja">{book.title}</span> », leçon par leçon.
+        </p>
+      )}
+      <p className="count">Glisse le doigt sur les cases pour en cocher plusieurs d’un coup.</p>
+      <div ref={gridsRef}>
+        {groups.map((g) => (
+          <KanjiGroup
+            key={g.key}
+            label={g.label}
+            topic={g.topic}
+            kanji={g.kanji}
+            checked={checked}
+            info={info}
+            onToggle={toggle}
+            onAll={(on) => setLevel(g.kanji, on)}
+          />
+        ))}
+      </div>
       <p className="count">{checked.size} kanji cochés</p>
       {checked.size === 0 && <p className="count">Coche au moins un kanji pour enregistrer.</p>}
       <div className="actions">
@@ -161,18 +210,27 @@ export function SelectionEditor({ data, id }: { data: AppData; id: string | null
   );
 }
 
-function LevelGroup(props: {
-  level: Level;
+function KanjiGroup(props: {
+  label: string;
+  topic: string;
   kanji: string[];
   checked: Set<string>;
   info: Map<string, { status: KanjiStatus; exposure: number }>;
   onToggle: (k: string) => void;
   onAll: (on: boolean) => void;
 }) {
-  const { level, kanji, checked, info } = props;
+  const { label, topic, kanji, checked, info } = props;
   return (
-    <fieldset className="level" aria-label={`N${level}`}>
-      <legend>N{level}</legend>
+    <fieldset className="level" aria-label={label}>
+      <legend>
+        {label}
+        {topic && (
+          <span className="topic" lang="ja">
+            {' '}
+            {topic}
+          </span>
+        )}
+      </legend>
       <div className="level-actions">
         <button className="btn btn-small" onClick={() => props.onAll(true)}>
           Tout cocher
@@ -185,7 +243,7 @@ function LevelGroup(props: {
         {kanji.map((k) => {
           const i = info.get(k)!;
           return (
-            <label key={k} className={`kcell st-${i.status}${checked.has(k) ? ' on' : ''}`}>
+            <label key={k} data-k={k} className={`kcell st-${i.status}${checked.has(k) ? ' on' : ''}`}>
               <input
                 type="checkbox"
                 aria-label={k}
