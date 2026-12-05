@@ -1,7 +1,7 @@
 // Stockage refusé (navigation privée, réglages du navigateur, téléphone plein) ou erreur de rendu
 // inattendue : un écran en français explique quoi faire ; jamais de page blanche.
 import { readFileSync } from 'node:fs';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { creerSelection, journal, lancerSeance, ouvrirAccueil } from './helpers/app';
 
 const PANNES: Record<string, () => void> = {

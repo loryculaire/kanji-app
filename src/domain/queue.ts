@@ -21,6 +21,8 @@ export interface QueueInput {
   /** Cartes introduites aujourd'hui dans toute l'app, pas seulement le périmètre. */
   introducedToday: CardId[];
   content: ContentIndex;
+  /** Source de hasard pour l'ordre des nouvelles cartes (défaut : `Math.random`). */
+  random?: () => number;
 }
 
 export function isIntroduced(state: CardState | undefined): state is CardState {
@@ -96,7 +98,10 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
   for (const id of content.kanji.keys()) contentOrder.set(id, contentOrder.size);
   for (const id of content.words.keys()) contentOrder.set(id, contentOrder.size);
 
-  const candidates: { card: CardId; isWord: boolean; level: number; order: number }[] = [];
+  // Tirage au sort au sein d'un même rang (kanji ou mot, niveau) : l'ordre du contenu ne départage
+  // que les ex æquo, pour qu'une sélection ne commence pas toujours par les mêmes kanji.
+  const random = i.random ?? Math.random;
+  const candidates: { card: CardId; isWord: boolean; level: number; draw: number; order: number }[] = [];
   for (const [elementId, exercises] of pending) {
     const k = content.kanji.get(elementId);
     const w = content.words.get(elementId);
@@ -108,11 +113,12 @@ export function buildCalendarQueue(i: QueueInput): { due: CardId[]; fresh: CardI
       card: `${elementId}#${first}`,
       isWord: !k,
       level: (k ?? w)!.level,
+      draw: random(),
       order: contentOrder.get(elementId)!,
     });
   }
   candidates.sort(
-    (a, b) => Number(a.isWord) - Number(b.isWord) || b.level - a.level || a.order - b.order,
+    (a, b) => Number(a.isWord) - Number(b.isWord) || b.level - a.level || a.draw - b.draw || a.order - b.order,
   );
   return { due, fresh: candidates.slice(0, quota).map((c) => c.card) };
 }

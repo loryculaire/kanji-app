@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { creerSelection, ouvrirAccueil, semerCartesIntroduites } from './helpers/app';
 
 let pageErrors: string[] = [];

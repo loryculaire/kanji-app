@@ -14,6 +14,7 @@ function input(over: Partial<QueueInput>): QueueInput {
     states: new Map(),
     now: NOW,
     newPerDay: 20,
+    random: () => 0, // ordre du contenu, pour des attentes stables
     introducedToday: [],
     content: smallContent(),
     ...over,
@@ -436,5 +437,42 @@ describe('emptyQueueReason : pourquoi rien n’est servi', () => {
     const states = mapOf([answered('映#lecture', new Date(+NOW - 3 * DAY), ['easy'])]);
     expect(emptyQueueReason(input({ scope, states }))).toBeNull();
     expect(emptyQueueReason(input({ scope: [] }))).toBeNull();
+  });
+});
+
+describe('ordre aléatoire des nouvelles cartes', () => {
+  const seq = (values: number[]) => {
+    let n = 0;
+    return () => values[n++ % values.length];
+  };
+
+  it('au sein d’un même rang, le tirage décide de l’ordre', () => {
+    const { ids, content } = manyKanji(4);
+    const scope = ids.map((id) => `${id}#lecture`);
+    const q = buildCalendarQueue(input({ scope, content, random: seq([0.9, 0.1, 0.5, 0.3]) }));
+    expect(q.fresh).toEqual([ids[1], ids[3], ids[2], ids[0]].map((id) => `${id}#lecture`));
+  });
+
+  it('le tirage ne fait jamais passer un mot avant un kanji', () => {
+    const scope = ['映#lecture', '画#lecture', '日#lecture', '本#lecture', '映画|えいが#lecture', '日本|にほん#lecture'];
+    const states = mapOf(['映', '画', '日', '本'].map((k) => answered(`${k}#ecriture`, new Date('2026-06-01T10:00:00'), ['good'])));
+    for (let t = 0; t < 20; t++) {
+      const fresh = buildCalendarQueue(input({ scope, states, now: new Date('2026-06-03T10:00:00'), random: Math.random })).fresh;
+      const firstWord = fresh.findIndex((c) => c.includes('|'));
+      expect(fresh.slice(firstWord).every((c) => c.includes('|'))).toBe(true);
+    }
+  });
+
+  it('par défaut, deux files d’une même sélection ne suivent pas toujours le même ordre', () => {
+    const { ids, content } = manyKanji(20);
+    const scope = ids.map((id) => `${id}#ecriture`);
+    const orders = new Set<string>();
+    for (let t = 0; t < 10; t++) {
+      const { random: _r, ...rest } = input({ scope, content });
+      const fresh = buildCalendarQueue(rest).fresh;
+      expect([...fresh].sort()).toEqual([...scope].sort());
+      orders.add(fresh.join(' '));
+    }
+    expect(orders.size).toBeGreaterThan(1);
   });
 });

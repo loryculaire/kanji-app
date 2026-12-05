@@ -1,5 +1,5 @@
 // Robustesse du tracé, sur les vraies cartes d'une séance (voir docs/trace-blocage.md).
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { ouvrirTrace } from './helpers/app';
 import { cancelMidStroke, drawStroke, strokeData, touch, touchPath, zonePoint } from './helpers/strokes';
 

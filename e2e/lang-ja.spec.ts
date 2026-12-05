@@ -1,6 +1,6 @@
 // Tout texte japonais affiché (kanji, kana) doit être dans un élément lang="ja" : sans langue, Android
 // dessine souvent un caractère Han avec sa variante chinoise (直, 画, 海…), différente des cartes.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { creerSelection, ouvrirAccueil } from './helpers/app';
 
 let pageErrors: string[] = [];

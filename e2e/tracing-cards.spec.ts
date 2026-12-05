@@ -1,5 +1,5 @@
 // Cartes « écriture » et « kana → kanji » : énoncé, tracé, note proposée, réglages, homophones.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import {
   creerSelection,
   journal,

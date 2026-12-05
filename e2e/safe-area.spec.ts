@@ -1,6 +1,6 @@
 // Zones sûres de l'iPhone (encoche, barre d'accueil) : avec viewport-fit=cover et l'app en standalone,
 // aucune commande ne doit passer dessous. Chromium simule les marges système par le protocole DevTools.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { ouvrirAccueil, ouvrirTrace } from './helpers/app';
 
 const HAUT = 47;

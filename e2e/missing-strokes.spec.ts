@@ -2,7 +2,7 @@
 // contenu est un module distinct) des données de tracé privées de 日 et de 画.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { creerSelection, journal, lancerSeance, semerCartesIntroduites } from './helpers/app';
 

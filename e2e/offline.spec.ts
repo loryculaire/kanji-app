@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './helpers/test';
 
 test("l'app se recharge sans réseau", async ({ page, context }) => {
   await page.goto('./');

@@ -1,6 +1,6 @@
 // Le build de production n'active pas le double montage de StrictMode : ce fichier lance donc un serveur
 // Vite de développement, où React monte, démonte puis remonte chaque effet dans la même tâche.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { createServer, type ViteDevServer } from 'vite';
 import { creerSelection, lancerSeance, reglerTrace, semerCartesIntroduites } from './helpers/app';
 import { drawStroke, strokeData } from './helpers/strokes';

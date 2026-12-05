@@ -2,7 +2,7 @@
 // parcours entier (sélection, une séance de chaque exercice, sauvegarde) se fait réseau coupé.
 import { readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 import { creerSelection, journal, lancerSeance, ouvrirAccueil } from './helpers/app';
 
 const DIST = join(process.cwd(), 'dist');

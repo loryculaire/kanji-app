@@ -7,7 +7,7 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test, expect, type BrowserContext, type Page } from './helpers/test';
 import { build } from 'vite';
 import { creerSelection, journal, lancerSeance, semerCartesIntroduites } from './helpers/app';
 import { startStaticServer, type StaticServer } from './helpers/staticServer';

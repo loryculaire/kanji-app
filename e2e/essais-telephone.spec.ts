@@ -1,7 +1,7 @@
 // Rejoue le parcours du premier jour de docs/essais-telephone.md (essais 1, 4, 5, puis 12 le lendemain) :
 // chaque libellé et chaque compteur annoncé dans le document est vérifié ici. Si ce test change, le
 // document doit changer aussi.
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './helpers/test';
 
 let pageErrors: string[] = [];
 
