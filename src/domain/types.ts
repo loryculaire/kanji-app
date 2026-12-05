@@ -47,3 +47,10 @@ export interface FrFile {
   kanji: Record<string, string[]>;
   words: Record<string, string[]>;
 }
+
+/** Sélection de kanji enregistrée par l'utilisateur. */
+export interface Selection {
+  id: string;
+  name: string;
+  kanji: string[];
+}
