@@ -36,7 +36,7 @@
 .back-title { font-size: 14px; color: #6b7384; margin: 10px 0 4px; }
 .back-list { margin: 0; padding-left: 18px; font-size: 15px; }
 
-.rating-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.rating-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .rate {
   display: flex;
   flex-direction: column;

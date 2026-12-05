@@ -12,10 +12,15 @@ export function hasLatin(s: string): boolean {
   return /[A-Za-z]/.test(s.normalize('NFKC'));
 }
 
+/** Vrai si la saisie contient un kanji (conversion validée par erreur, par exemple « 映画 »). */
+export function hasKanji(s: string): boolean {
+  return /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〇]/.test(s);
+}
+
 /** Saisie normalisée, ou null si elle est vide ou contient du latin. */
 function usableInput(input: string): string | null {
   const v = toHiragana(input);
-  return v === '' || hasLatin(v) ? null : v;
+  return v === '' || hasLatin(v) || hasKanji(v) ? null : v;
 }
 
 function kunForms(kun: string): string[] {
@@ -47,4 +52,20 @@ export function checkWordReading(
     (o) => o.id !== w.id && o.written === w.written && toHiragana(o.kana) === v,
   );
   return other ? 'autre-lecture' : 'faux';
+}
+
+/**
+ * Lectures du kanji autres que celle saisie, écrites proprement (« うつす », sans point ni trait
+ * d'union) ; les formes avec ou sans terminaison de la lecture saisie sont écartées.
+ */
+export function otherReadings(k: KanjiEntry, typed: string): string[] {
+  const v = usableInput(typed);
+  const out: string[] = [];
+  const add = (shown: string, forms: string[]) => {
+    if (v !== null && forms.includes(v)) return;
+    if (!out.includes(shown)) out.push(shown);
+  };
+  for (const on of k.on) add(on, [toHiragana(on)]);
+  for (const kun of k.kun) add(kun.replace(/[-.]/g, ''), kunForms(kun));
+  return out;
 }

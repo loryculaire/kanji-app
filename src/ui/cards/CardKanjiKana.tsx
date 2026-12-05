@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { checkWordReading, hasLatin, kanjiReadingAccepts, toHiragana } from '../../domain/kana';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { checkWordReading, hasKanji, hasLatin, kanjiReadingAccepts, otherReadings } from '../../domain/kana';
 import { needsMeaningHint } from '../../domain/eligibility';
 import * as repo from '../../storage/repo';
 import { KeyboardHelp } from '../KeyboardHelp';
@@ -10,15 +10,8 @@ import './cards.css';
 
 type Outcome = 'juste' | 'faux';
 
-/** Lectures du kanji autres que celle saisie (formes avec ou sans terminaison comprises). */
-function otherReadings(readings: string[], typed: string): string[] {
-  const v = toHiragana(typed);
-  return readings.filter((r) => {
-    const clean = toHiragana(r).replace(/-/g, '');
-    const [stem, ending = ''] = clean.split('.');
-    return v !== stem && v !== stem + ending;
-  });
-}
+/** Aide déjà montrée pendant cette session de l'app : même si l'écriture en base échoue, pas de réouverture. */
+let helpHandled = false;
 
 /** Kanji → kana : on voit un kanji ou un mot, on tape sa lecture avec le clavier japonais. */
 export function CardKanjiKana(props: CardProps) {
@@ -31,37 +24,61 @@ export function CardKanjiKana(props: CardProps) {
   const [helpOpen, setHelpOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const input = useRef<HTMLInputElement>(null);
+  const composing = useRef(false);
+  const submitAfter = useRef(false);
+
+  // Le clavier reste ouvert d'une carte à l'autre : le champ prend le focus à chaque carte.
+  useEffect(() => {
+    input.current?.focus();
+  }, []);
 
   // Première carte de l'exercice : l'aide s'ouvre d'elle-même, une seule fois (mémorisé en base).
   useEffect(() => {
-    let alive = true;
+    if (helpHandled) return;
     void (async () => {
       try {
-        if (await repo.keyboardHelpSeen()) return;
-        if (alive) setHelpOpen(true);
+        if (helpHandled || (await repo.keyboardHelpSeen())) return;
+        helpHandled = true;
+        setHelpOpen(true);
         await repo.markKeyboardHelpSeen();
       } catch {
         /* l'aide reste disponible à la demande */
+      } finally {
+        helpHandled = true;
       }
     })();
-    return () => {
-      alive = false;
-    };
   }, []);
 
-  if (!word && !kanji) return null;
+  // Autre lecture : on compare à toutes les lectures connues de cette forme écrite, pas seulement à la sélection.
+  const allWords = useMemo(() => [...content.words.values()], [content]);
+
+  if (!word && !kanji) {
+    return (
+      <p className="error" role="alert">
+        Carte introuvable : {elementId}
+      </p>
+    );
+  }
   const front = word ? word.written : elementId;
 
-  const submit = () => {
-    if (value.trim() === '' || outcome) return;
-    if (hasLatin(value)) {
-      setMessage('Ce sont des lettres latines : passe au clavier japonais.');
-      setHelpOpen(true);
+  const refuse = (text: string, help: boolean) => {
+    setMessage(text);
+    if (help) setHelpOpen(true);
+    input.current?.focus();
+  };
+
+  const submit = (text: string = value) => {
+    if (text.trim() === '' || outcome) return;
+    // Composition IME en cours : le texte n'est pas converti, on attend la fin (voir onCompositionEnd).
+    if (composing.current) {
+      submitAfter.current = true;
       return;
     }
-    setTyped(value);
+    if (hasLatin(text)) return refuse('Ce sont des lettres latines : passe au clavier japonais.', true);
+    if (hasKanji(text)) return refuse('Tape la lecture en hiragana.', false);
+    setTyped(text);
     if (word) {
-      const verdict = checkWordReading(word, value, pool);
+      const verdict = checkWordReading(word, text, allWords);
       if (verdict === 'autre-lecture') {
         setMessage(`C’est une autre lecture, on attend celle qui veut dire « ${word.fr.join(', ')} ».`);
         setValue('');
@@ -73,7 +90,7 @@ export function CardKanjiKana(props: CardProps) {
       return;
     }
     setMessage(null);
-    setOutcome(kanji && kanjiReadingAccepts(kanji, value) ? 'juste' : 'faux');
+    setOutcome(kanji && kanjiReadingAccepts(kanji, text) ? 'juste' : 'faux');
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -85,7 +102,7 @@ export function CardKanjiKana(props: CardProps) {
   };
 
   if (outcome) {
-    const others = kanji && outcome === 'juste' ? otherReadings([...kanji.on, ...kanji.kun], typed) : [];
+    const others = kanji && outcome === 'juste' ? otherReadings(kanji, typed) : [];
     return (
       <div className="card">
         <p className={`typed-result typed-${outcome}`} data-testid="resultat" role="status">
@@ -129,7 +146,12 @@ export function CardKanjiKana(props: CardProps) {
           {message}
         </p>
       )}
-      {helpOpen && <KeyboardHelp onClose={() => setHelpOpen(false)} />}
+      {helpOpen && <KeyboardHelp
+          onClose={() => {
+            setHelpOpen(false);
+            input.current?.focus();
+          }}
+        />}
       <input
         ref={input}
         className="typed-input"
@@ -144,8 +166,19 @@ export function CardKanjiKana(props: CardProps) {
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={onKeyDown}
+        onCompositionStart={() => {
+          composing.current = true;
+        }}
+        onCompositionEnd={(e) => {
+          composing.current = false;
+          // « Valider » pressé pendant la composition : on valide le texte converti.
+          if (submitAfter.current) {
+            submitAfter.current = false;
+            submit(e.currentTarget.value);
+          }
+        }}
       />
-      <button type="button" className="btn btn-primary card-show" disabled={value.trim() === ''} onClick={submit}>
+      <button type="button" className="btn btn-primary card-show" disabled={value.trim() === ''} onClick={() => submit()}>
         Valider
       </button>
       {!helpOpen && (

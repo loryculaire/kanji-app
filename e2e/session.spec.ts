@@ -184,11 +184,13 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
   await ouvrirAccueil(page);
   await creerSelection(page, 'Cours', ['日']);
   await lancer(page, 'Cours', 'Tous mélangés', true);
+  const saisie = page.getByRole('textbox', { name: 'Lecture en kana' });
+  let saisies = 0;
   for (let i = 0; i < 3; i++) {
-    await expect(recto(page)).toBeVisible();
-    const saisie = page.getByRole('textbox', { name: 'Lecture en kana' });
+    // Carte à auto-évaluation (« Montrer ») ou carte à saisie (« Kanji → kana »).
+    await expect(saisie.or(page.getByRole('button', { name: 'Montrer' }))).toBeVisible();
     if (await saisie.isVisible()) {
-      // « Kanji → kana » : on tape la lecture, puis on note.
+      saisies++;
       await saisie.fill('にち');
       await page.getByRole('button', { name: 'Valider' }).click();
       await page.getByRole('button', { name: 'Correct' }).click();
@@ -196,6 +198,8 @@ test('révision libre « Tous mélangés » : chaque carte du kanji est servie u
       await repondre(page, 'Correct');
     }
   }
+  // Exactement une carte « Kanji → kana » parmi les trois.
+  expect(saisies).toBe(1);
   await expect(page.getByRole('heading', { name: 'Séance terminée' })).toBeVisible();
   for (const e of ['lecture', 'ecriture', 'kanji-kana']) {
     const s = await lireEtat(page, `日#${e}`);

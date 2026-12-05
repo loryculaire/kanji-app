@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkWordReading, hasLatin, kanjiReadingAccepts, toHiragana } from './kana';
+import { checkWordReading, hasKanji, hasLatin, kanjiReadingAccepts, otherReadings, toHiragana } from './kana';
 import type { KanjiEntry, WordEntry } from './types';
 
 const ei: KanjiEntry = { id: '映', level: 1, fr: ['refléter'], on: ['エイ'], kun: ['うつ.る', 'は.える', '-ば.え'], solo: [] };
@@ -54,5 +54,37 @@ describe('checkWordReading', () => {
     expect(checkWordReading(ashita, '', words)).toBe('faux');
     expect(checkWordReading(ashita, 'アス', words)).toBe('autre-lecture');
     expect(checkWordReading(ashita, 'asu', words)).toBe('faux');
+  });
+});
+
+describe('hasKanji', () => {
+  it('détecte les kanji, pas les kana', () => {
+    expect(hasKanji('映画')).toBe(true);
+    expect(hasKanji('えい画')).toBe(true);
+    expect(hasKanji('えいが')).toBe(false);
+    expect(hasKanji('エイガ')).toBe(false);
+    expect(hasKanji('ヶ')).toBe(false);
+  });
+
+  it('une saisie avec kanji n’est jamais acceptée ni une autre lecture', () => {
+    expect(kanjiReadingAccepts(ei, '映')).toBe(false);
+    expect(checkWordReading(ashita, '明日', words)).toBe('faux');
+  });
+});
+
+describe('autre lecture : tout le contenu fourni', () => {
+  it('あす pour 明日 reste une autre lecture même sans autre mot que celui du contenu', () => {
+    expect(checkWordReading(ashita, 'あす', [asu])).toBe('autre-lecture');
+  });
+});
+
+describe('otherReadings', () => {
+  it('écarte la lecture saisie et nettoie points et traits d’union', () => {
+    expect(otherReadings(ei, 'うつる')).toEqual(['エイ', 'はえる', 'ばえ']);
+    expect(otherReadings(ei, 'えい')).toEqual(['うつる', 'はえる', 'ばえ']);
+  });
+  it('terminaison facultative : « うつ » et « うつる » écartent la même lecture', () => {
+    expect(otherReadings(ei, 'うつ')).not.toContain('うつる');
+    expect(otherReadings(hon, 'ほん')).toEqual(['もと']);
   });
 });
