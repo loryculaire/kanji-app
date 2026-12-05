@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { StrokeData } from '../../domain/types';
 import { createModelView, type ModelView } from './hanziAdapter';
 import { strokesLabel } from './labels';
+import { cssVar, cssVarAlpha } from '../theme';
 import './tracing.css';
 
 interface Item {
@@ -60,7 +61,7 @@ export function TracingCompare({ items, mode }: Props) {
           {items.map((it, i) => (
             <div className="compare-box" key={`model-${i}`}>
               <small>modèle · {strokesLabel(it.data.strokes.length)}</small>
-              <Model char={it.char} data={it.data} color="#1d2330" register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={cssVar('--ink')} register={registerFor(i)} />
             </div>
           ))}
         </div>
@@ -77,7 +78,7 @@ export function TracingCompare({ items, mode }: Props) {
             </div>
             <div className="compare-box">
               <small>modèle · {strokesLabel(total)}</small>
-              <Model char={it.char} data={it.data} color="#1d2330" register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={cssVar('--ink')} register={registerFor(i)} />
             </div>
           </div>
         ) : (
@@ -87,7 +88,7 @@ export function TracingCompare({ items, mode }: Props) {
                 toi · {strokesLabel(drawn)} · modèle · {strokesLabel(total)}
               </small>
               {img}
-              <Model char={it.char} data={it.data} color="rgba(179,57,47,.45)" register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={cssVarAlpha('--danger', 0.45)} register={registerFor(i)} />
             </div>
           </div>
         );

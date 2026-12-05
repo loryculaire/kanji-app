@@ -100,3 +100,17 @@ test('un simple appui coche toujours une seule case', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: '私', exact: true })).toBeChecked();
   await expect(page.getByText('1 kanji cochés')).toBeVisible();
 });
+
+test('réglage « Apparence » : le thème sombre s’applique et survit au rechargement', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  const fond = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(await fond()).toBe('rgb(244, 239, 228)');
+  await page.getByRole('radio', { name: 'Sombre', exact: true }).check();
+  expect(await fond()).toBe('rgb(25, 24, 22)');
+  await page.reload();
+  expect(await fond()).toBe('rgb(25, 24, 22)');
+  await expect(page.getByRole('radio', { name: 'Sombre', exact: true })).toBeChecked();
+  await page.getByRole('radio', { name: 'Clair', exact: true }).check();
+  expect(await fond()).toBe('rgb(244, 239, 228)');
+});

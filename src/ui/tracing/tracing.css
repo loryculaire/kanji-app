@@ -3,14 +3,14 @@
   width: min(88vw, 340px);
   height: min(88vw, 340px);
   margin: 0 auto;
-  border-radius: 14px;
+  border-radius: var(--radius);
   overflow: hidden;
   /* Le contour ne prend pas de place : la zone et le dessin partagent exactement le même repère. */
-  box-shadow: 0 0 0 1.5px #d9dde6;
-  background-color: #fff;
+  box-shadow: 0 0 0 1.5px var(--line);
+  background-color: var(--surface);
   background-image:
-    linear-gradient(to right, transparent calc(50% - 0.5px), #e8ebf1 calc(50% - 0.5px), #e8ebf1 calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    linear-gradient(to bottom, transparent calc(50% - 0.5px), #e8ebf1 calc(50% - 0.5px), #e8ebf1 calc(50% + 0.5px), transparent calc(50% + 0.5px));
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--line-soft) calc(50% - 0.5px), var(--line-soft) calc(50% + 0.5px), transparent calc(50% + 0.5px));
   /* Ni défilement, ni zoom, ni loupe, ni menu contextuel depuis la zone de tracé. */
   touch-action: none;
   -webkit-touch-callout: none;
@@ -34,7 +34,7 @@
 .tracing-status {
   text-align: center;
   font-size: 14px;
-  color: #6b7384;
+  color: var(--ink-3);
   min-height: 22px;
   margin: 8px 0 0;
 }
@@ -42,7 +42,7 @@
 .tracing-hint {
   text-align: center;
   font-size: 13px;
-  color: #b3392f;
+  color: var(--danger);
   min-height: 18px;
   margin: 2px 0;
 }
@@ -55,19 +55,19 @@
 
 .tracing-row button {
   flex: 1;
-  border: 1.5px solid #d9dde6;
-  background: #fff;
-  color: #1d2330;
-  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
   padding: 11px 4px;
   font: inherit;
   font-size: 14px;
 }
 
 .tracing-row button.primary {
-  background: #1d2330;
-  color: #fff;
-  border-color: #1d2330;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
   font-weight: 600;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .tracing-row button[aria-pressed='true'] {
-  border-color: #1d2330;
+  border-color: var(--ink);
   font-weight: 600;
 }
 
@@ -91,9 +91,9 @@
   position: relative;
   width: min(43vw, 165px);
   height: min(43vw, 165px);
-  background: #fff;
-  border: 1.5px solid #d9dde6;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 
@@ -115,7 +115,7 @@
   left: 6px;
   top: 4px;
   font-size: 11px;
-  color: #6b7384;
+  color: var(--ink-3);
   z-index: 2;
 }
 

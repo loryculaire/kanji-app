@@ -2,13 +2,14 @@
 // Il concentre aussi la robustesse aux gestes interrompus : voir docs/trace-blocage.md.
 import HanziWriter, { type QuizOptions } from 'hanzi-writer';
 import type { StrokeData } from '../../domain/types';
+import { cssVar } from '../theme';
 
 /** Marge interne du modèle, proportionnelle à la taille de la zone (14 px pour 340 px, comme le prototype). */
 export function paddingFor(size: number): number {
   return Math.round((size * 14) / 340);
 }
 
-const INK = '#1d2330';
+const ink = () => cssVar('--ink');
 
 export interface LiveQuizOptions {
   char: string;
@@ -97,11 +98,11 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     charDataLoader: () => o.data,
     showCharacter: false,
     showOutline: o.showOutline,
-    strokeColor: INK,
-    outlineColor: '#dfe3ea',
-    drawingColor: INK,
+    strokeColor: ink(),
+    outlineColor: cssVar('--line-soft'),
+    drawingColor: ink(),
     drawingWidth: Math.round((o.size * 22) / 340),
-    highlightColor: '#b3392f',
+    highlightColor: cssVar('--danger'),
     showHintAfterMisses: 3,
     highlightOnComplete: true,
   });

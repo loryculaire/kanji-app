@@ -3,6 +3,7 @@ import { parseLeniency, parseNewPerDay } from '../../domain/settingsInput';
 import { saveSettings } from '../../storage/repo';
 import type { Settings as SettingsValues } from '../../storage/db';
 import type { AppData } from '../useAppData';
+import { readTheme, saveTheme, type ThemeChoice } from '../theme';
 import { InstallHelp } from './InstallHelp';
 
 const fr = (n: number) => String(n).replace('.', ',');
@@ -12,6 +13,7 @@ export function Settings({ data }: { data: AppData }) {
   const latest = useRef(values);
   const [perDay, setPerDay] = useState(String(data.settings.newPerDay));
   const [leniency, setLeniency] = useState(fr(data.settings.leniency));
+  const [theme, setTheme] = useState<ThemeChoice>(readTheme);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
   const [perDayError, setPerDayError] = useState(false);
@@ -62,6 +64,30 @@ export function Settings({ data }: { data: AppData }) {
             Valeur refusée : entre un nombre entier entre 0 et 200. L’ancienne valeur est rétablie.
           </p>
         )}
+
+        <fieldset className="set-group">
+          <legend>Apparence</legend>
+          {(
+            [
+              ['auto', 'Automatique (comme le téléphone)'],
+              ['light', 'Clair'],
+              ['dark', 'Sombre'],
+            ] as const
+          ).map(([v, label]) => (
+            <label key={v} className="set-choice">
+              <input
+                type="radio"
+                name="theme"
+                checked={theme === v}
+                onChange={() => {
+                  setTheme(v);
+                  saveTheme(v);
+                }}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
 
         <fieldset className="set-group">
           <legend>Variante de tracé</legend>

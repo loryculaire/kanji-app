@@ -1,0 +1,111 @@
+/* Thème « cahier japonais » : papier, encre, indigo (藍) et vermillon (朱). Clair et sombre. */
+:root {
+  color-scheme: light;
+  --paper: #f4efe4;
+  --surface: #fbf8f1;
+  --surface-2: #ede6d6;
+  --ink: #23211d;
+  --ink-2: #4b463d;
+  --ink-3: #6a6356;
+  --muted: #8d8576;
+  --line: #cfc5af;
+  --line-soft: #e2dac8;
+  --accent: #2a4b7c;
+  --accent-soft: #e3e8ef;
+  --on-accent: #fbf8f1;
+  --danger: #b23a2a;
+  --ok: #2f6b45;
+  --warn: #a86a00;
+  --st-learn: #f3e3b8;
+  --st-known: #d6e6cb;
+  --radius: 6px;
+  --font-ui: -apple-system, system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-title: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Hiragino Mincho ProN', serif;
+  --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #191816;
+  --surface: #22201d;
+  --surface-2: #2c2a25;
+  --ink: #ece5d6;
+  --ink-2: #cbc3b2;
+  --ink-3: #a59d8c;
+  --muted: #7f786b;
+  --line: #4a463e;
+  --line-soft: #35322c;
+  --accent: #9db7e0;
+  --accent-soft: #29303d;
+  --on-accent: #14181f;
+  --danger: #e8806f;
+  --ok: #8bcb9f;
+  --warn: #e0b25a;
+  --st-learn: #4b3e1c;
+  --st-known: #25412d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #191816;
+    --surface: #22201d;
+    --surface-2: #2c2a25;
+    --ink: #ece5d6;
+    --ink-2: #cbc3b2;
+    --ink-3: #a59d8c;
+    --muted: #7f786b;
+    --line: #4a463e;
+    --line-soft: #35322c;
+    --accent: #9db7e0;
+    --accent-soft: #29303d;
+    --on-accent: #14181f;
+    --danger: #e8806f;
+    --ok: #8bcb9f;
+    --warn: #e0b25a;
+    --st-learn: #4b3e1c;
+    --st-known: #25412d;
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+body { min-height: 100dvh; }
+
+/* Titre d'écran : sérif, filet double comme une tête de page de cahier. */
+.screen h1 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding-bottom: 10px;
+  border-bottom: 3px double var(--line);
+}
+.screen h2,
+.level legend,
+.ex-choices legend { font-family: var(--font-title); }
+
+/* Les kanji et les mots japonais en grand : mincho, comme au pinceau. */
+.front-kanji,
+.front-word,
+.back-main,
+.kchar,
+.trace-word,
+.trace-kana-prompt { font-family: var(--font-kanji); }
+
+/* Case cochée : coin vermillon, comme un coup de tampon. */
+.kcell.on::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-style: solid;
+  border-width: 0 14px 14px 0;
+  border-color: transparent var(--danger) transparent transparent;
+}
+
+a { color: var(--accent); }
+::selection { background: var(--accent-soft); }

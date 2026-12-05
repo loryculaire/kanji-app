@@ -48,7 +48,7 @@ test('indice automatique après 3 erreurs sur le même trait', async ({ page }) 
     const w = window as unknown as { hintSeen: boolean };
     w.hintSeen = false;
     const check = () => {
-      for (const p of zone.querySelectorAll<SVGPathElement>('path[stroke="rgba(179,57,47,1)"]')) {
+      for (const p of zone.querySelectorAll<SVGPathElement>('path[stroke="rgba(178,58,42,1)"]')) {
         if (Number(p.style.opacity || 0) > 0) w.hintSeen = true;
       }
     };

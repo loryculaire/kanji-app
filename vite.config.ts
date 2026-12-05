@@ -56,8 +56,8 @@ export default defineConfig({
         start_url: '/kanji-app/',
         scope: '/kanji-app/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#ffffff',
+        background_color: '#f4efe4',
+        theme_color: '#f4efe4',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

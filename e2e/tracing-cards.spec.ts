@@ -249,7 +249,7 @@ test('la tolérance réglée est respectée', async ({ page }) => {
   await expect(etat(page)).toHaveText('Trait 2 / 4');
 });
 
-const contour = (page: Page) => page.getByTestId('zone-trace').locator('path[stroke="rgba(223,227,234,1)"]').first();
+const contour = (page: Page) => page.getByTestId('zone-trace').locator('path[stroke="rgba(226,218,200,1)"]').first();
 
 test('contour gris : masqué par défaut', async ({ page }) => {
   await ouvrirTrace(page, { kanji: ['日'], exercice: 'Écriture' });

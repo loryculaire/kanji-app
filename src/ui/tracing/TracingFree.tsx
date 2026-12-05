@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { strokesLabel } from './labels';
+import { cssVar } from '../theme';
 import './tracing.css';
 
 type Pt = [number, number];
@@ -34,7 +35,7 @@ export function TracingFree({ onValidated }: Props) {
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.lineWidth = width;
-      ctx.strokeStyle = ctx.fillStyle = '#1d2330';
+      ctx.strokeStyle = ctx.fillStyle = cssVar('--ink');
       const all = currentRef.current ? [...strokesRef.current, currentRef.current.points] : strokesRef.current;
       for (const s of all) {
         ctx.beginPath();
