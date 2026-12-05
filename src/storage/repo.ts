@@ -41,11 +41,13 @@ export async function introducedOn(day: string): Promise<CardId[]> {
 export function normalizeSettings(raw: unknown): Settings {
   const r = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
   const d = DEFAULT_SETTINGS;
-  const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
   return {
-    newPerDay: num(r.newPerDay, d.newPerDay),
+    newPerDay:
+      typeof r.newPerDay === 'number' && Number.isInteger(r.newPerDay) && r.newPerDay >= 0 && r.newPerDay <= 200
+        ? r.newPerDay
+        : d.newPerDay,
     tracingMode: r.tracingMode === 'live' || r.tracingMode === 'free' ? r.tracingMode : d.tracingMode,
-    leniency: num(r.leniency, d.leniency),
+    leniency: typeof r.leniency === 'number' && Number.isFinite(r.leniency) && r.leniency > 0 && r.leniency <= 3 ? r.leniency : d.leniency,
     showOutline: typeof r.showOutline === 'boolean' ? r.showOutline : d.showOutline,
     compareMode: r.compareMode === 'side' || r.compareMode === 'over' ? r.compareMode : d.compareMode,
   };

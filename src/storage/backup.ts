@@ -16,7 +16,7 @@ export interface BackupFile {
   settings: Settings;
 }
 
-export type BackupFailure = 'pas-une-sauvegarde' | 'version-trop-recente' | 'fichier-abime';
+export type BackupFailure = 'pas-une-sauvegarde' | 'version-trop-recente' | 'fichier-abime' | 'ecriture-impossible';
 
 export class BackupFormatError extends Error {
   constructor(public reason: BackupFailure) {
@@ -34,9 +34,8 @@ export function parseBackupText(text: string): unknown {
   }
 }
 
-export async function exportBackup(): Promise<BackupFile> {
+export async function exportBackup(now: Date = new Date()): Promise<BackupFile> {
   const db = getDb();
-  const now = new Date();
   const backup = await db.transaction('rw', db.selections, db.states, db.log, db.kv, async () => {
     const [selections, states, log, settings] = await Promise.all([
       db.selections.toArray(),
@@ -71,14 +70,22 @@ function validDate(v: unknown): boolean {
 function isSelection(v: unknown): v is Selection {
   return isObject(v) && isString(v.id) && isString(v.name) && Array.isArray(v.kanji) && v.kanji.every(isString);
 }
+function isFsrs(v: unknown): boolean {
+  if (!isObject(v) || !validDate(v.due)) return false;
+  if (typeof v.state !== 'number' || ![0, 1, 2, 3].includes(v.state)) return false;
+  for (const k of ['stability', 'difficulty', 'reps', 'lapses', 'elapsed_days', 'scheduled_days']) {
+    if (!isNumber(v[k])) return false;
+  }
+  if (v.learning_steps !== undefined && !isNumber(v.learning_steps)) return false;
+  return v.last_review === undefined || v.last_review === null || validDate(v.last_review);
+}
 function isState(v: unknown): v is CardState {
   return (
     isObject(v) &&
     isString(v.cardId) &&
     (v.introducedOn === null || isString(v.introducedOn)) &&
-    isNumber(v.exposures) &&
-    isObject(v.fsrs) &&
-    validDate(v.fsrs.due)
+    isNumber(v.exposures) && Number.isInteger(v.exposures) && v.exposures >= 0 &&
+    isFsrs(v.fsrs)
   );
 }
 function isLogLine(v: unknown): v is ReviewLog {
@@ -107,26 +114,37 @@ function validate(raw: unknown): BackupFile {
   ) {
     throw new BackupFormatError('fichier-abime');
   }
+  if (new Set(selections.map((x) => x.id)).size !== selections.length) throw new BackupFormatError('fichier-abime');
+  if (new Set(states.map((x) => x.cardId)).size !== states.length) throw new BackupFormatError('fichier-abime');
   return {
     app: BACKUP_APP,
     formatVersion: BACKUP_FORMAT_VERSION,
     exportedAt: isString(raw.exportedAt) ? raw.exportedAt : '',
-    selections,
-    states,
-    log,
+    selections: selections.map((x) => ({ id: x.id, name: x.name, kanji: [...x.kanji] })),
+    states: states.map((x) => ({
+      cardId: x.cardId, fsrs: x.fsrs, introducedOn: x.introducedOn, exposures: x.exposures,
+    })),
+    log: log.map((x) => ({ cardId: x.cardId, at: x.at, rating: x.rating, free: x.free, studyDay: x.studyDay })),
     settings: normalizeSettings(raw.settings),
   };
 }
 
 /** Remplace toutes les données par celles du fichier, en une seule transaction. */
-export async function importBackup(raw: unknown): Promise<void> {
+export async function importBackup(raw: unknown, now: Date = new Date()): Promise<void> {
   const b = validate(raw);
+  const exported = Date.parse(b.exportedAt);
+  const backupAt = Number.isFinite(exported) && exported <= now.getTime() ? exported : now.getTime();
   const db = getDb();
-  await db.transaction('rw', db.selections, db.states, db.log, db.kv, async () => {
-    await Promise.all([db.selections.clear(), db.states.clear(), db.log.clear()]);
-    await db.selections.bulkPut(b.selections);
-    await db.states.bulkPut(b.states);
-    await db.log.bulkAdd(b.log.map((line) => ({ ...line })));
-    await db.kv.put({ key: SETTINGS_KEY, value: b.settings });
-  });
+  try {
+    await db.transaction('rw', db.selections, db.states, db.log, db.kv, async () => {
+      await Promise.all([db.selections.clear(), db.states.clear(), db.log.clear()]);
+      await db.selections.bulkAdd(b.selections);
+      await db.states.bulkAdd(b.states);
+      await db.log.bulkAdd(b.log);
+      await db.kv.put({ key: SETTINGS_KEY, value: b.settings });
+      await db.kv.put({ key: LAST_BACKUP_KEY, value: backupAt });
+    });
+  } catch {
+    throw new BackupFormatError('ecriture-impossible');
+  }
 }

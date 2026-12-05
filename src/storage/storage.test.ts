@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { shouldRemindBackup } from '../domain/backupReminder';
 import { emptyCard } from '../domain/scheduler';
 import type { CardState } from '../domain/queue';
 import type { Selection } from '../domain/types';
@@ -115,12 +116,48 @@ describe('sauvegarde', () => {
     expect(at!).toBeGreaterThanOrEqual(before);
   });
 
-  it('une sauvegarde n’est pas écrasée par la date de dernière sauvegarde importée', async () => {
+  it('un import réussi date la dernière sauvegarde de exportedAt, ou de maintenant si illisible ou future', async () => {
+    const b = await valid();
+    const now = new Date(Date.UTC(2026, 6, 1));
+    await importBackup({ ...b, exportedAt: '2026-06-10T00:00:00.000Z' }, now);
+    expect(await lastBackupAt()).toBe(Date.UTC(2026, 5, 10));
+    await importBackup({ ...b, exportedAt: '2027-01-01T00:00:00.000Z' }, now);
+    expect(await lastBackupAt()).toBe(now.getTime());
+    await importBackup({ ...b, exportedAt: 'nimporte quoi' }, now);
+    expect(await lastBackupAt()).toBe(now.getTime());
+  });
+
+  it('restauration sur base vide : pas de rappel juste après', async () => {
+    const b = await valid();
+    await importBackup(b);
+    const { first, last } = await reviewBounds();
+    expect(shouldRemindBackup({ lastBackupAt: await lastBackupAt(), firstReviewAt: first, lastReviewAt: last, now: Date.now() })).toBe(false);
+  });
+
+  it('échec pendant la transaction d’import : ecriture-impossible, base intacte', async () => {
+    const b = await valid();
     await seed();
-    const backup = JSON.parse(JSON.stringify(await exportBackup()));
-    const at = await lastBackupAt();
-    await importBackup(backup);
-    expect(await lastBackupAt()).toBe(at);
+    const before = await snapshot();
+    const spy = vi.spyOn(getDb().log, 'bulkAdd').mockRejectedValue(new Error('disque plein'));
+    try {
+      const err = await importBackup(b).then(() => null, (e: unknown) => e);
+      expect(err).toBeInstanceOf(BackupFormatError);
+      expect((err as BackupFormatError).reason).toBe('ecriture-impossible');
+    } finally {
+      spy.mockRestore();
+    }
+    expect(await snapshot()).toEqual(before);
+  });
+
+  it('les champs inconnus (dont id des lignes de journal) ne sont pas recopiés', async () => {
+    const b = await valid();
+    b.log = b.log.map((l: object) => ({ ...l, id: 1, extra: 'x' }));
+    b.selections = b.selections.map((x: object) => ({ ...x, extra: 'x' }));
+    await importBackup(b);
+    const rows = await getDb().log.toArray();
+    expect(rows.map((r) => r.id)).toEqual([1, 2]);
+    expect(rows.every((r) => !('extra' in r))).toBe(true);
+    expect((await listSelections())[0]).not.toHaveProperty('extra');
   });
 
   const expectRejected = async (raw: unknown, reason: BackupFormatError['reason']) => {
@@ -164,7 +201,8 @@ describe('sauvegarde', () => {
     const before = await snapshot();
     const text = JSON.stringify(await exportBackup());
     expect(() => parseBackupText(text.slice(0, text.length - 20))).toThrow(BackupFormatError);
-    try { parseBackupText(text.slice(0, 30)); } catch (e) { expect((e as BackupFormatError).reason).toBe('fichier-abime'); }
+    expect.assertions(4);
+    expect(() => parseBackupText(text.slice(0, 30))).toThrow(expect.objectContaining({ reason: 'fichier-abime' }));
     expect(parseBackupText(text)).toEqual(JSON.parse(text));
     expect(await snapshot()).toEqual(before);
   });
@@ -178,6 +216,14 @@ describe('sauvegarde', () => {
     await expectRejected({ ...b, log: [{ cardId: 'a', at: 'x', rating: 'good', free: false, studyDay: 'd' }] }, 'fichier-abime');
     await expectRejected({ ...b, log: [{ cardId: 'a', at: 1, rating: 'nul', free: false, studyDay: 'd' }] }, 'fichier-abime');
     await expectRejected({ ...b, settings: 'x' }, 'fichier-abime');
+    const s0 = b.states[0];
+    await expectRejected({ ...b, states: [{ ...s0, fsrs: { due: s0.fsrs.due } }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [{ ...s0, fsrs: { ...s0.fsrs, stability: 'x' } }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [{ ...s0, fsrs: { ...s0.fsrs, state: 9 } }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [{ ...s0, fsrs: { ...s0.fsrs, last_review: 'zz' } }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [{ ...s0, exposures: -1 }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [s0, s0] }, 'fichier-abime');
+    await expectRejected({ ...b, selections: [b.selections[0], b.selections[0]] }, 'fichier-abime');
   });
 
   it('un état pour une carte inconnue du contenu est restauré tel quel', async () => {
@@ -193,6 +239,10 @@ describe('sauvegarde', () => {
     const b = await valid();
     await importBackup({ ...b, settings: { newPerDay: 3, zzz: 1, leniency: 'x' } });
     expect(await getSettings()).toEqual({ ...DEFAULT_SETTINGS, newPerDay: 3 });
+    await importBackup({ ...b, settings: { newPerDay: -1, leniency: 0, tracingMode: 'zzz' } });
+    expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
+    for (const newPerDay of [-1, 1e9, 1.5]) await getDb().kv.put({ key: 'settings', value: { newPerDay } }), expect((await getSettings()).newPerDay).toBe(20);
+    for (const leniency of [0, -1, 4]) await getDb().kv.put({ key: 'settings', value: { leniency } }), expect((await getSettings()).leniency).toBe(1.3);
     await importBackup({ ...b, settings: undefined });
     expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
   });
