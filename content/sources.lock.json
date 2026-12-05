@@ -1,0 +1,21 @@
+{
+  "kanji": {
+    "repo": "davidluzgouveia/kanji-data",
+    "commit": "00fd7079c3890f430759536f91aa5e854ec0ca4f",
+    "files": {
+      "kanji.json": "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/00fd7079c3890f430759536f91aa5e854ec0ca4f/kanji.json"
+    }
+  },
+  "vocabulary": {
+    "repo": "jamsinclair/open-anki-jlpt-decks",
+    "commit": "1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0",
+    "files": {
+      "n5.csv": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0/src/n5.csv",
+      "n4.csv": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0/src/n4.csv",
+      "n3.csv": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0/src/n3.csv",
+      "n2.csv": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0/src/n2.csv",
+      "n1.csv": "https://raw.githubusercontent.com/jamsinclair/open-anki-jlpt-decks/1ad66734417aca9dbcca6b2d5ee440cb13ab3ba0/src/n1.csv"
+    }
+  },
+  "strokes": "npm:hanzi-writer-data-jp@0.0.1 (devDependency)"
+}

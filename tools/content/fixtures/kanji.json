@@ -1,0 +1,10 @@
+{
+  "日": { "jlpt_new": 5, "meanings": ["Day", "Sun"], "readings_on": ["にち", "じつ"], "readings_kun": ["ひ", "-び"] },
+  "本": { "jlpt_new": 5, "meanings": ["Book", "Origin"], "readings_on": ["ほん"], "readings_kun": ["もと"] },
+  "食": { "jlpt_new": 5, "meanings": ["Eat"], "readings_on": ["しょく"], "readings_kun": ["く.う", "た.べる"] },
+  "明": { "jlpt_new": 5, "meanings": ["Bright"], "readings_on": ["めい"], "readings_kun": ["あ.かり"] },
+  "映": { "jlpt_new": 4, "meanings": ["Reflect", "Projection"], "readings_on": ["えい"], "readings_kun": ["うつ.る"] },
+  "画": { "jlpt_new": 4, "meanings": ["Picture"], "readings_on": ["が", "かく"], "readings_kun": [] },
+  "遊": { "jlpt_new": 3, "meanings": ["Play"], "readings_on": ["ゆう"], "readings_kun": ["あそ.ぶ"] },
+  "亜": { "jlpt_new": null, "meanings": ["Asia"], "readings_on": ["あ"], "readings_kun": [] }
+}
