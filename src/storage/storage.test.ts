@@ -1,0 +1,209 @@
+import 'fake-indexeddb/auto';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { emptyCard } from '../domain/scheduler';
+import type { CardState } from '../domain/queue';
+import type { Selection } from '../domain/types';
+import { DEFAULT_SETTINGS, getDb, resetDb, type ReviewLog, type Settings } from './db';
+import {
+  allStates, deleteSelection, getSettings, introducedOn, lastBackupAt, listSelections,
+  requestPersistence, reviewBounds, saveSelection, saveSettings, saveState,
+} from './repo';
+import { BackupFormatError, exportBackup, importBackup, parseBackupText } from './backup';
+
+const T0 = Date.UTC(2026, 5, 1, 10);
+const state = (cardId: string, introducedOn: string | null = '2026-06-01'): CardState => ({
+  cardId, fsrs: emptyCard(new Date(T0)), introducedOn, exposures: 1,
+});
+const log = (cardId: string, at = T0, studyDay = '2026-06-01'): ReviewLog => ({
+  cardId, at, rating: 'good', free: false, studyDay,
+});
+const sel = (id: string): Selection => ({ id, name: `Sél ${id}`, kanji: ['映', '画'] });
+
+async function seed() {
+  await saveSelection(sel('a'));
+  await saveState(state('映#ecriture'), log('映#ecriture'));
+  await saveState(state('画#lecture'), log('画#lecture', T0 + 1000));
+  await saveSettings({ ...DEFAULT_SETTINGS, newPerDay: 7, showOutline: true });
+}
+const snapshot = async () => ({
+  selections: await listSelections(),
+  states: [...(await allStates()).values()].sort((a, b) => a.cardId.localeCompare(b.cardId)),
+  log: await getDb().log.orderBy('id').toArray(),
+  settings: await getSettings(),
+});
+
+beforeEach(async () => {
+  await resetDb();
+});
+
+describe('repo', () => {
+  it('supprimer une sélection ne supprime aucun état de carte', async () => {
+    await seed();
+    await deleteSelection('a');
+    expect(await listSelections()).toEqual([]);
+    expect((await allStates()).size).toBe(2);
+  });
+
+  it('saveState écrit l’état et la ligne de journal', async () => {
+    await saveState(state('映#ecriture'), log('映#ecriture'));
+    expect((await allStates()).get('映#ecriture')?.exposures).toBe(1);
+    expect(await getDb().log.count()).toBe(1);
+  });
+
+  it('saveState est atomique : si le journal échoue, l’état n’est pas écrit', async () => {
+    // une fonction n'est pas clonable : l'écriture du journal échoue après celle de l'état
+    const withFn = { ...log('x#lecture'), cardId: () => 1 } as unknown as ReviewLog;
+    await expect(saveState(state('x#lecture'), withFn)).rejects.toBeTruthy();
+    expect((await allStates()).size).toBe(0);
+  });
+
+  it('introducedOn renvoie les cartes introduites ce jour-là', async () => {
+    await saveState(state('a#lecture', '2026-06-01'), log('a#lecture'));
+    await saveState(state('b#lecture', '2026-06-02'), log('b#lecture'));
+    await saveState(state('c#lecture', null), log('c#lecture'));
+    expect(await introducedOn('2026-06-01')).toEqual(['a#lecture']);
+    expect(await introducedOn('2026-06-03')).toEqual([]);
+  });
+
+  it('getSettings renvoie les défauts, complétés par le stockage', async () => {
+    expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
+    expect(DEFAULT_SETTINGS).toEqual({ newPerDay: 20, tracingMode: 'live', leniency: 1.3, showOutline: false, compareMode: 'side' });
+    await getDb().kv.put({ key: 'settings', value: { newPerDay: 5 } });
+    expect(await getSettings()).toEqual({ ...DEFAULT_SETTINGS, newPerDay: 5 });
+    const s: Settings = { ...DEFAULT_SETTINGS, tracingMode: 'free', compareMode: 'over' };
+    await saveSettings(s);
+    expect(await getSettings()).toEqual(s);
+  });
+
+  it('reviewBounds donne la première et la dernière révision', async () => {
+    expect(await reviewBounds()).toEqual({ first: null, last: null });
+    await saveState(state('a#lecture'), log('a#lecture', T0 + 500));
+    await saveState(state('b#lecture'), log('b#lecture', T0));
+    await saveState(state('c#lecture'), log('c#lecture', T0 + 9000));
+    expect(await reviewBounds()).toEqual({ first: T0, last: T0 + 9000 });
+  });
+
+  it('requestPersistence renvoie false sans API de stockage', async () => {
+    expect(await requestPersistence()).toBe(false);
+  });
+});
+
+describe('sauvegarde', () => {
+  it('aller-retour : export, base vidée, import : données identiques', async () => {
+    await seed();
+    const before = await snapshot();
+    const backup = JSON.parse(JSON.stringify(await exportBackup()));
+    expect(backup.app).toBe('app-kanji');
+    expect(backup.formatVersion).toBe(1);
+    await resetDb();
+    expect((await allStates()).size).toBe(0);
+    await importBackup(backup);
+    const after = await snapshot();
+    const ser = (x: unknown) => JSON.parse(JSON.stringify(x));
+    expect(ser(after.selections)).toEqual(ser(before.selections));
+    expect(ser(after.states)).toEqual(ser(before.states));
+    expect(ser(after.log.map(({ id: _id, ...l }) => l))).toEqual(ser(before.log.map(({ id: _id, ...l }) => l)));
+    expect(after.settings).toEqual(before.settings);
+  });
+
+  it('exportBackup enregistre la date de dernière sauvegarde', async () => {
+    expect(await lastBackupAt()).toBeNull();
+    const before = Date.now();
+    await exportBackup();
+    const at = await lastBackupAt();
+    expect(at).not.toBeNull();
+    expect(at!).toBeGreaterThanOrEqual(before);
+  });
+
+  it('une sauvegarde n’est pas écrasée par la date de dernière sauvegarde importée', async () => {
+    await seed();
+    const backup = JSON.parse(JSON.stringify(await exportBackup()));
+    const at = await lastBackupAt();
+    await importBackup(backup);
+    expect(await lastBackupAt()).toBe(at);
+  });
+
+  const expectRejected = async (raw: unknown, reason: BackupFormatError['reason']) => {
+    await seed();
+    const before = await snapshot();
+    const err = await importBackup(raw).then(() => null, (e: unknown) => e);
+    expect(err).toBeInstanceOf(BackupFormatError);
+    expect((err as BackupFormatError).reason).toBe(reason);
+    expect(await snapshot()).toEqual(before);
+  };
+  const valid = async () => {
+    await seed();
+    const b = JSON.parse(JSON.stringify(await exportBackup()));
+    await resetDb();
+    return b;
+  };
+
+  it('autre app : pas-une-sauvegarde, données intactes', async () => {
+    await expectRejected({ app: 'autre' }, 'pas-une-sauvegarde');
+  });
+
+  it('entrées qui ne sont pas des objets : pas-une-sauvegarde', async () => {
+    for (const raw of [null, undefined, 'texte', 42, [], true]) await expectRejected(raw, 'pas-une-sauvegarde');
+  });
+
+  it('version de format supérieure : version-trop-recente, données intactes', async () => {
+    await expectRejected({ app: 'app-kanji', formatVersion: 2, selections: [], states: [], log: [], settings: {} }, 'version-trop-recente');
+  });
+
+  it('states non-tableau : fichier-abime, données intactes', async () => {
+    await expectRejected({ app: 'app-kanji', formatVersion: 1, selections: [], states: {}, log: [], settings: {} }, 'fichier-abime');
+  });
+
+  it('objet partiel ou formatVersion absente : fichier-abime', async () => {
+    await expectRejected({ app: 'app-kanji' }, 'fichier-abime');
+    await expectRejected({ app: 'app-kanji', formatVersion: 'x', selections: [], states: [], log: [], settings: {} }, 'fichier-abime');
+  });
+
+  it('JSON tronqué : fichier-abime, données intactes', async () => {
+    await seed();
+    const before = await snapshot();
+    const text = JSON.stringify(await exportBackup());
+    expect(() => parseBackupText(text.slice(0, text.length - 20))).toThrow(BackupFormatError);
+    try { parseBackupText(text.slice(0, 30)); } catch (e) { expect((e as BackupFormatError).reason).toBe('fichier-abime'); }
+    expect(parseBackupText(text)).toEqual(JSON.parse(text));
+    expect(await snapshot()).toEqual(before);
+  });
+
+  it('éléments mal formés : fichier-abime, données intactes', async () => {
+    const b = await valid();
+    await expectRejected({ ...b, selections: [{ id: 'a', name: 3, kanji: [] }] }, 'fichier-abime');
+    await expectRejected({ ...b, selections: [{ id: 'a', name: 'n', kanji: [1] }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [{ cardId: 'a#lecture' }] }, 'fichier-abime');
+    await expectRejected({ ...b, states: [null] }, 'fichier-abime');
+    await expectRejected({ ...b, log: [{ cardId: 'a', at: 'x', rating: 'good', free: false, studyDay: 'd' }] }, 'fichier-abime');
+    await expectRejected({ ...b, log: [{ cardId: 'a', at: 1, rating: 'nul', free: false, studyDay: 'd' }] }, 'fichier-abime');
+    await expectRejected({ ...b, settings: 'x' }, 'fichier-abime');
+  });
+
+  it('un état pour une carte inconnue du contenu est restauré tel quel', async () => {
+    const b = await valid();
+    const odd = JSON.parse(JSON.stringify(state('inconnu|いない#lecture', '2026-05-01')));
+    b.states.push(odd);
+    await importBackup(b);
+    const got = (await allStates()).get('inconnu|いない#lecture');
+    expect(JSON.parse(JSON.stringify(got))).toEqual(odd);
+  });
+
+  it('réglages manquants ou inconnus ramenés aux défauts, sans erreur', async () => {
+    const b = await valid();
+    await importBackup({ ...b, settings: { newPerDay: 3, zzz: 1, leniency: 'x' } });
+    expect(await getSettings()).toEqual({ ...DEFAULT_SETTINGS, newPerDay: 3 });
+    await importBackup({ ...b, settings: undefined });
+    expect(await getSettings()).toEqual(DEFAULT_SETTINGS);
+  });
+
+  it('l’import remplace tout, sans fusion', async () => {
+    const b = await valid();
+    await saveSelection(sel('zzz'));
+    await saveState(state('autre#lecture'), log('autre#lecture'));
+    await importBackup(b);
+    expect((await listSelections()).map((s) => s.id)).toEqual(['a']);
+    expect((await allStates()).has('autre#lecture')).toBe(false);
+    expect(await getDb().log.count()).toBe(2);
+  });
+});
