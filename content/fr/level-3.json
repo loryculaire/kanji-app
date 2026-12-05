@@ -416,7 +416,13 @@
     "馬": ["cheval"],
     "馴": ["s'habituer", "apprivoisé", "expérimenté"],
     "髪": ["cheveux", "chevelure"],
-    "鳴": ["chanter (oiseau)", "crier", "sonner"]
+    "鳴": ["chanter (oiseau)", "crier", "sonner"],
+    "低": ["bas", "abaisser"],
+    "区": ["arrondissement", "section", "diviser"],
+    "寺": ["temple bouddhiste"],
+    "短": ["court", "défaut"],
+    "貝": ["coquillage"],
+    "門": ["portail", "porte"]
   },
   "words": {
     "作法|さほう": ["bonnes manières", "étiquette", "savoir-vivre"],
@@ -1465,6 +1471,10 @@
     "世|よ": ["monde", "société", "époque"],
     "良い|よい": ["bon", "bien"],
     "予想|よそう": ["prévision", "attente"],
-    "表示|ひょうじ": ["affichage", "indication"]
+    "表示|ひょうじ": ["affichage", "indication"],
+    "貝|かい": ["coquillage"],
+    "区別|くべつ": ["distinction", "différencier"],
+    "最低|さいてい": ["le plus bas", "le pire", "minimum"],
+    "地区|ちく": ["secteur", "zone", "district"]
   }
 }

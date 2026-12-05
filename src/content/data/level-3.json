@@ -337,6 +337,23 @@
    ]
   },
   {
+   "id": "低",
+   "level": 3,
+   "fr": [
+    "bas",
+    "abaisser"
+   ],
+   "on": [
+    "テイ"
+   ],
+   "kun": [
+    "ひく.い",
+    "ひく.める",
+    "ひく.まる"
+   ],
+   "solo": []
+  },
+  {
    "id": "余",
    "level": 3,
    "fr": [
@@ -1176,6 +1193,30 @@
     "け.する"
    ],
    "solo": []
+  },
+  {
+   "id": "区",
+   "level": 3,
+   "fr": [
+    "arrondissement",
+    "section",
+    "diviser"
+   ],
+   "on": [
+    "ク",
+    "オウ",
+    "コウ"
+   ],
+   "kun": [],
+   "solo": [
+    {
+     "kana": "く",
+     "fr": [
+      "arrondissement",
+      "quartier"
+     ]
+    }
+   ]
   },
   {
    "id": "単",
@@ -2386,6 +2427,27 @@
    ],
    "kun": [],
    "solo": []
+  },
+  {
+   "id": "寺",
+   "level": 3,
+   "fr": [
+    "temple bouddhiste"
+   ],
+   "on": [
+    "ジ"
+   ],
+   "kun": [
+    "てら"
+   ],
+   "solo": [
+    {
+     "kana": "てら",
+     "fr": [
+      "temple bouddhiste"
+     ]
+    }
+   ]
   },
   {
    "id": "対",
@@ -5568,6 +5630,21 @@
    "solo": []
   },
   {
+   "id": "短",
+   "level": 3,
+   "fr": [
+    "court",
+    "défaut"
+   ],
+   "on": [
+    "タン"
+   ],
+   "kun": [
+    "みじか.い"
+   ],
+   "solo": []
+  },
+  {
    "id": "石",
    "level": 3,
    "fr": [
@@ -7228,6 +7305,27 @@
    "solo": []
   },
   {
+   "id": "貝",
+   "level": 3,
+   "fr": [
+    "coquillage"
+   ],
+   "on": [
+    "バイ"
+   ],
+   "kun": [
+    "かい"
+   ],
+   "solo": [
+    {
+     "kana": "かい",
+     "fr": [
+      "coquillage"
+     ]
+    }
+   ]
+  },
+  {
    "id": "負",
    "level": 3,
    "fr": [
@@ -7905,6 +8003,30 @@
       "casserole",
       "marmite",
       "fondue japonaise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "門",
+   "level": 3,
+   "fr": [
+    "portail",
+    "porte"
+   ],
+   "on": [
+    "モン"
+   ],
+   "kun": [
+    "かど",
+    "と"
+   ],
+   "solo": [
+    {
+     "kana": "もん",
+     "fr": [
+      "portail",
+      "porte"
      ]
     }
    ]
@@ -13457,6 +13579,20 @@
    ]
   },
   {
+   "id": "区別|くべつ",
+   "written": "区別",
+   "kana": "くべつ",
+   "level": 3,
+   "fr": [
+    "distinction",
+    "différencier"
+   ],
+   "kanji": [
+    "区",
+    "別"
+   ]
+  },
+  {
    "id": "組合|くみあい",
    "written": "組合",
    "kana": "くみあい",
@@ -14428,6 +14564,21 @@
    "kanji": [
     "最",
     "中"
+   ]
+  },
+  {
+   "id": "最低|さいてい",
+   "written": "最低",
+   "kana": "さいてい",
+   "level": 3,
+   "fr": [
+    "le plus bas",
+    "le pire",
+    "minimum"
+   ],
+   "kanji": [
+    "最",
+    "低"
    ]
   },
   {
@@ -17102,6 +17253,21 @@
    "kanji": [
     "地",
     "球"
+   ]
+  },
+  {
+   "id": "地区|ちく",
+   "written": "地区",
+   "kana": "ちく",
+   "level": 3,
+   "fr": [
+    "secteur",
+    "zone",
+    "district"
+   ],
+   "kanji": [
+    "地",
+    "区"
    ]
   },
   {

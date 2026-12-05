@@ -544,6 +544,9 @@
     "若い|わかい": ["jeune"],
     "忘れる|わすれる": ["oublier"],
     "渡す|わたす": ["remettre", "passer à qqn", "faire traverser"],
-    "渡る|わたる": ["traverser"]
+    "渡る|わたる": ["traverser"],
+    "低い|ひくい": ["bas", "petit (taille)"],
+    "短い|みじかい": ["court"],
+    "門|もん": ["portail", "porte"]
   }
 }
