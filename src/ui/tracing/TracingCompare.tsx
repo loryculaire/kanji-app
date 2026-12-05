@@ -1,0 +1,89 @@
+import { useEffect, useRef } from 'react';
+import type { StrokeData } from '../../domain/types';
+import { createModelView, type ModelView } from './hanziAdapter';
+import './tracing.css';
+
+interface Item {
+  char: string;
+  data: StrokeData;
+  drawing: string;
+  strokeCount: number;
+}
+
+interface Props {
+  items: Item[];
+  mode: 'side' | 'over';
+}
+
+const strokesLabel = (n: number) => `${n} trait${n > 1 ? 's' : ''}`;
+
+function Model({ char, data, color, register }: { char: string; data: StrokeData; color: string; register: (v: ModelView | null) => void }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host = hostRef.current!;
+    const view = createModelView(host, char, data, { size: host.clientWidth, color });
+    register(view);
+    return () => {
+      register(null);
+      view.destroy();
+    };
+  }, [char, data, color, register]);
+  return <div ref={hostRef} className="compare-model" />;
+}
+
+/** Dessins de l'utilisateur face au modèle, côte à côte ou superposés, avec l'ordre des traits rejouable. */
+export function TracingCompare({ items, mode }: Props) {
+  const views = useRef(new Map<number, ModelView>());
+  const registers = useRef(new Map<number, (v: ModelView | null) => void>());
+  const registerFor = (i: number) => {
+    let r = registers.current.get(i);
+    if (!r) {
+      r = (v) => (v ? views.current.set(i, v) : views.current.delete(i));
+      registers.current.set(i, r);
+    }
+    return r;
+  };
+
+  const animate = async () => {
+    for (let i = 0; i < items.length; i++) {
+      const v = views.current.get(i);
+      if (v) await v.animate();
+    }
+  };
+
+  return (
+    <div className="compare" data-testid="comparaison" data-mode={mode}>
+      {items.map((it, i) => {
+        const total = it.data.strokes.length;
+        const img = <img src={it.drawing} alt={`Ton tracé de ${it.char}`} />;
+        return mode === 'side' ? (
+          <div className="compare-pair" key={`side-${i}`}>
+            <div className="compare-box">
+              <small>toi · {strokesLabel(it.strokeCount)}</small>
+              {img}
+            </div>
+            <div className="compare-box">
+              <small>modèle · {strokesLabel(total)}</small>
+              <Model char={it.char} data={it.data} color="#1d2330" register={registerFor(i)} />
+            </div>
+          </div>
+        ) : (
+          <div className="compare-pair" key={`over-${i}`}>
+            <div className="compare-box big">
+              <small>
+                toi · {strokesLabel(it.strokeCount)} · modèle · {strokesLabel(total)}
+              </small>
+              {img}
+              <Model char={it.char} data={it.data} color="rgba(179,57,47,.45)" register={registerFor(i)} />
+            </div>
+          </div>
+        );
+      })}
+      <div className="tracing-row">
+        <button type="button" onClick={() => void animate()}>
+          Ordre des traits
+        </button>
+      </div>
+    </div>
+  );
+}
