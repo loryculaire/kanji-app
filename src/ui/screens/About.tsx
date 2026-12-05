@@ -20,6 +20,31 @@ function Links({ items }: { items: [label: string, href: string][] }) {
   );
 }
 
+/** Textes de licence fournis avec l'app (public/licences/, précachés : lisibles hors ligne). */
+const licence = (file: string) => `${import.meta.env.BASE_URL}licences/${file}`;
+
+/** Liens vers des fichiers de l'app : ouverts dans l'app, sans réseau. */
+function LocalLinks({ items }: { items: [label: string, file: string][] }) {
+  return (
+    <ul className="links">
+      {items.map(([label, file]) => (
+        <li key={file}>
+          <a href={licence(file)}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const LIBRARIES: [name: string, version: string, licence: string, notice: string][] = [
+  ['React (react, react-dom, scheduler)', '19.3.1', 'MIT', 'Copyright (c) Meta Platforms, Inc. and affiliates.'],
+  ['Dexie.js', '4.4.7', 'Apache-2.0', 'Copyright (c) 2014-2017 David Fahlander'],
+  ['ts-fsrs', '5.4.2', 'MIT', 'Copyright (c) 2026 Open Spaced Repetition'],
+  ['Hanzi Writer', '3.7.3', 'MIT', 'Copyright (c) 2014 David Chanin'],
+  ['Workbox (workbox-window, -core, -precaching, -routing, -strategies)', '7.4.1', 'MIT', 'Copyright 2018 Google LLC'],
+  ['Vite (module de préchargement)', '8.4.1', 'MIT', 'Copyright (c) 2019-present, VoidZero Inc. and Vite contributors'],
+];
+
 /** Sources du contenu, leurs auteurs publics et leurs licences. Même texte dans NOTICE.md à la racine du dépôt. */
 export function About() {
   return (
@@ -28,7 +53,8 @@ export function About() {
       <section className="sec">
         <p>
           Le contenu de l’app (kanji, lectures, mots, niveaux, tracés) est fabriqué à partir des sources libres
-          ci-dessous. Les liens s’ouvrent hors de l’app et ne sont jamais chargés automatiquement.
+          ci-dessous. Les liens vers des sites s’ouvrent hors de l’app et ne sont jamais chargés automatiquement ;
+          les textes de licence fournis avec l’app s’ouvrent dans l’app, même sans réseau.
         </p>
 
         <article className="licence">
@@ -95,25 +121,41 @@ export function About() {
         <article className="licence">
           <h3>animCJK et hanzi-writer-data-jp</h3>
           <p>
-            Tracés des kanji : données hanzi-writer-data-jp (version {strokesVersion}), dérivées d’animCJK et du
-            projet Make Me A Hanzi, eux-mêmes extraits de polices d’Arphic Technology. Licences : Arphic Public
-            License (données d’origine) et GNU Lesser General Public License version 3 ou ultérieure (données
-            d’animCJK).
+            Tracés des kanji : données hanzi-writer-data-jp (version {strokesVersion}), dérivées d’animCJK
+            (Copyright 2016-2019 Francois Mizessyn) et du projet Make Me A Hanzi, eux-mêmes extraits des polices
+            Arphic PL KaitiM GB et Arphic PL UKai (Copyright 1999 Arphic Technology Co., Ltd.). Licences : Arphic
+            Public License (données issues des polices) et GNU Lesser General Public License version 3 ou
+            ultérieure (données d’animCJK).
           </p>
+          <p>
+            Les données ont été modifiées : pour chaque kanji chargé, seuls les tracés et leurs lignes médianes
+            sont gardés, regroupés par niveau JLPT.
+          </p>
+          <LocalLinks
+            items={[
+              ['Texte de l’Arphic Public License', 'ARPHICPL.TXT'],
+              ['Texte de la LGPL', 'LGPL.txt'],
+              ['Notice d’animCJK', 'COPYING.txt'],
+            ]}
+          />
           <Links
             items={[
               ['animCJK (dépôt)', 'https://github.com/parsimonhi/animCJK'],
               ['hanzi-writer-data-jp (dépôt)', 'https://github.com/chanind/hanzi-writer-data-jp'],
-              [
-                'Texte de l’Arphic Public License',
-                'https://raw.githubusercontent.com/chanind/hanzi-writer-data-jp/master/licenses/ARPHICPL.TXT',
-              ],
-              [
-                'Texte de la LGPL',
-                'https://raw.githubusercontent.com/chanind/hanzi-writer-data-jp/master/licenses/LGPL.txt',
-              ],
             ]}
           />
+        </article>
+
+        <article className="licence" data-testid="bibliotheques">
+          <h3>Bibliothèques incluses dans l’app</h3>
+          <ul className="libs">
+            {LIBRARIES.map(([name, version, lic, notice]) => (
+              <li key={name}>
+                {name} {version} : licence {lic}. {notice}
+              </li>
+            ))}
+          </ul>
+          <LocalLinks items={[['Textes des licences des bibliothèques', 'bibliotheques.txt']]} />
         </article>
 
         <p className="note">

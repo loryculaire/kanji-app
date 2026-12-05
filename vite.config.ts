@@ -42,7 +42,7 @@ export default defineConfig({
       registerType: 'prompt',
       workbox: {
         // Tout le build est précaché à la première visite (contenu et tracés de chaque niveau compris).
-        globPatterns: ['**/*.{js,css,html,png,svg,json,woff2,ico,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,json,woff2,ico,webmanifest,txt,TXT}'],
         // Au-delà, Workbox ignorerait le fichier (simple avertissement) : marge pour les tracés des niveaux à venir.
         maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
         // La nouvelle version attend : elle n'est activée qu'à l'accueil ou au lancement suivant (src/ui/updates.ts).

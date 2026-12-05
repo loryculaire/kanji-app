@@ -10,7 +10,8 @@
     "test": "vitest run --passWithNoTests",
     "e2e": "playwright test",
     "content:fetch": "tsx tools/content/fetch.ts",
-    "content:build": "tsx tools/content/build.ts"
+    "content:build": "tsx tools/content/build.ts",
+    "licences:build": "tsx tools/licences/notices.ts"
   },
   "dependencies": {
     "dexie": "4.4.7",
