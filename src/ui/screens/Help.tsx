@@ -141,6 +141,42 @@ export function Help({ newPerDay }: { newPerDay: number }) {
           Ajoute l’app à l’écran d’accueil de ton téléphone pour l’ouvrir comme une vraie application : les étapes sont
           dans les Réglages.
         </p>
+        <p className="note">
+          Personne d’autre ne voit tes sélections ni ta progression. Seuls l’app elle-même et son contenu (kanji, mots,
+          traductions) sont les mêmes pour tout le monde.
+        </p>
+      </section>
+
+      <section className="sec">
+        <h2>Sauvegarder et restaurer</h2>
+        <p>
+          « Sauvegarder » crée un fichier avec tes sélections, l’état de chaque carte, l’historique de tes réponses et
+          tes réglages. Il ne contient ni l’app ni les kanji : seulement ce qui est à toi.
+        </p>
+        <ul>
+          <li>
+            <b>Quand sauvegarder</b> : de temps en temps, et surtout avant de changer de téléphone, d’effacer les
+            données du navigateur ou d’installer l’app sur l’écran d’accueil d’un iPhone (elle y a un stockage séparé de
+            Safari).
+          </li>
+          <li>
+            <b>Restaurer remplace tout</b> : tu reviens à l’état du jour de la sauvegarde. Ce que tu as fait depuis est
+            effacé, les deux ne sont pas fusionnés.
+          </li>
+          <li>
+            <b>Après une mise à jour de l’app</b> : une ancienne sauvegarde se recharge sans problème, et une mise à
+            jour seule n’efface rien. Si l’écriture ou la lecture d’un mot a été corrigée entre-temps, ce mot repart
+            comme nouveau ; les kanji et les autres mots gardent leur progression.
+          </li>
+          <li>
+            <b>D’un appareil à l’autre</b> : rien ne se synchronise tout seul. Sauvegarde sur l’un, restaure sur
+            l’autre. Le choix clair ou sombre n’est pas dans le fichier : il est à refaire.
+          </li>
+          <li>
+            <b>Ce fichier est personnel</b> : quelqu’un qui le restaure chez lui récupère tes sélections et ta
+            progression.
+          </li>
+        </ul>
       </section>
 
       <p className="home-links">

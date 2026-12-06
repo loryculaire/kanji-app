@@ -16,10 +16,11 @@ test('accueil vide : mot de bienvenue, qui disparaît à la première sélection
 test('écran d’aide : accessible depuis l’accueil, explique exercices, calendrier et notes', async ({ page }) => {
   await ouvrirAccueil(page);
   await page.getByRole('link', { name: 'Aide', exact: true }).click();
-  for (const titre of ['Les sélections', 'Les exercices', 'Les notes', 'Tes données']) {
+  for (const titre of ['Les sélections', 'Les exercices', 'Les notes', 'Tes données', 'Sauvegarder et restaurer']) {
     await expect(page.getByRole('heading', { name: titre })).toBeVisible();
   }
   await expect(page.getByText('au plus 20 par jour')).toBeVisible();
+  await expect(page.getByText('Restaurer remplace tout')).toBeVisible();
 });
 
 test('bulle d’aide : s’ouvre au toucher, se ferme en touchant ailleurs ou avec Échap', async ({ page }) => {
