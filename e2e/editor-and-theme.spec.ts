@@ -114,3 +114,32 @@ test('réglage « Apparence » : le thème sombre s’applique et survit au rech
   await page.getByRole('radio', { name: 'Clair', exact: true }).check();
   expect(await fond()).toBe('rgb(244, 239, 228)');
 });
+
+test('réglage « Police des kanji » : la police choisie se charge, s’applique à la liste et survit au rechargement', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await expect(page.getByRole('radio', { name: /^Mincho/ })).toBeChecked();
+  await page.getByRole('radio', { name: /^Manuel scolaire/ }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-kanji-font', 'kyokasho');
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /^Manuel scolaire/ })).toBeChecked();
+
+  await page.goto('#selection-nouvelle');
+  const kanji = page.locator('.kchar').first();
+  await expect(kanji).toBeVisible();
+  expect(await kanji.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^"?App Kyokasho/);
+  // Le fichier de police fourni avec l'app est bien chargé (pas un repli silencieux sur une police du système).
+  await expect.poll(() => page.evaluate(() => document.fonts.check('26px "App Kyokasho"', '日'))).toBe(true);
+  expect(
+    await page.evaluate(() => [...document.fonts].filter((f) => f.family.includes('App Kyokasho')).map((f) => f.status)),
+  ).toEqual(['loaded']);
+
+  // Chaque autre choix a sa propre pile ; revenir au défaut retire l'attribut.
+  await page.goto('#reglages');
+  for (const [nom, id] of [['Gothique', 'gothic'], ['Manuscrit', 'manuscrit'], ['Pinceau', 'pinceau']]) {
+    await page.getByRole('radio', { name: new RegExp(`^${nom}`) }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-kanji-font', id);
+  }
+  await page.getByRole('radio', { name: /^Mincho/ }).check();
+  await expect(page.locator('html')).not.toHaveAttribute('data-kanji-font', /./);
+});

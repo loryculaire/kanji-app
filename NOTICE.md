@@ -35,6 +35,17 @@ Licences : Arphic Public License (données issues des polices) et GNU Lesser Gen
 
 Les données ont été modifiées : pour chaque kanji chargé, seuls les tracés (`strokes`) et les lignes médianes (`medians`) sont gardés, regroupés par niveau JLPT dans `src/content/data/strokes-N.json` ; les autres champs du paquet sont retirés.
 
+## Polices des kanji
+
+Polices proposées dans les réglages (« Police des kanji »), sous SIL Open Font License, Version 1.1 ([texte](licenses/OFL.txt), même fichier dans l'app : `licences/OFL.txt`) :
+
+- Klee One — Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+- Shippori Mincho — Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
+- Zen Kurenaido — Copyright 2021 The Zen Kurenaido Project Authors (https://github.com/googlefonts/zen-kurenaido)
+- Yuji Syuku — Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
+
+Les fichiers ont été modifiés : chaque police est réduite aux caractères utilisés par l'app (`tools/fonts/subset.py`, résultat dans `src/assets/fonts/`).
+
 ## Bibliothèques incluses dans l'app
 
 L'app construite contient du code des bibliothèques suivantes (versions de `package-lock.json`). Leurs mentions de licence ne survivent pas à la minification : le texte de chaque licence, recopié tel quel depuis le paquet npm, est dans [licenses/bibliotheques.txt](licenses/bibliotheques.txt) (même fichier dans l'app : `licences/bibliotheques.txt`).

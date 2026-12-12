@@ -146,6 +146,26 @@ export function About() {
           />
         </article>
 
+        <article className="licence">
+          <h2>Polices des kanji</h2>
+          <p>
+            Polices proposées dans les réglages (« Police des kanji »), sous SIL Open Font License 1.1 : Klee One
+            (Copyright 2020 The Klee Project Authors), Shippori Mincho (Copyright 2021 The Shippori Mincho Project
+            Authors), Zen Kurenaido (Copyright 2021 The Zen Kurenaido Project Authors) et Yuji Syuku (Copyright 2021
+            The Yuji Project Authors).
+          </p>
+          <p>Les fichiers ont été modifiés : chaque police est réduite aux caractères utilisés par l’app.</p>
+          <LocalLinks items={[['Texte de la SIL Open Font License', 'OFL.txt']]} />
+          <Links
+            items={[
+              ['Klee (dépôt)', 'https://github.com/fontworks-fonts/Klee'],
+              ['Shippori Mincho (dépôt)', 'https://github.com/fontdasu/ShipporiMincho'],
+              ['Zen Kurenaido (dépôt)', 'https://github.com/googlefonts/zen-kurenaido'],
+              ['Yuji (dépôt)', 'https://github.com/Kinutafontfactory/Yuji'],
+            ]}
+          />
+        </article>
+
         <article className="licence" data-testid="bibliotheques">
           <h3>Bibliothèques incluses dans l’app</h3>
           <ul className="libs">

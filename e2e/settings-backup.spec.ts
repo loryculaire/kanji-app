@@ -422,6 +422,7 @@ test('à propos : sources et licences', async ({ page }) => {
     'KANJIDIC2', 'EDRDG', 'CC BY-SA 4.0', 'traductions françaises comprises', 'filtrées', 'complétées et', 'kanji-data',
     'open-anki-jlpt-decks', 'Jonathan Waller', 'CC BY', 'Copyright (c) 2019 David Gouveia',
     'Copyright (c) 2020 Jamie Sinclair', 'animCJK', 'hanzi-writer-data-jp', 'Arphic Public License', 'Lesser General Public License',
+    'Klee One', 'Shippori Mincho', 'Zen Kurenaido', 'Yuji Syuku', 'SIL Open Font License',
   ]) {
     await expect(main).toContainText(texte);
   }
@@ -438,7 +439,7 @@ test('à propos : sources et licences', async ({ page }) => {
   await expect(main).toContainText('Les données ont été modifiées : pour chaque kanji chargé');
   // Textes de licence fournis avec l'app : liens locaux, ouverts dans l'app, cible tactile suffisante.
   const locaux = main.locator('a[href^="/kanji-app/licences/"]');
-  expect(await locaux.count()).toBe(4);
+  expect(await locaux.count()).toBe(5);
   for (const lien of await locaux.all()) {
     await expect(lien).not.toHaveAttribute('target', /.+/);
     expect((await lien.boundingBox())!.height).toBeGreaterThanOrEqual(44);

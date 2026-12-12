@@ -4,6 +4,7 @@ import { saveSettings } from '../../storage/repo';
 import type { Settings as SettingsValues } from '../../storage/db';
 import type { AppData } from '../useAppData';
 import { InfoTip } from '../InfoTip';
+import { KANJI_FONTS, readKanjiFont, saveKanjiFont, type KanjiFont } from '../kanjiFont';
 import { readTheme, saveTheme, type ThemeChoice } from '../theme';
 import { InstallHelp } from './InstallHelp';
 
@@ -15,6 +16,7 @@ export function Settings({ data }: { data: AppData }) {
   const [perDay, setPerDay] = useState(String(data.settings.newPerDay));
   const [leniency, setLeniency] = useState(fr(data.settings.leniency));
   const [theme, setTheme] = useState<ThemeChoice>(readTheme);
+  const [kanjiFont, setKanjiFont] = useState<KanjiFont>(readKanjiFont);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
   const [perDayError, setPerDayError] = useState(false);
@@ -95,6 +97,34 @@ export function Settings({ data }: { data: AppData }) {
             </label>
           ))}
         </fieldset>
+
+        <div className="with-tip">
+          <fieldset className="set-group">
+            <legend>Police des kanji</legend>
+            {KANJI_FONTS.map((f) => (
+              <label key={f.id} className="set-choice font-choice">
+                <input
+                  type="radio"
+                  name="kanjiFont"
+                  checked={kanjiFont === f.id}
+                  onChange={() => {
+                    setKanjiFont(f.id);
+                    saveKanjiFont(f.id);
+                  }}
+                />
+                <span className="font-name">{f.label}</span>
+                <span className={`font-sample kfont-${f.id}`} lang="ja" aria-hidden="true">
+                  漢字さ
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <InfoTip about="le style d’écriture des kanji">
+            Change l’écriture des kanji et des mots dans la liste des sélections et sur les cartes. Le style « manuel
+            scolaire » est le plus proche de ce qu’on écrit à la main. Les kanji à tracer au doigt ne changent pas : ce
+            sont des dessins trait par trait, pas une police.
+          </InfoTip>
+        </div>
 
         <div className="with-tip">
           <fieldset className="set-group">

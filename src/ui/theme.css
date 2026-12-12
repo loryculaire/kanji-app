@@ -21,7 +21,6 @@
   --radius: 6px;
   --font-ui: -apple-system, system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
   --font-title: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Hiragino Mincho ProN', serif;
-  --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif;
 }
 
 :root[data-theme='dark'] {
