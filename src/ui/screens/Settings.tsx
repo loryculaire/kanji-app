@@ -4,7 +4,16 @@ import { saveSettings } from '../../storage/repo';
 import type { Settings as SettingsValues } from '../../storage/db';
 import type { AppData } from '../useAppData';
 import { InfoTip } from '../InfoTip';
-import { KANJI_FONTS, readKanjiFont, saveKanjiFont, type KanjiFont } from '../kanjiFont';
+import {
+  KANJI_FONTS,
+  STROKE_STYLES,
+  readKanjiFont,
+  readStrokeStyle,
+  saveKanjiFont,
+  saveStrokeStyle,
+  type KanjiFont,
+  type StrokeStyle,
+} from '../kanjiFont';
 import { readTheme, saveTheme, type ThemeChoice } from '../theme';
 import { InstallHelp } from './InstallHelp';
 
@@ -17,6 +26,7 @@ export function Settings({ data }: { data: AppData }) {
   const [leniency, setLeniency] = useState(fr(data.settings.leniency));
   const [theme, setTheme] = useState<ThemeChoice>(readTheme);
   const [kanjiFont, setKanjiFont] = useState<KanjiFont>(readKanjiFont);
+  const [strokeStyle, setStrokeStyle] = useState<StrokeStyle>(readStrokeStyle);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
   const [perDayError, setPerDayError] = useState(false);
@@ -121,8 +131,33 @@ export function Settings({ data }: { data: AppData }) {
           </fieldset>
           <InfoTip about="le style d’écriture des kanji">
             Change l’écriture des kanji et des mots dans la liste des sélections et sur les cartes. Le style « manuel
-            scolaire » est le plus proche de ce qu’on écrit à la main. Les kanji à tracer au doigt ne changent pas : ce
-            sont des dessins trait par trait, pas une police.
+            scolaire » est le plus proche de ce qu’on écrit à la main. Les kanji à tracer au doigt ont leur propre
+            réglage, juste dessous : ce sont des dessins trait par trait, pas une police.
+          </InfoTip>
+        </div>
+
+        <div className="with-tip">
+          <fieldset className="set-group">
+            <legend>Style des kanji à tracer</legend>
+            {STROKE_STYLES.map((f) => (
+              <label key={f.id} className="set-choice">
+                <input
+                  type="radio"
+                  name="strokeStyle"
+                  checked={strokeStyle === f.id}
+                  onChange={() => {
+                    setStrokeStyle(f.id);
+                    saveStrokeStyle(f.id);
+                  }}
+                />
+                {f.label}
+              </label>
+            ))}
+          </fieldset>
+          <InfoTip about="le dessin du modèle à tracer">
+            Dessin du modèle dans les exercices d’écriture. <b>Pinceau</b> : traits pleins et déliés, comme en
+            calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier. L’ordre des
+            traits et la correction sont les mêmes.
           </InfoTip>
         </div>
 

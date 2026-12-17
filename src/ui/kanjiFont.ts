@@ -5,8 +5,8 @@ export const KANJI_FONTS = [
   { id: 'mincho', label: 'Mincho (imprimé, par défaut)' },
   { id: 'gothic', label: 'Gothique (traits droits)' },
   { id: 'kyokasho', label: 'Manuel scolaire (proche de l’écriture à la main)' },
-  { id: 'manuscrit', label: 'Manuscrit (stylo)' },
-  { id: 'pinceau', label: 'Pinceau (calligraphie)' },
+  { id: 'manuscrit', label: 'Manuscrit (écriture courante)' },
+  { id: 'pinceau', label: 'Calligraphie (au pinceau)' },
 ] as const;
 export type KanjiFont = (typeof KANJI_FONTS)[number]['id'];
 const KEY = 'kanji-font';
@@ -35,4 +35,29 @@ export function saveKanjiFont(choice: KanjiFont): void {
     // Stockage indisponible : le choix vaut pour cette ouverture seulement.
   }
   applyKanjiFont(choice);
+}
+
+/** Dessin des kanji à tracer : contours au pinceau (données d'origine) ou trait fin d'épaisseur constante. */
+export const STROKE_STYLES = [
+  { id: 'pinceau', label: 'Pinceau (par défaut)' },
+  { id: 'stylo', label: 'Stylo (trait fin)' },
+] as const;
+export type StrokeStyle = (typeof STROKE_STYLES)[number]['id'];
+const STROKE_KEY = 'kanji-stroke-style';
+
+export function readStrokeStyle(): StrokeStyle {
+  try {
+    return localStorage.getItem(STROKE_KEY) === 'stylo' ? 'stylo' : 'pinceau';
+  } catch {
+    return 'pinceau';
+  }
+}
+
+export function saveStrokeStyle(choice: StrokeStyle): void {
+  try {
+    if (choice === 'pinceau') localStorage.removeItem(STROKE_KEY);
+    else localStorage.setItem(STROKE_KEY, choice);
+  } catch {
+    // Stockage indisponible : le choix n'est pas gardé.
+  }
 }

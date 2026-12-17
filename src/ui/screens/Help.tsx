@@ -170,7 +170,8 @@ export function Help({ newPerDay }: { newPerDay: number }) {
           </li>
           <li>
             <b>D’un appareil à l’autre</b> : rien ne se synchronise tout seul. Sauvegarde sur l’un, restaure sur
-            l’autre. Le choix clair ou sombre et la police des kanji ne sont pas dans le fichier : ils sont à refaire.
+            l’autre. Le choix clair ou sombre, la police des kanji et le style de tracé ne sont pas dans le fichier :
+            ils sont à refaire.
           </li>
           <li>
             <b>Ce fichier est personnel</b> : quelqu’un qui le restaure chez lui récupère tes sélections et ta

@@ -136,10 +136,46 @@ test('réglage « Police des kanji » : la police choisie se charge, s’appliqu
 
   // Chaque autre choix a sa propre pile ; revenir au défaut retire l'attribut.
   await page.goto('#reglages');
-  for (const [nom, id] of [['Gothique', 'gothic'], ['Manuscrit', 'manuscrit'], ['Pinceau', 'pinceau']]) {
+  for (const [nom, id] of [['Gothique', 'gothic'], ['Manuscrit', 'manuscrit'], ['Calligraphie', 'pinceau']]) {
     await page.getByRole('radio', { name: new RegExp(`^${nom}`) }).check();
     await expect(page.locator('html')).toHaveAttribute('data-kanji-font', id);
   }
   await page.getByRole('radio', { name: /^Mincho/ }).check();
   await expect(page.locator('html')).not.toHaveAttribute('data-kanji-font', /./);
+});
+
+test('réglage « Style des kanji à tracer » : le modèle passe au trait fin, avec les mêmes traits', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
+  await page.getByLabel('Nom').fill('Cours');
+  await cellule(page, '日').first().click();
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+
+  /** Contours du modèle dessinés par hanzi-writer pour le kanji à tracer. */
+  const contours = async () => {
+    await page.getByRole('listitem').filter({ hasText: 'Cours' }).getByRole('link').first().click();
+    await page.getByRole('radio', { name: 'Écriture', exact: true }).check();
+    await page.getByRole('button', { name: 'Réviser quand même' }).click();
+    await expect(page.locator('[data-quiz="pret"]')).toBeVisible();
+    const d = await page
+      .locator('[data-quiz="pret"] svg path')
+      .evaluateAll((els) => [...new Set(els.map((e) => e.getAttribute('d') ?? ''))].filter((x) => x.endsWith('Z')));
+    await page.getByRole('link', { name: 'Arrêter' }).click();
+    return d;
+  };
+
+  const pinceau = await contours();
+  expect(pinceau).toHaveLength(4);
+  expect(pinceau.every((d) => /[CQ]/.test(d))).toBe(true);
+
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await expect(page.getByRole('radio', { name: /^Pinceau \(par défaut\)/ })).toBeChecked();
+  await page.getByRole('radio', { name: /^Stylo \(trait fin\)/ }).check();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /^Stylo \(trait fin\)/ })).toBeChecked();
+  await page.getByRole('link', { name: 'Retour' }).click();
+
+  const stylo = await contours();
+  expect(stylo).toHaveLength(4);
+  expect(stylo.every((d) => /^[MLZ0-9,-]+$/.test(d))).toBe(true);
 });
