@@ -272,7 +272,7 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
 À faire en mode avion : les polices sont fournies avec l'app.
 
 - [ ] Dans « Réglages », sous « Police des kanji », compare les aperçus « 漢字さ » à droite de chaque choix.
-  - On doit voir : cinq choix, « Mincho (imprimé, par défaut) », « Gothique (traits droits) », « Manuel scolaire (proche de l'écriture à la main) », « Manuscrit (écriture courante) » et « Calligraphie (au pinceau) », avec cinq dessins différents. Aucun carré vide.
+  - On doit voir : six choix, « Mincho (imprimé, par défaut) », « Gothique (traits droits) », « Arrondi (gothique aux bouts ronds) », « Manuel scolaire (proche de l'écriture à la main) », « Manuscrit (écriture courante) » et « Calligraphie (au pinceau) », avec six dessins différents. Aucun carré vide.
 - [ ] Choisis « Calligraphie (au pinceau) », puis regarde la liste des kanji (« Modifier » à côté de « Essai ») et une carte « Lecture ».
   - On doit voir : les kanji au pinceau dans la liste et en grand sur la carte. Dans la liste, tous les kanji ont le même style.
 - [ ] Ferme complètement l'app et rouvre-la, puis retourne dans « Réglages ».

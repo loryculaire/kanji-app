@@ -134,6 +134,19 @@ test('réglage « Police des kanji » : la police choisie se charge, s’appliqu
     await page.evaluate(() => [...document.fonts].filter((f) => f.family.includes('App Kyokasho')).map((f) => f.status)),
   ).toEqual(['loaded']);
 
+  // La police arrondie est elle aussi fournie avec l'app et se charge.
+  await page.goto('#reglages');
+  await page.getByRole('radio', { name: /^Arrondi/ }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-kanji-font', 'arrondi');
+  await page.goto('#selection-nouvelle');
+  await expect(kanji).toBeVisible();
+  expect(await kanji.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^"?App Arrondi/);
+  await expect
+    .poll(() =>
+      page.evaluate(() => [...document.fonts].filter((f) => f.family.includes('App Arrondi')).map((f) => f.status)),
+    )
+    .toEqual(['loaded']);
+
   // Chaque autre choix a sa propre pile ; revenir au défaut retire l'attribut.
   await page.goto('#reglages');
   for (const [nom, id] of [['Gothique', 'gothic'], ['Manuscrit', 'manuscrit'], ['Calligraphie', 'pinceau']]) {

@@ -1,5 +1,6 @@
 /* Polices japonaises fournies avec l'app (réduites à ses caractères, tools/fonts/subset.py) : chargées seulement si choisies. */
 @font-face { font-family: 'App Mincho'; src: url('../assets/fonts/shippori-mincho.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'App Arrondi'; src: url('../assets/fonts/zen-maru-gothic.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'App Kyokasho'; src: url('../assets/fonts/klee-one.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'App Manuscrit'; src: url('../assets/fonts/zen-kurenaido.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'App Pinceau'; src: url('../assets/fonts/yuji-syuku.woff2') format('woff2'); font-display: swap; }
@@ -9,6 +10,8 @@
 .kfont-mincho { --font-kanji: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'App Mincho', serif; }
 :root[data-kanji-font='gothic'],
 .kfont-gothic { --font-kanji: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans CJK JP', 'Noto Sans JP', sans-serif; }
+:root[data-kanji-font='arrondi'],
+.kfont-arrondi { --font-kanji: 'App Arrondi', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif; }
 :root[data-kanji-font='kyokasho'],
 .kfont-kyokasho { --font-kanji: 'App Kyokasho', 'YuKyokasho', 'Hiragino Mincho ProN', serif; }
 :root[data-kanji-font='manuscrit'],
