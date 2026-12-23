@@ -18,7 +18,11 @@ interface Props {
   mode: 'side' | 'over';
 }
 
-function Model({ char, data, color, register }: { char: string; data: StrokeData; color: string; register: (v: ModelView | null) => void }) {
+// Fonctions stables : le modèle relit sa couleur quand le thème change, sans être recréé.
+const inkColor = () => cssVar('--ink');
+const overlayColor = () => cssVarAlpha('--danger', 0.45);
+
+function Model({ char, data, color, register }: { char: string; data: StrokeData; color: () => string; register: (v: ModelView | null) => void }) {
   const hostRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = hostRef.current!;
@@ -61,7 +65,7 @@ export function TracingCompare({ items, mode }: Props) {
           {items.map((it, i) => (
             <div className="compare-box" key={`model-${i}`}>
               <small>modèle · {strokesLabel(it.data.strokes.length)}</small>
-              <Model char={it.char} data={it.data} color={cssVar('--ink')} register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={inkColor} register={registerFor(i)} />
             </div>
           ))}
         </div>
@@ -69,7 +73,16 @@ export function TracingCompare({ items, mode }: Props) {
       {!modelOnly && items.map((it, i) => {
         const total = it.data.strokes.length;
         const drawn = it.strokeCount ?? 0;
-        const img = <img src={it.drawing} alt={`Ton tracé de ${it.char}`} />;
+        // Le PNG garde l'encre du moment : il sert de masque, et la couleur vient du thème (voir tracing.css).
+        const mask = `url("${it.drawing}")`;
+        const img = (
+          <img
+            className="compare-drawing"
+            src={it.drawing}
+            alt={`Ton tracé de ${it.char}`}
+            style={{ WebkitMaskImage: mask, maskImage: mask }}
+          />
+        );
         return mode === 'side' ? (
           <div className="compare-pair" key={`side-${i}`}>
             <div className="compare-box">
@@ -78,7 +91,7 @@ export function TracingCompare({ items, mode }: Props) {
             </div>
             <div className="compare-box">
               <small>modèle · {strokesLabel(total)}</small>
-              <Model char={it.char} data={it.data} color={cssVar('--ink')} register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={inkColor} register={registerFor(i)} />
             </div>
           </div>
         ) : (
@@ -88,7 +101,7 @@ export function TracingCompare({ items, mode }: Props) {
                 toi · {strokesLabel(drawn)} · modèle · {strokesLabel(total)}
               </small>
               {img}
-              <Model char={it.char} data={it.data} color={cssVarAlpha('--danger', 0.45)} register={registerFor(i)} />
+              <Model char={it.char} data={it.data} color={overlayColor} register={registerFor(i)} />
             </div>
           </div>
         );

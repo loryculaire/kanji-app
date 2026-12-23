@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { strokesLabel } from './labels';
-import { cssVar } from '../theme';
+import { cssVar, onThemeChange } from '../theme';
 import './tracing.css';
 
 type Pt = [number, number];
@@ -50,6 +50,7 @@ export function TracingFree({ onValidated }: Props) {
       }
     };
     redrawRef.current = redraw;
+    const offTheme = onThemeChange(redraw);
 
     const pos = (e: PointerEvent): Pt => {
       const r = canvas.getBoundingClientRect();
@@ -100,6 +101,7 @@ export function TracingFree({ onValidated }: Props) {
     window.addEventListener('pagehide', abort);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      offTheme();
       canvas.removeEventListener('touchstart', noGesture);
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointermove', move);
