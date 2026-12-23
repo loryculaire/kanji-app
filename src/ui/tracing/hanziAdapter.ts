@@ -2,8 +2,9 @@
 // Il concentre aussi la robustesse aux gestes interrompus : voir docs/trace-blocage.md.
 import HanziWriter, { type QuizOptions } from 'hanzi-writer';
 import type { StrokeData } from '../../domain/types';
+import { feltStrokes, feltWidth } from '../../domain/feltStrokes';
 import { penStrokes } from '../../domain/penStrokes';
-import { readStrokeStyle } from '../kanjiFont';
+import { readStrokeStyle, type StrokeStyle } from '../kanjiFont';
 import { cssVar, onThemeChange } from '../theme';
 
 /** Marge interne du modèle, proportionnelle à la taille de la zone (14 px pour 340 px, comme le prototype). */
@@ -14,8 +15,18 @@ export function paddingFor(size: number): number {
 const ink = () => cssVar('--ink');
 
 /** Données dessinées selon le réglage « Style des kanji à tracer » ; les lignes médianes (la correction) ne changent pas. */
-const styled = (data: StrokeData): StrokeData => (readStrokeStyle() === 'stylo' ? penStrokes(data) : data);
-const pen = () => readStrokeStyle() === 'stylo';
+const STYLED: Record<StrokeStyle, (data: StrokeData) => StrokeData> = {
+  pinceau: (data) => data,
+  stylo: (data) => penStrokes(data),
+  feutre: feltStrokes,
+};
+const styled = (data: StrokeData): StrokeData => STYLED[readStrokeStyle()](data);
+/** Épaisseur du trait du doigt, que hanzi-writer lit dans le repère des tracés (1024 unités) : au feutre, celle du modèle. */
+function drawingWidth(data: StrokeData, size: number): number {
+  const style = readStrokeStyle();
+  if (style === 'feutre') return feltWidth(data.medians);
+  return Math.round((size * (style === 'stylo' ? 14 : 22)) / 340);
+}
 
 export interface LiveQuizOptions {
   char: string;
@@ -108,7 +119,7 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     strokeColor: ink(),
     outlineColor: cssVar('--line-soft'),
     drawingColor: ink(),
-    drawingWidth: Math.round((o.size * (pen() ? 14 : 22)) / 340),
+    drawingWidth: drawingWidth(o.data, o.size),
     highlightColor: cssVar('--danger'),
     showHintAfterMisses: 3,
     highlightOnComplete: true,

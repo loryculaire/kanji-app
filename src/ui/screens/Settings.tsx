@@ -156,8 +156,9 @@ export function Settings({ data }: { data: AppData }) {
           </fieldset>
           <InfoTip about="le dessin du modèle à tracer">
             Dessin du modèle dans les exercices d’écriture. <b>Pinceau</b> : traits pleins et déliés, comme en
-            calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier. L’ordre des
-            traits et la correction sont les mêmes.
+            calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier.{' '}
+            <b>Feutre</b> : trait épais et régulier aux bouts ronds, un peu affiné sur les kanji très chargés. L’ordre
+            des traits et la correction sont les mêmes.
           </InfoTip>
         </div>
 

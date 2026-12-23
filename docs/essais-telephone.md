@@ -284,6 +284,8 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
   - On doit voir : ton trait est fin ; une fois accepté, il est remplacé par un trait fin d'épaisseur constante. La correction accepte et refuse les traits comme avant.
 - [ ] Sur une autre carte, touche « Je ne sais pas », puis « Ordre des traits ».
   - On doit voir : le modèle au trait fin, puis ses traits redessinés un par un, dans l'ordre, sans trou ni morceau manquant.
+- [ ] Choisis « Feutre (trait épais) » et trace un kanji simple, puis un kanji chargé (par exemple 語 ou 曜).
+  - On doit voir : un trait épais et régulier, aux bouts ronds, un peu plus fin sur le kanji chargé. On distingue encore tous ses traits. Le trait du doigt est aussi épais que le modèle.
 - [ ] Choisis « Pinceau (par défaut) » et refais une carte.
   - On doit voir : des traits plus épais, avec des pleins et des déliés.
 
