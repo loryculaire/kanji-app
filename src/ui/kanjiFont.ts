@@ -37,17 +37,19 @@ export function saveKanjiFont(choice: KanjiFont): void {
   applyKanjiFont(choice);
 }
 
-/** Dessin des kanji à tracer : contours au pinceau (données d'origine) ou trait fin d'épaisseur constante. */
+/** Dessin des kanji à tracer : contours au pinceau (données d'origine), ou trait d'épaisseur constante, fin ou épais. */
 export const STROKE_STYLES = [
   { id: 'pinceau', label: 'Pinceau (par défaut)' },
   { id: 'stylo', label: 'Stylo (trait fin)' },
+  { id: 'feutre', label: 'Feutre (trait épais)' },
 ] as const;
 export type StrokeStyle = (typeof STROKE_STYLES)[number]['id'];
 const STROKE_KEY = 'kanji-stroke-style';
 
 export function readStrokeStyle(): StrokeStyle {
   try {
-    return localStorage.getItem(STROKE_KEY) === 'stylo' ? 'stylo' : 'pinceau';
+    const v = localStorage.getItem(STROKE_KEY);
+    return STROKE_STYLES.some((s) => s.id === v) ? (v as StrokeStyle) : 'pinceau';
   } catch {
     return 'pinceau';
   }
