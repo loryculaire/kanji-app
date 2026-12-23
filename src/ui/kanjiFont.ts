@@ -4,6 +4,7 @@ import './kanjiFont.css';
 export const KANJI_FONTS = [
   { id: 'mincho', label: 'Mincho (imprimé, par défaut)' },
   { id: 'gothic', label: 'Gothique (traits droits)' },
+  { id: 'arrondi', label: 'Arrondi (gothique aux bouts ronds)' },
   { id: 'kyokasho', label: 'Manuel scolaire (proche de l’écriture à la main)' },
   { id: 'manuscrit', label: 'Manuscrit (écriture courante)' },
   { id: 'pinceau', label: 'Calligraphie (au pinceau)' },

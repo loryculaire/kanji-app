@@ -42,6 +42,7 @@ Polices proposées dans les réglages (« Police des kanji »), sous SIL Open Fo
 - Klee One — Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
 - Shippori Mincho — Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
 - Zen Kurenaido — Copyright 2021 The Zen Kurenaido Project Authors (https://github.com/googlefonts/zen-kurenaido)
+- Zen Maru Gothic — Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
 - Yuji Syuku — Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
 
 Les fichiers ont été modifiés : chaque police est réduite aux caractères utilisés par l'app (`tools/fonts/subset.py`, résultat dans `src/assets/fonts/`).
