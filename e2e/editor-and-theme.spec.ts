@@ -144,7 +144,7 @@ test('réglage « Police des kanji » : la police choisie se charge, s’appliqu
   await expect(page.locator('html')).not.toHaveAttribute('data-kanji-font', /./);
 });
 
-test('réglage « Style des kanji à tracer » : le modèle passe au trait fin, avec les mêmes traits', async ({ page }) => {
+test('réglage « Style des kanji à tracer » : le modèle passe au stylo puis au feutre, avec les mêmes traits', async ({ page }) => {
   await ouvrirAccueil(page);
   await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
   await page.getByLabel('Nom').fill('Cours');
@@ -178,4 +178,39 @@ test('réglage « Style des kanji à tracer » : le modèle passe au trait fin, 
   const stylo = await contours();
   expect(stylo).toHaveLength(4);
   expect(stylo.every((d) => /^[MLZ0-9,-]+$/.test(d))).toBe(true);
+
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await page.getByRole('radio', { name: /^Feutre \(trait épais\)/ }).check();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: /^Feutre \(trait épais\)/ })).toBeChecked();
+  await page.getByRole('link', { name: 'Retour' }).click();
+
+  const feutre = await contours();
+  expect(feutre).toHaveLength(4);
+  expect(feutre.every((d) => /^[MLZ0-9,-]+$/.test(d))).toBe(true);
+  expect(feutre.some((d) => stylo.includes(d))).toBe(false);
+});
+
+test('style feutre : le trait du doigt a l’épaisseur du modèle', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await page.getByRole('radio', { name: /^Feutre \(trait épais\)/ }).check();
+  await page.getByRole('link', { name: 'Retour' }).click();
+  await page.getByRole('link', { name: 'Nouvelle sélection' }).click();
+  await page.getByLabel('Nom').fill('Cours');
+  await cellule(page, '日').first().click();
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await page.getByRole('listitem').filter({ hasText: 'Cours' }).getByRole('link').first().click();
+  await page.getByRole('radio', { name: 'Écriture', exact: true }).check();
+  await page.getByRole('button', { name: 'Réviser quand même' }).click();
+
+  const zone = page.locator('[data-quiz="pret"]');
+  await expect(zone).toBeVisible();
+  const { x, y } = await centre(zone);
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 40, y + 40, { steps: 4 });
+  // 72 : épaisseur du feutre pour 日 (FELT_MAX_WIDTH), dans le même repère que le modèle.
+  await expect(zone.locator('svg path[stroke-width="72"]')).toHaveCount(1);
+  await page.mouse.up();
 });

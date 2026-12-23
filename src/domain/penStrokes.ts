@@ -45,7 +45,8 @@ const CORNER_MAX_DEG = 175;
 /** Le coin reconstruit ne s'éloigne pas plus que cela du biseau : au-delà il sortirait du trait de pinceau. */
 const CORNER_REACH = 60;
 const SUBDIVISIONS = 6;
-const CAP_SIDES = 12;
+/** Côtés du polygone qui dessine un bout rond : 12 au stylo, davantage pour un trait plus épais. */
+const capSides = (width: number) => 4 * Math.ceil(width / 15);
 
 const sub = (a: Pt, b: Pt): Pt => [b[0] - a[0], b[1] - a[1]];
 const len = (v: Pt) => Math.hypot(v[0], v[1]);
@@ -235,10 +236,11 @@ const polygon = (pts: Pt[]) => `M${pts.map((p) => `${n(p[0])},${n(p[1])}`).join(
  */
 export function penPath(line: Pt[], width = PEN_WIDTH): string {
   const r = width / 2;
+  const sides = capSides(width);
   const parts: string[] = [];
   const disc = (c: Pt) =>
-    polygon(Array.from({ length: CAP_SIDES }, (_, i) => {
-      const a = (2 * Math.PI * i) / CAP_SIDES;
+    polygon(Array.from({ length: sides }, (_, i) => {
+      const a = (2 * Math.PI * i) / sides;
       return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)] as Pt;
     }));
   line.forEach((p, i) => {
