@@ -12,12 +12,24 @@ export function readTheme(): ThemeChoice {
   }
 }
 
+const listeners = new Set<() => void>();
+
+/**
+ * Prévient quand les couleurs du thème ont pu changer (réglage, ou téléphone qui passe en clair ou en sombre).
+ * Pour les dessins hors CSS, qui gardent sinon leur couleur de départ. Renvoie la fonction de désabonnement.
+ */
+export function onThemeChange(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+}
+
 /** Applique le thème au document et tient la couleur de la barre du navigateur à jour. */
 export function applyTheme(choice: ThemeChoice = readTheme()): void {
   const root = document.documentElement;
   if (choice === 'auto') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', choice);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', cssVar('--paper'));
+  for (const listener of listeners) listener();
 }
 
 export function saveTheme(choice: ThemeChoice): void {

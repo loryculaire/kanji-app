@@ -4,7 +4,7 @@ import HanziWriter, { type QuizOptions } from 'hanzi-writer';
 import type { StrokeData } from '../../domain/types';
 import { penStrokes } from '../../domain/penStrokes';
 import { readStrokeStyle } from '../kanjiFont';
-import { cssVar } from '../theme';
+import { cssVar, onThemeChange } from '../theme';
 
 /** Marge interne du modèle, proportionnelle à la taille de la zone (14 px pour 340 px, comme le prototype). */
 export function paddingFor(size: number): number {
@@ -42,6 +42,7 @@ interface QuizInternals {
   endUserStroke: () => void;
 }
 interface WriterInternals {
+  _options: { highlightColor: string };
   _quiz?: QuizInternals;
   _renderState?: { cancelAll: () => void };
 }
@@ -130,6 +131,15 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   };
   const onVisibility = () => abortStroke();
 
+  // Le thème peut changer en pleine carte : on recolore sur place, sans perdre les traits déjà faits.
+  const offTheme = onThemeChange(() => {
+    void writer.updateColor('strokeColor', ink(), { duration: 0 });
+    void writer.updateColor('drawingColor', ink(), { duration: 0 });
+    void writer.updateColor('outlineColor', cssVar('--line-soft'), { duration: 0 });
+    // Pas d'updateColor ici : il couperait un indice en cours d'animation. L'option est relue à chaque surlignage.
+    internals(writer)._options.highlightColor = cssVar('--danger');
+  });
+
   root.addEventListener('touchstart', onTouchStartCapture, { capture: true });
   window.addEventListener('touchcancel', abortStroke, { capture: true });
   window.addEventListener('pointercancel', abortStroke, { capture: true });
@@ -169,6 +179,7 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
+      offTheme();
       root.removeEventListener('touchstart', onTouchStartCapture, { capture: true });
       window.removeEventListener('touchcancel', abortStroke, { capture: true });
       window.removeEventListener('pointercancel', abortStroke, { capture: true });
@@ -185,12 +196,12 @@ export interface ModelView {
   destroy: () => void;
 }
 
-/** Affichage du modèle (comparaison), avec animation de l'ordre des traits. */
+/** Affichage du modèle (comparaison), avec animation de l'ordre des traits. `color` est relue quand le thème change. */
 export function createModelView(
   el: HTMLElement,
   char: string,
   data: StrokeData,
-  o: { size: number; color: string },
+  o: { size: number; color: () => string },
 ): ModelView {
   let destroyed = false;
   const { writer, release } = mountWriter(el, char, {
@@ -200,10 +211,11 @@ export function createModelView(
     charDataLoader: () => styled(data),
     showCharacter: true,
     showOutline: false,
-    strokeColor: o.color,
+    strokeColor: o.color(),
     strokeAnimationSpeed: 1.3,
     delayBetweenStrokes: 120,
   });
+  const offTheme = onThemeChange(() => void writer.updateColor('strokeColor', o.color(), { duration: 0 }));
   return {
     animate: async () => {
       if (!destroyed) await writer.animateCharacter();
@@ -211,6 +223,7 @@ export function createModelView(
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
+      offTheme();
       release();
     },
   };

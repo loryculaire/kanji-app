@@ -263,7 +263,9 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
 - [ ] Choisis « Clair », puis mets le téléphone en mode sombre.
   - On doit voir : l'app reste claire (fond crème, texte presque noir).
 - [ ] Choisis « Automatique (comme le téléphone) », puis change le mode du téléphone et reviens dans l'app.
-  - On doit voir : l'app suit le téléphone, sans la relancer. Remets ensuite le réglage que tu préfères.
+  - On doit voir : l'app suit le téléphone, sans la relancer.
+- [ ] Toujours en « Automatique (comme le téléphone) », trace un ou deux traits d'une carte d'« Écriture », change le mode du téléphone, puis reviens et finis le kanji.
+  - On doit voir : les traits déjà faits sont encore là, dans une encre lisible sur le nouveau fond, et le tracé continue. Remets ensuite le réglage que tu préfères.
 
 ## 16. Police des kanji
 

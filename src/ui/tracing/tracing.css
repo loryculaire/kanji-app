@@ -110,6 +110,14 @@
   height: 100%;
 }
 
+/* Dessin de l'utilisateur : fond à la couleur de l'encre, découpé par l'image, qui est elle-même poussée hors cadre. */
+.compare-drawing {
+  background: var(--ink);
+  object-position: -9999px 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
 .compare-box small {
   position: absolute;
   left: 6px;
