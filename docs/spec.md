@@ -38,7 +38,8 @@ réseau sur iPhone et Android, et ajouter l'écriture des kanji au doigt. Elle d
 - Cartes créées par l'utilisateur, import de paquets Anki.
 - Saisie en romaji (on utilise le clavier japonais du téléphone).
 - Détection des kanji qui se ressemblent, graphiques de statistiques, audio.
-- Contenu N3 et au-delà (la mécanique est prête, le contenu n'est pas livré).
+- Contenu N3 et au-delà : hors de la première version, mais livré depuis (5 décembre 2026). L'app
+  couvre les cinq niveaux, de N5 à N1.
 
 **À éviter absolument**
 
@@ -140,7 +141,8 @@ le contenu ne change jamais ces identifiants. Si un élément disparaît du cont
 historique est conservé et simplement masqué.
 
 **Preuve d'extensibilité.** Pendant la construction, le script est lancé une fois sur N3
-pour vérifier que l'ajout d'un niveau fonctionne de bout en bout. Ce contenu n'est pas livré.
+pour vérifier que l'ajout d'un niveau fonctionne de bout en bout. Les
+niveaux N3, N2 et N1 ont ensuite été livrés en entier (voir `README.md`).
 
 **Mentions.** Un écran « À propos » crédite les sources et leurs licences.
 

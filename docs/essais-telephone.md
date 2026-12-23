@@ -5,6 +5,7 @@ Cette liste sert à vérifier à la main ce qu'un ordinateur ne sait pas vérifi
 Avant de commencer :
 
 - Prévois une trentaine de minutes, et un second jour pour l'essai 12.
+- Les essais 13 à 17 (affichage, éditeur, aide) prennent une quinzaine de minutes de plus. Ils sont à la fin pour ne pas changer les numéros, mais n'attends pas le lendemain : fais-les quand tu veux après l'essai 5.
 - Garde un papier ou un fichier de notes. Pour chaque problème, écris : l'appareil (modèle), la version d'iOS ou d'Android, ce que tu faisais (le geste), l'écran, et ce que tu as vu à la place de ce qui était attendu.
 - Fais l'essai sur l'iPhone d'abord (Safari), puis sur Android (Chrome) si tu en as un. Les essais marqués « iPhone » ou « Android » ne concernent que l'un des deux.
 - Adresse de l'app : `https://<compte>.github.io/kanji-app/` (remplace `<compte>` par le nom du compte GitHub qui publie l'app).
@@ -13,9 +14,10 @@ Avant de commencer :
 
 - [ ] Ouvre l'adresse de l'app dans Safari (iPhone) ou Chrome (Android).
   - On doit voir : un écran titré « Mes sélections », avec une ligne « Tout » et le bouton « Nouvelle sélection ». Le compteur de « Tout » affiche « 0 dues · 0 nouv. » tant qu'aucune sélection n'existe. Aucun message d'erreur.
+  - Au-dessus de la liste, un encadré « Bienvenue » avec trois étapes et le lien « Comment ça marche, en détail ». Il disparaît dès que tu as une sélection (essai 4).
   - Sous le bouton, un encadré « Installe l'app sur l'écran d'accueil. » explique que, dans le navigateur, les révisions peuvent être effacées et ne suivront pas dans l'app installée. Touche « Comment faire » : les étapes pour iPhone et Android s'affichent. Touche « Masquer » : l'encadré disparaît jusqu'au prochain lancement.
 - [ ] Touche « Réglages », puis « Retour ».
-  - On doit voir : l'écran « Réglages » (nouvelles cartes par jour 20, variante de tracé, tolérance 1,3, contour gris, comparaison), puis l'accueil.
+  - On doit voir : l'écran « Réglages » (nouvelles cartes par jour 20, apparence, police des kanji, style des kanji à tracer, variante de tracé, tolérance 1,3, contour gris, comparaison), puis l'accueil.
 - [ ] Touche « Sauvegarde » puis « Retour », et « À propos » depuis les réglages.
   - On doit voir : l'écran « Sauvegarde » (avec « Dernière sauvegarde : jamais »), et l'écran « À propos » avec les sources, la partie « Bibliothèques incluses dans l'app » et la ligne « Version de l'app : … ».
 - [ ] Dans « À propos », touche « Texte de l'Arphic Public License », puis reviens en arrière (geste retour, ou bouton retour d'Android).
@@ -147,11 +149,17 @@ Ce problème a été vu une fois sur un prototype et n'a pas pu être reproduit 
 
 - [ ] Pendant les révisions « Écriture » et « Kana → kanji » de l'essai 5, fais volontairement ceci : trace un trait, change d'application puis reviens ; commence un trait et lâche le doigt hors de la zone ; tourne l'écran ; verrouille puis déverrouille le téléphone en pleine carte ; fais un geste de balayage depuis le bord de l'écran.
   - On doit voir : le tracé continue de répondre au doigt après chacun de ces gestes (au pire, « Recommencer » ou « Effacer » le remet d'aplomb).
+- [ ] iPhone : dans « Écriture », commence un trait et, sans lever ce doigt, pose un deuxième doigt sur la zone. Lève tout, puis trace le trait suivant normalement.
+  - On doit voir : ce nouveau trait laisse de l'encre et il est corrigé comme d'habitude. Le trait gêné par le deuxième doigt peut compter comme une erreur : c'est normal.
+- [ ] iPhone : au milieu d'un trait, fais glisser un autre doigt depuis le haut de l'écran (centre de notifications), referme, puis trace un trait juste. Refais-le avec un glissement depuis le bord gauche.
+  - On doit voir : le trait juste est pris en compte du premier coup, sans qu'il faille le tracer deux fois.
+- [ ] iPhone : refais ces deux gestes dans « Kana → kanji », sur un mot de plusieurs kanji (« Kanji 1/2 »), au premier kanji puis au deuxième. Refais-les ensuite avec la variante « Tracé libre puis modèle » (« Réglages »).
+  - On doit voir : la même chose. En tracé libre, le trait interrompu peut rester ou disparaître, mais le suivant se dessine toujours.
 - [ ] Si le tracé ne répond plus, note exactement :
   1. l'appareil (par exemple « iPhone 13 ») et la version d'iOS (Réglages, Général, Informations) ou d'Android ;
   2. le navigateur (Safari, Chrome) ou « app installée sur l'écran d'accueil » ;
   3. le geste qui a précédé le blocage (par exemple « changé d'appli puis revenu », « trait commencé hors de la zone ») ;
-  4. l'écran : exercice (Écriture ou Kana → kanji), variante de tracé (correction en direct ou tracé libre), numéro de la carte dans la séance, et si on était au premier ou à un autre kanji du mot ;
+  4. l'écran : exercice (Écriture ou Kana → kanji), variante de tracé (correction en direct ou tracé libre), numéro de la carte dans la séance, si on était au premier ou à un autre kanji du mot, et si c'était en plein kanji ou juste après « Terminé » ;
   5. ce qui reste possible : les boutons répondent-ils ? « Recommencer » ou « Effacer » débloquent-ils ? Fermer l'app complètement débloque-t-il ?
   6. si possible, une vidéo de l'écran.
 
@@ -211,6 +219,71 @@ L'app cherche une nouvelle version à chaque ouverture et à chaque retour au pr
 - [ ] Touche « Essai », choisis « Rappel ».
   - On doit voir : des nouvelles cartes (« … nouv. ») : les mots dont tous les kanji ont été vus la veille arrivent. « Commencer » est actif.
 - [ ] Si, au bout de plusieurs jours sans ouvrir l'app, les données ont disparu : note le nombre de jours, l'appareil, la version d'iOS, si l'app était installée ou dans Safari, puis restaure la dernière sauvegarde.
+
+## 13. Cocher en glissant, et l'onglet Kanji Tamago
+
+Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
+
+- [ ] À l'accueil, touche « Nouvelle sélection », puis l'onglet « Kanji Tamago » (à côté de « Niveaux JLPT »).
+  - On doit voir : « Kanji du manuel « 漢字たまご 初級 », leçon par leçon. », puis les leçons 1 à 15 avec leur thème en japonais, et un groupe « Parties de kanji » entre les leçons 6 et 7.
+- [ ] Dans « Leçon 1 », touche « Tout cocher », puis l'onglet « Niveaux JLPT ».
+  - On doit voir : « 9 kanji cochés » en bas de la page, dans les deux onglets. Dans N5, 私 est coché (bord bleu et coin rouge).
+- [ ] Reviens sur « Kanji Tamago ». Dans « Leçon 2 », pose le doigt sur 一 et glisse vers la droite jusqu'au bout de la ligne.
+  - On doit voir : chaque case traversée se coche, la page ne défile pas, et le nombre de kanji cochés augmente d'autant.
+- [ ] Refais le même glissement, en partant de 一 qui est maintenant coché.
+  - On doit voir : les cases traversées se décochent.
+- [ ] Pose le doigt sur une case, attends une demi-seconde sans bouger, puis glisse vers le bas.
+  - On doit voir : la case se coche pendant l'attente, puis celles que tu traverses, sur plusieurs lignes. La page ne défile pas ; aucune loupe, aucun texte surligné, aucun menu.
+- [ ] Glisse vers le haut ou vers le bas sans attendre.
+  - On doit voir : la page défile, aucune case ne change.
+- [ ] Touche une case d'un petit coup, puis « Annuler » en bas de la page.
+  - On doit voir : seule cette case change. À l'accueil, tes sélections sont comme avant.
+
+## 14. Écran d'aide et bulles « ? »
+
+- [ ] À l'accueil, touche « Aide », fais défiler jusqu'en bas, puis touche « Retour ».
+  - On doit voir : l'écran « Comment ça marche », de « En trois gestes » à « Sauvegarder et restaurer ». Le texte tient dans la largeur, rien n'est coupé.
+- [ ] À l'accueil, touche le « ? » à côté de « Mes sélections », puis touche le titre.
+  - On doit voir : une explication se déplie sous le titre (« Une sélection est ta liste de kanji à réviser… »), puis se referme.
+- [ ] Touche « Essai », puis le « ? » à côté d'« Exercice », puis « Quelle différence ? » en bas.
+  - On doit voir : la liste des exercices expliqués ; la seconde bulle s'ouvre et la première se ferme. L'exercice choisi ne change pas.
+- [ ] Lance « Lecture » avec « Réviser quand même », touche « Montrer », puis « Comment me noter ? ». Termine par « Arrêter ».
+  - On doit voir : « Note-toi honnêtement… » sous les notes. Ouvrir la bulle ne note pas la carte.
+- [ ] Dans « Réglages », touche chaque « ? » l'un après l'autre.
+  - On doit voir : une seule bulle ouverte à la fois, lisible en entier. Le « ? » se touche du premier coup, sans changer le réglage voisin.
+
+## 15. Clair et sombre
+
+- [ ] Dans « Réglages », sous « Apparence », choisis « Sombre », puis passe par l'accueil, « Modifier » à côté de « Essai » et une carte d'« Écriture ».
+  - On doit voir : tout de suite un fond presque noir et un texte clair, sur tous les écrans. Rien d'illisible ; l'encre de ton tracé est claire.
+- [ ] Regarde le haut de l'écran, dans l'app installée.
+  - On doit voir : l'heure et la batterie restent lisibles. Sinon, note-le avec une capture.
+- [ ] Ferme complètement l'app et rouvre-la.
+  - On doit voir : l'app s'ouvre en sombre, sans éclair blanc au démarrage.
+- [ ] Choisis « Clair », puis mets le téléphone en mode sombre.
+  - On doit voir : l'app reste claire (fond crème, texte presque noir).
+- [ ] Choisis « Automatique (comme le téléphone) », puis change le mode du téléphone et reviens dans l'app.
+  - On doit voir : l'app suit le téléphone, sans la relancer. Remets ensuite le réglage que tu préfères.
+
+## 16. Police des kanji
+
+À faire en mode avion : les polices sont fournies avec l'app.
+
+- [ ] Dans « Réglages », sous « Police des kanji », compare les aperçus « 漢字さ » à droite de chaque choix.
+  - On doit voir : cinq choix, « Mincho (imprimé, par défaut) », « Gothique (traits droits) », « Manuel scolaire (proche de l'écriture à la main) », « Manuscrit (écriture courante) » et « Calligraphie (au pinceau) », avec cinq dessins différents. Aucun carré vide.
+- [ ] Choisis « Calligraphie (au pinceau) », puis regarde la liste des kanji (« Modifier » à côté de « Essai ») et une carte « Lecture ».
+  - On doit voir : les kanji au pinceau dans la liste et en grand sur la carte. Dans la liste, tous les kanji ont le même style.
+- [ ] Ferme complètement l'app et rouvre-la, puis retourne dans « Réglages ».
+  - On doit voir : « Calligraphie (au pinceau) » est toujours choisi. Remets ensuite la police que tu préfères.
+
+## 17. Style des kanji à tracer
+
+- [ ] Dans « Réglages », choisis « Correction en direct » et, sous « Style des kanji à tracer », « Stylo (trait fin) ». Lance « Écriture » avec « Réviser quand même » et trace un kanji.
+  - On doit voir : ton trait est fin ; une fois accepté, il est remplacé par un trait fin d'épaisseur constante. La correction accepte et refuse les traits comme avant.
+- [ ] Sur une autre carte, touche « Je ne sais pas », puis « Ordre des traits ».
+  - On doit voir : le modèle au trait fin, puis ses traits redessinés un par un, dans l'ordre, sans trou ni morceau manquant.
+- [ ] Choisis « Pinceau (par défaut) » et refais une carte.
+  - On doit voir : des traits plus épais, avec des pleins et des déliés.
 
 ## Ce qu'on rapporte à la fin
 
