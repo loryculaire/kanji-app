@@ -24,6 +24,8 @@ export interface LiveQuizOptions {
   size: number;
   leniency: number;
   showOutline: boolean;
+  /** Variable de couleur du contour ; un gris discret par défaut. */
+  outlineVar?: string;
   onCorrect: (r: { nextIndex: number; totalMistakes: number }) => void;
   onMistake: (r: { strokeIndex: number; totalMistakes: number; mistakesOnStroke: number }) => void;
   onComplete: (r: { totalMistakes: number }) => void;
@@ -140,6 +142,7 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   let destroyed = false;
   let current = 0;
   let shown = o.data.medians;
+  const outline = () => cssVar(o.outlineVar ?? '--line-soft');
   const { writer, root, release } = mountWriter(el, o.char, {
     width: o.size,
     height: o.size,
@@ -154,7 +157,7 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     showCharacter: false,
     showOutline: o.showOutline,
     strokeColor: ink(),
-    outlineColor: cssVar('--line-soft'),
+    outlineColor: outline(),
     drawingColor: ink(),
     drawingWidth: drawingWidth(o.size),
     highlightColor: cssVar('--danger'),
@@ -183,7 +186,7 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   const offTheme = onThemeChange(() => {
     void writer.updateColor('strokeColor', ink(), { duration: 0 });
     void writer.updateColor('drawingColor', ink(), { duration: 0 });
-    void writer.updateColor('outlineColor', cssVar('--line-soft'), { duration: 0 });
+    void writer.updateColor('outlineColor', outline(), { duration: 0 });
     // Pas d'updateColor ici : il couperait un indice en cours d'animation. L'option est relue à chaque surlignage.
     internals(writer)._options.highlightColor = cssVar('--danger');
   });

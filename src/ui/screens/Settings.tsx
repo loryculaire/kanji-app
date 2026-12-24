@@ -15,7 +15,11 @@ import {
   type StrokeStyle,
 } from '../kanjiFont';
 import { readTheme, saveTheme, type ThemeChoice } from '../theme';
+import { FontPreview } from '../tracing/FontPreview';
 import { InstallHelp } from './InstallHelp';
+
+/** Kanji de l'aperçu : peu de traits, il remplit la case, et chaque police le découpe bien en traits (vérifié sur les six). */
+const PREVIEW_KANJI = '花';
 
 const fr = (n: number) => String(n).replace('.', ',');
 
@@ -31,6 +35,8 @@ export function Settings({ data }: { data: AppData }) {
   const [failed, setFailed] = useState(false);
   const [perDayError, setPerDayError] = useState(false);
   const [leniencyError, setLeniencyError] = useState(false);
+
+  const previewStrokes = data.content.strokes.get(PREVIEW_KANJI);
 
   const save = async (patch: Partial<SettingsValues>) => {
     const next = { ...latest.current, ...patch };
@@ -108,58 +114,69 @@ export function Settings({ data }: { data: AppData }) {
           ))}
         </fieldset>
 
-        <div className="with-tip">
-          <fieldset className="set-group">
-            <legend>Police des kanji</legend>
-            {KANJI_FONTS.map((f) => (
-              <label key={f.id} className="set-choice font-choice">
-                <input
-                  type="radio"
-                  name="kanjiFont"
-                  checked={kanjiFont === f.id}
-                  onChange={() => {
-                    setKanjiFont(f.id);
-                    saveKanjiFont(f.id);
-                  }}
-                />
-                <span className="font-name">{f.label}</span>
-                <span className={`font-sample kfont-${f.id}`} lang="ja" aria-hidden="true">
-                  漢字さ
-                </span>
-              </label>
-            ))}
-          </fieldset>
-          <InfoTip about="le style d’écriture des kanji">
-            Change l’écriture des kanji et des mots dans la liste des sélections, sur les cartes et dans les exercices de
-            tracé. Le style « manuel scolaire » est le plus proche de ce qu’on écrit à la main.
-          </InfoTip>
-        </div>
+        <div className="set-fonts">
+          {previewStrokes && (
+            <FontPreview
+              char={PREVIEW_KANJI}
+              data={previewStrokes}
+              leniency={values.leniency}
+              kanjiFont={kanjiFont}
+              strokeStyle={strokeStyle}
+            />
+          )}
+          <div className="with-tip">
+            <fieldset className="set-group">
+              <legend>Police des kanji</legend>
+              {KANJI_FONTS.map((f) => (
+                <label key={f.id} className="set-choice font-choice">
+                  <input
+                    type="radio"
+                    name="kanjiFont"
+                    checked={kanjiFont === f.id}
+                    onChange={() => {
+                      setKanjiFont(f.id);
+                      saveKanjiFont(f.id);
+                    }}
+                  />
+                  <span className="font-name">{f.label}</span>
+                  <span className={`font-sample kfont-${f.id}`} lang="ja" aria-hidden="true">
+                    漢字さ
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <InfoTip about="le style d’écriture des kanji">
+              Change l’écriture des kanji et des mots dans la liste des sélections, sur les cartes et dans les exercices de
+              tracé. Le style « manuel scolaire » est le plus proche de ce qu’on écrit à la main.
+            </InfoTip>
+          </div>
 
-        <div className="with-tip">
-          <fieldset className="set-group">
-            <legend>Style des kanji à tracer</legend>
-            {STROKE_STYLES.map((f) => (
-              <label key={f.id} className="set-choice">
-                <input
-                  type="radio"
-                  name="strokeStyle"
-                  checked={strokeStyle === f.id}
-                  onChange={() => {
-                    setStrokeStyle(f.id);
-                    saveStrokeStyle(f.id);
-                  }}
-                />
-                {f.label}
-              </label>
-            ))}
-          </fieldset>
-          <InfoTip about="le dessin du modèle à tracer">
-            Dessin du modèle dans les exercices d’écriture. <b>Comme la police des kanji</b> : chaque trait a la forme de
-            la police choisie juste au-dessus. Les autres styles ne suivent pas la police. <b>Pinceau</b> : traits pleins et déliés, comme en
-            calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier.{' '}
-            <b>Feutre</b> : trait épais et régulier aux bouts ronds, un peu affiné sur les kanji très chargés. L’ordre
-            des traits et la correction sont les mêmes.
-          </InfoTip>
+          <div className="with-tip">
+            <fieldset className="set-group">
+              <legend>Style des kanji à tracer</legend>
+              {STROKE_STYLES.map((f) => (
+                <label key={f.id} className="set-choice">
+                  <input
+                    type="radio"
+                    name="strokeStyle"
+                    checked={strokeStyle === f.id}
+                    onChange={() => {
+                      setStrokeStyle(f.id);
+                      saveStrokeStyle(f.id);
+                    }}
+                  />
+                  {f.label}
+                </label>
+              ))}
+            </fieldset>
+            <InfoTip about="le dessin du modèle à tracer">
+              Dessin du modèle dans les exercices d’écriture. <b>Comme la police des kanji</b> : chaque trait a la forme de
+              la police choisie juste au-dessus. Les autres styles ne suivent pas la police. <b>Pinceau</b> : traits pleins et déliés, comme en
+              calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier.{' '}
+              <b>Feutre</b> : trait épais et régulier aux bouts ronds, un peu affiné sur les kanji très chargés. L’ordre
+              des traits et la correction sont les mêmes.
+            </InfoTip>
+          </div>
         </div>
 
         <div className="with-tip">
