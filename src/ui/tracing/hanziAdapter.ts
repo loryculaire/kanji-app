@@ -2,10 +2,9 @@
 // Il concentre aussi la robustesse aux gestes interrompus : voir docs/trace-blocage.md.
 import HanziWriter, { type QuizOptions } from 'hanzi-writer';
 import type { StrokeData } from '../../domain/types';
-import { feltStrokes, feltWidth } from '../../domain/feltStrokes';
-import { penStrokes } from '../../domain/penStrokes';
-import { readStrokeStyle, type StrokeStyle } from '../kanjiFont';
+import { readStrokeStyle } from '../kanjiFont';
 import { cssVar, onThemeChange } from '../theme';
+import { traceModel } from './model';
 
 /** Marge interne du modèle, proportionnelle à la taille de la zone (14 px pour 340 px, comme le prototype). */
 export function paddingFor(size: number): number {
@@ -14,18 +13,9 @@ export function paddingFor(size: number): number {
 
 const ink = () => cssVar('--ink');
 
-/** Données dessinées selon le réglage « Style des kanji à tracer » ; les lignes médianes (la correction) ne changent pas. */
-const STYLED: Record<StrokeStyle, (data: StrokeData) => StrokeData> = {
-  pinceau: (data) => data,
-  stylo: (data) => penStrokes(data),
-  feutre: feltStrokes,
-};
-const styled = (data: StrokeData): StrokeData => STYLED[readStrokeStyle()](data);
-/** Épaisseur du trait du doigt, que hanzi-writer lit dans le repère des tracés (1024 unités) : au feutre, celle du modèle. */
-function drawingWidth(data: StrokeData, size: number): number {
-  const style = readStrokeStyle();
-  if (style === 'feutre') return feltWidth(data.medians);
-  return Math.round((size * (style === 'stylo' ? 14 : 22)) / 340);
+/** Épaisseur du trait du doigt, que hanzi-writer lit dans le repère des tracés (1024 unités) ; le modèle peut fixer la sienne. */
+function drawingWidth(size: number): number {
+  return Math.round((size * (readStrokeStyle() === 'stylo' ? 14 : 22)) / 340);
 }
 
 export interface LiveQuizOptions {
@@ -50,14 +40,54 @@ export interface LiveQuiz {
 // Internes de hanzi-writer 3.7.3 utilisés ici, et seulement ici.
 interface QuizInternals {
   _userStroke?: { points: unknown[] };
+  _options: { showHintAfterMisses: number | false };
   endUserStroke: () => void;
+  _handleFailure: (meta: unknown) => void;
 }
 interface WriterInternals {
-  _options: { highlightColor: string };
+  _options: { highlightColor: string; drawingWidth: number };
+  _character?: { strokes: { points: { x: number; y: number }[] }[] };
   _quiz?: QuizInternals;
   _renderState?: { cancelAll: () => void };
 }
 const internals = (w: HanziWriter) => w as unknown as WriterInternals;
+
+/**
+ * Un trait est juste s'il suit les lignes médianes d'origine, comme toujours, ou celles de la police affichée, qui peuvent
+ * s'en écarter. hanzi-writer a déjà peint le modèle avec les lignes de la police ; il ne relit ensuite `points` que pour corriger.
+ */
+function gradeOnBoth(writer: HanziWriter, original: StrokeData['medians'], shown: StrokeData['medians']): void {
+  const { _character: character, _quiz: quiz } = internals(writer);
+  if (!character || !quiz || original === shown) return;
+  const gradeOn = (medians: StrokeData['medians']) =>
+    character.strokes.forEach((s, i) => {
+      s.points = medians[i].map(([x, y]) => ({ x, y }));
+    });
+  gradeOn(original);
+  const fail = quiz._handleFailure.bind(quiz);
+  quiz._handleFailure = (meta) => {
+    const stroke = quiz._userStroke;
+    const hints = quiz._options.showHintAfterMisses;
+    let failedAgain = false;
+    // Second essai sur le même trait : seule l'issue compte, sans erreur comptée ni indice.
+    const outer = quiz._handleFailure;
+    quiz._handleFailure = () => {
+      failedAgain = true;
+    };
+    quiz._options.showHintAfterMisses = false;
+    gradeOn(shown);
+    try {
+      quiz.endUserStroke();
+    } finally {
+      gradeOn(original);
+      quiz._options.showHintAfterMisses = hints;
+      quiz._handleFailure = outer;
+    }
+    if (!failedAgain) return;
+    quiz._userStroke = stroke;
+    fail(meta);
+  };
+}
 
 type DocListener = [type: string, listener: EventListenerOrEventListenerObject];
 
@@ -109,17 +139,24 @@ function mountWriter(host: HTMLElement, char: string, options: ConstructorParame
 export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
   let destroyed = false;
   let current = 0;
+  let shown = o.data.medians;
   const { writer, root, release } = mountWriter(el, o.char, {
     width: o.size,
     height: o.size,
     padding: paddingFor(o.size),
-    charDataLoader: () => styled(o.data),
+    charDataLoader: async () => {
+      const model = await traceModel(o.char, o.data);
+      // Lue par hanzi-writer juste après, à la réception des données.
+      if (model.width) internals(writer)._options.drawingWidth = model.width;
+      shown = model.data.medians;
+      return model.data;
+    },
     showCharacter: false,
     showOutline: o.showOutline,
     strokeColor: ink(),
     outlineColor: cssVar('--line-soft'),
     drawingColor: ink(),
-    drawingWidth: drawingWidth(o.data, o.size),
+    drawingWidth: drawingWidth(o.size),
     highlightColor: cssVar('--danger'),
     showHintAfterMisses: 3,
     highlightOnComplete: true,
@@ -179,7 +216,10 @@ export function createLiveQuiz(el: HTMLElement, o: LiveQuizOptions): LiveQuiz {
     // Détruit avant le démarrage du quiz : on n'arrête que CE writer (l'hôte peut déjà servir à un autre).
     if (destroyed) release();
     // Quiz prêt à recevoir des traits (état observable par les tests).
-    else root.dataset.quiz = 'pret';
+    else {
+      gradeOnBoth(writer, o.data.medians, shown);
+      root.dataset.quiz = 'pret';
+    }
   });
 
   return {
@@ -219,7 +259,7 @@ export function createModelView(
     width: o.size,
     height: o.size,
     padding: paddingFor(o.size),
-    charDataLoader: () => styled(data),
+    charDataLoader: async () => (await traceModel(char, data)).data,
     showCharacter: true,
     showOutline: false,
     strokeColor: o.color(),

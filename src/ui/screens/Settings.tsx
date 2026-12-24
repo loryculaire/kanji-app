@@ -130,9 +130,8 @@ export function Settings({ data }: { data: AppData }) {
             ))}
           </fieldset>
           <InfoTip about="le style d’écriture des kanji">
-            Change l’écriture des kanji et des mots dans la liste des sélections et sur les cartes. Le style « manuel
-            scolaire » est le plus proche de ce qu’on écrit à la main. Les kanji à tracer au doigt ont leur propre
-            réglage, juste dessous : ce sont des dessins trait par trait, pas une police.
+            Change l’écriture des kanji et des mots dans la liste des sélections, sur les cartes et dans les exercices de
+            tracé. Le style « manuel scolaire » est le plus proche de ce qu’on écrit à la main.
           </InfoTip>
         </div>
 
@@ -155,7 +154,8 @@ export function Settings({ data }: { data: AppData }) {
             ))}
           </fieldset>
           <InfoTip about="le dessin du modèle à tracer">
-            Dessin du modèle dans les exercices d’écriture. <b>Pinceau</b> : traits pleins et déliés, comme en
+            Dessin du modèle dans les exercices d’écriture. <b>Comme la police des kanji</b> : chaque trait a la forme de
+            la police choisie juste au-dessus. Les autres styles ne suivent pas la police. <b>Pinceau</b> : traits pleins et déliés, comme en
             calligraphie. <b>Stylo</b> : trait fin d’épaisseur constante, comme au stylo sur un cahier.{' '}
             <b>Feutre</b> : trait épais et régulier aux bouts ronds, un peu affiné sur les kanji très chargés. L’ordre
             des traits et la correction sont les mêmes.

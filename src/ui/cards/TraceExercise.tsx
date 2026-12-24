@@ -126,7 +126,7 @@ export function TraceExercise({ card, plan, prompt, hint, showWord = false }: Pr
                 onDone={onLiveDone}
               />
             ) : (
-              <TracingFree key={index} onValidated={onValidated} />
+              <TracingFree key={index} char={steps[index]} data={content.strokes.get(steps[index])!} onValidated={onValidated} />
             )}
             <button type="button" className="btn trace-giveup" onClick={() => setEnd('gave-up')}>
               Je ne sais pas

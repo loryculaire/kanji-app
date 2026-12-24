@@ -177,12 +177,17 @@ test('réglage « Style des kanji à tracer » : le modèle passe au stylo puis 
     return d;
   };
 
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  await expect(page.getByRole('radio', { name: /^Comme la police des kanji \(par défaut\)/ })).toBeChecked();
+  await page.getByRole('radio', { name: /^Pinceau$/ }).check();
+  await page.getByRole('link', { name: 'Retour' }).click();
+
   const pinceau = await contours();
   expect(pinceau).toHaveLength(4);
   expect(pinceau.every((d) => /[CQ]/.test(d))).toBe(true);
 
   await page.getByRole('link', { name: 'Réglages' }).click();
-  await expect(page.getByRole('radio', { name: /^Pinceau \(par défaut\)/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^Pinceau$/ })).toBeChecked();
   await page.getByRole('radio', { name: /^Stylo \(trait fin\)/ }).check();
   await page.reload();
   await expect(page.getByRole('radio', { name: /^Stylo \(trait fin\)/ })).toBeChecked();
