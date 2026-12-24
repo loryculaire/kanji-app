@@ -273,6 +273,10 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
 
 - [ ] Dans « Réglages », sous « Police des kanji », compare les aperçus « 漢字さ » à droite de chaque choix.
   - On doit voir : six choix, « Mincho (imprimé, par défaut) », « Gothique (traits droits) », « Arrondi (gothique aux bouts ronds) », « Manuel scolaire (proche de l'écriture à la main) », « Manuscrit (écriture courante) » et « Calligraphie (au pinceau) », avec six dessins différents. Aucun carré vide.
+- [ ] Fais défiler jusqu'à « Police des kanji » et touche chaque police, puis chaque « Style des kanji à tracer ».
+  - On doit voir : l'aperçu (« Sur les cartes » et « À tracer ») reste en haut de l'écran, sous l'encoche, et change à chaque choix.
+- [ ] Trace le kanji du doigt dans la case « À tracer ».
+  - On doit voir : l'écran ne défile pas sous le doigt, les traits acceptés prennent la forme choisie, et la case se vide peu après le dernier trait.
 - [ ] Choisis « Calligraphie (au pinceau) », puis regarde la liste des kanji (« Modifier » à côté de « Essai ») et une carte « Lecture ».
   - On doit voir : les kanji au pinceau dans la liste et en grand sur la carte. Dans la liste, tous les kanji ont le même style.
 - [ ] Vérifie que « Style des kanji à tracer » est sur « Comme la police des kanji (par défaut) ». Trace un kanji dans « Écriture », puis change de police et retrace-le.

@@ -1,6 +1,6 @@
 // La police choisie dans « Police des kanji » est aussi celle des kanji à tracer.
 import type { Page } from '@playwright/test';
-import { ouvrirTrace } from './helpers/app';
+import { ouvrirAccueil, ouvrirTrace } from './helpers/app';
 import { drawStroke, strokeData, zoneGeometry, touchPath, zonePoint } from './helpers/strokes';
 import { expect, test } from './helpers/test';
 
@@ -84,4 +84,31 @@ test('police loin des lignes d’origine (心 en mincho) : traits entiers, juste
   }
   for (const { ligne } of bandes.slice(1)) await drawStroke(page, ligne.slice(1));
   await expect(page.getByTestId('resultat')).toHaveText(/^Terminé : 1 erreur/);
+});
+
+test('réglages : l’aperçu suit la police et le style, reste visible pendant le choix et se trace du doigt', async ({ page }) => {
+  await ouvrirAccueil(page);
+  await page.getByRole('link', { name: 'Réglages' }).click();
+  const apercu = page.getByRole('group', { name: 'Aperçu de la police et du tracé' });
+  const pret = apercu.locator('[data-quiz="pret"]');
+  await expect(pret).toBeVisible();
+  const hana = strokeData('花').medians;
+  const dessin = async () => (await contours(page, '[data-quiz="pret"]')).join('|');
+
+  // Chaque choix redessine le modèle, sans quitter l'écran.
+  const vus = new Set([await dessin()]);
+  for (const choix of [/^Arrondi/, /^Manuel scolaire/, /^Manuscrit/, /^Calligraphie/, /^Pinceau$/, /^Stylo/, /^Feutre/]) {
+    await page.getByRole('radio', { name: choix }).check();
+    await expect.poll(async () => { const d = await dessin(); return d !== '' && !vus.has(d); }, String(choix)).toBe(true);
+    vus.add(await dessin());
+    await expect(apercu).toBeInViewport({ ratio: 1 });
+  }
+  const carte = apercu.locator('.preview-card');
+  expect(await carte.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^"?App Pinceau/);
+
+  // On peut tracer dans l'aperçu ; le kanji fini, la zone se vide pour recommencer.
+  await pret.evaluate((e) => e.setAttribute('data-essai', '1'));
+  for (const m of hana) await drawStroke(page, m);
+  await expect(apercu.locator('[data-essai="1"]')).toHaveCount(0);
+  await expect(pret).toBeVisible();
 });

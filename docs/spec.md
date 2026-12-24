@@ -351,6 +351,9 @@ la livraison.
 | Contour gris visible | non |
 | Comparaison après tracé libre | côte à côte |
 
+Un aperçu accompagne « Police des kanji » et « Style des kanji à tracer » : un kanji comme sur les cartes, et le même à
+tracer du doigt, sans rien noter. Il reste visible pendant qu'on parcourt ces deux listes.
+
 **[choix de conception]** La variante de tracé par défaut est la correction en direct ; le porteur du projet
 a demandé les deux sans désigner de défaut.
 
