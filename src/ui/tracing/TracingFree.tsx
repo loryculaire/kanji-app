@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
+import type { StrokeData } from '../../domain/types';
+import { paddingFor } from './hanziAdapter';
 import { strokesLabel } from './labels';
+import { traceModel } from './model';
 import { cssVar, onThemeChange } from '../theme';
 import './tracing.css';
 
 type Pt = [number, number];
 
 interface Props {
+  char: string;
+  data: StrokeData;
   onValidated: (drawing: string, strokeCount: number) => void;
 }
 
 /** Tracé libre au doigt, sans correction. Une instance par kanji (le parent change sa `key`). */
-export function TracingFree({ onValidated }: Props) {
+export function TracingFree({ char, data, onValidated }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const strokesRef = useRef<Pt[][]>([]);
   const currentRef = useRef<{ id: number; points: Pt[] } | null>(null);
@@ -27,7 +32,7 @@ export function TracingFree({ onValidated }: Props) {
     canvas.width = Math.round(size * dpr);
     canvas.height = Math.round(size * dpr);
     const ctx = canvas.getContext('2d')!;
-    const width = (size * 9) / 340;
+    let width = (size * 9) / 340;
 
     const redraw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -51,6 +56,13 @@ export function TracingFree({ onValidated }: Props) {
     };
     redrawRef.current = redraw;
     const offTheme = onThemeChange(redraw);
+    // Même épaisseur que le modèle montré ensuite, quand il en a une seule.
+    let alive = true;
+    void traceModel(char, data).then((model) => {
+      if (!alive || !model.width) return;
+      width = (model.width * (size - 2 * paddingFor(size))) / 1024;
+      redraw();
+    });
 
     const pos = (e: PointerEvent): Pt => {
       const r = canvas.getBoundingClientRect();
@@ -101,6 +113,7 @@ export function TracingFree({ onValidated }: Props) {
     window.addEventListener('pagehide', abort);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      alive = false;
       offTheme();
       canvas.removeEventListener('touchstart', noGesture);
       canvas.removeEventListener('pointerdown', down);
@@ -112,7 +125,7 @@ export function TracingFree({ onValidated }: Props) {
       window.removeEventListener('pagehide', abort);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, []);
+  }, [char, data]);
 
   const undo = () => {
     strokesRef.current.pop();

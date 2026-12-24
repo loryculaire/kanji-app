@@ -275,6 +275,8 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
   - On doit voir : six choix, « Mincho (imprimé, par défaut) », « Gothique (traits droits) », « Arrondi (gothique aux bouts ronds) », « Manuel scolaire (proche de l'écriture à la main) », « Manuscrit (écriture courante) » et « Calligraphie (au pinceau) », avec six dessins différents. Aucun carré vide.
 - [ ] Choisis « Calligraphie (au pinceau) », puis regarde la liste des kanji (« Modifier » à côté de « Essai ») et une carte « Lecture ».
   - On doit voir : les kanji au pinceau dans la liste et en grand sur la carte. Dans la liste, tous les kanji ont le même style.
+- [ ] Vérifie que « Style des kanji à tracer » est sur « Comme la police des kanji (par défaut) ». Trace un kanji dans « Écriture », puis change de police et retrace-le.
+  - On doit voir : chaque trait accepté prend la forme de la police choisie, et le kanji fini ressemble à celui de la liste. Refais-le avec chaque police, dans les deux variantes de tracé ; en tracé libre, l'épaisseur de ton trait et le modèle changent.
 - [ ] Ferme complètement l'app et rouvre-la, puis retourne dans « Réglages ».
   - On doit voir : « Calligraphie (au pinceau) » est toujours choisi. Remets ensuite la police que tu préfères.
 
@@ -286,8 +288,8 @@ Rien n'est enregistré pendant cet essai : on sort par « Annuler ».
   - On doit voir : le modèle au trait fin, puis ses traits redessinés un par un, dans l'ordre, sans trou ni morceau manquant.
 - [ ] Choisis « Feutre (trait épais) » et trace un kanji simple, puis un kanji chargé (par exemple 語 ou 曜).
   - On doit voir : un trait épais et régulier, aux bouts ronds, un peu plus fin sur le kanji chargé. On distingue encore tous ses traits. Le trait du doigt est aussi épais que le modèle.
-- [ ] Choisis « Pinceau (par défaut) » et refais une carte.
-  - On doit voir : des traits plus épais, avec des pleins et des déliés.
+- [ ] Choisis « Pinceau » et refais une carte.
+  - On doit voir : des traits plus épais, avec des pleins et des déliés. Remets ensuite « Comme la police des kanji (par défaut) ».
 
 ## Ce qu'on rapporte à la fin
 

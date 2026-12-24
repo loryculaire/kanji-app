@@ -1,6 +1,6 @@
 import './kanjiFont.css';
 
-/** Police des kanji et des mots japonais affichés en grand (liste, cartes). Les tracés interactifs sont des dessins, pas une police. */
+/** Police des kanji et des mots japonais affichés en grand (liste, cartes) et, sauf autre style choisi, des kanji à tracer. */
 export const KANJI_FONTS = [
   { id: 'mincho', label: 'Mincho (imprimé, par défaut)' },
   { id: 'gothic', label: 'Gothique (traits droits)' },
@@ -38,27 +38,30 @@ export function saveKanjiFont(choice: KanjiFont): void {
   applyKanjiFont(choice);
 }
 
-/** Dessin des kanji à tracer : contours au pinceau (données d'origine), ou trait d'épaisseur constante, fin ou épais. */
+/** Dessin des kanji à tracer : la police choisie découpée en traits, les contours au pinceau d'origine, ou un trait d'épaisseur constante. */
 export const STROKE_STYLES = [
-  { id: 'pinceau', label: 'Pinceau (par défaut)' },
+  { id: 'police', label: 'Comme la police des kanji (par défaut)' },
+  { id: 'pinceau', label: 'Pinceau' },
   { id: 'stylo', label: 'Stylo (trait fin)' },
   { id: 'feutre', label: 'Feutre (trait épais)' },
 ] as const;
 export type StrokeStyle = (typeof STROKE_STYLES)[number]['id'];
-const STROKE_KEY = 'kanji-stroke-style';
+/** Nouvelle clé : un style choisi quand la police ne changeait pas encore le tracé (« kanji-stroke-style ») ne doit pas la masquer. */
+const STROKE_KEY = 'kanji-trace-style';
+const DEFAULT_STROKE: StrokeStyle = 'police';
 
 export function readStrokeStyle(): StrokeStyle {
   try {
     const v = localStorage.getItem(STROKE_KEY);
-    return STROKE_STYLES.some((s) => s.id === v) ? (v as StrokeStyle) : 'pinceau';
+    return STROKE_STYLES.some((s) => s.id === v) ? (v as StrokeStyle) : DEFAULT_STROKE;
   } catch {
-    return 'pinceau';
+    return DEFAULT_STROKE;
   }
 }
 
 export function saveStrokeStyle(choice: StrokeStyle): void {
   try {
-    if (choice === 'pinceau') localStorage.removeItem(STROKE_KEY);
+    if (choice === DEFAULT_STROKE) localStorage.removeItem(STROKE_KEY);
     else localStorage.setItem(STROKE_KEY, choice);
   } catch {
     // Stockage indisponible : le choix n'est pas gardé.

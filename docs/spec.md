@@ -204,6 +204,11 @@ le modèle, un trait faux s'efface et compte comme une erreur.
 - À la fin, l'app propose une note que l'utilisateur peut changer. **[choix de conception]**
   0 erreur : Correct ; 1 ou 2 : Difficile ; 3 et plus, ou indice utilisé : À revoir.
 
+**Dessin des traits.** Par défaut, les traits affichés sont ceux de la police choisie dans « Police des kanji » : le
+glyphe est découpé en traits d'après les lignes médianes (`src/domain/fontStrokes.ts`). L'ordre et la correction
+viennent toujours des données de tracé. Un glyphe qui n'a pas les mêmes traits que ces données est dessiné au trait
+régulier, à l'épaisseur de la police.
+
 **Tracé libre puis modèle.** On dessine sans contrainte, avec « annuler le trait » et
 « effacer ». Après validation, le modèle s'affiche côte à côte avec le dessin (défaut) ou
 superposé, avec un bouton pour rejouer l'ordre des traits et le nombre de traits de chaque

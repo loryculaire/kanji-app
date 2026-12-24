@@ -102,7 +102,7 @@
 .trace-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; }
 .trace-kana-prompt { font-size: 26px; line-height: 1.25; }
 .trace-arrow { color: var(--ink-3); font-size: 18px; }
-.trace-word { display: inline-flex; align-items: center; gap: 4px; font-size: 26px; line-height: 1; }
+.trace-word { font-family: var(--font-kanji); display: inline-flex; align-items: center; gap: 4px; font-size: 26px; line-height: 1; }
 .trace-slot {
   display: inline-flex;
   align-items: center;
